@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="181">
-<!-- ver 181 -->
+<meta name="app-ver" content="182">
+<!-- ver 182 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -697,7 +697,7 @@ function vBooked(mv){
  <div class="sub" style="margin-top:8px">${late?'الرحلة دي اتلغت من الإدارة — تقدر تلغي حجزك من تحت.':'حجزك معانا — مستنيينك في الميعاد.'}</div>
  </div>
  ${vDataCard(mv)}
- ${(t&&!late)?`<div class="card" style="margin-top:12px"><div class="row"><span class="t2">ميعاد الرحلة</span><span class="t1">${esc(t.time)}</span></div>
+ ${(t&&!late)?`<div class="card" style="margin-top:12px"><div class="row"><span class="t2">ميعاد الرحلة</span><span class="t1">${esc(bk.map(b=>{const x=trip(b.tripId);return x?((x.dir||'out')==='back'?'الرجوع ':'الذهاب ')+x.time:''}).filter(Boolean).join(' • ')||t.time)}</span></div>
   <div class="row" style="margin-top:10px"><span class="t2">السواق</span><span class="t1">${esc(t.driver||'')}</span></div>
   <div class="row" style="margin-top:10px"><span class="t2">العربية</span><span class="t1">${esc(t.plate||'')}</span></div></div>`:''}
  ${totalCard(bk[0])}
@@ -1755,7 +1755,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;window.cancelM
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=181;
+const VER=182;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1782,7 +1782,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='181';
+ const SWV='182';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
