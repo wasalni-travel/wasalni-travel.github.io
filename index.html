@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="172">
-<!-- ver 172 -->
+<meta name="app-ver" content="173">
+<!-- ver 173 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -200,6 +200,7 @@ try{
  }
  if(db.stu!==null&&db.stu!==undefined&&db.profile&&db.profile.college){try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}}
 }catch(e){}
+try{db.usedPw=usedLoad()}catch(e){}
 function isInstalled(){try{return !!((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)}catch(e){return false}}
 function logOpen(){
  try{
@@ -216,6 +217,7 @@ function logOpen(){
 }
 try{logOpen()}catch(e){}
 try{if(db.stu!=null){const own=(db.bookings||[]).filter(b=>+b.ri===db.stu).map(b=>b.id);if(own.length){db.mineIds=[...new Set([...(db.mineIds||[]),...own])];db.mine=db.mineIds[db.mineIds.length-1];save()}}}catch(e){}
+function usedLoad(){try{return JSON.parse(localStorage.getItem('wused')||'[]')}catch(e){return []}}
 function load(){let _o=null;try{const r=localStorage.getItem(LS);if(r)_o=JSON.parse(r)}catch(e){}
  if(_o){
   try{
@@ -668,7 +670,7 @@ async function doLogin(){
  const own=(db.bookings||[]).filter(b=>+b.ri===i).map(b=>b.id);
  if(own.length){db.mineIds=[...new Set([...(db.mineIds||[]),...own])];db.mine=db.mineIds[db.mineIds.length-1];}
  rememberMe();
- db.usedPw=(db.usedPw||[]).concat([i]); save();
+ db.usedPw=(db.usedPw||[]).concat([i]); try{localStorage.setItem('wused',JSON.stringify(db.usedPw))}catch(e){} save();
  send({k:'p',i:i});
  vote();
 }
@@ -678,7 +680,7 @@ function logout(){
  db.stu=null;
  try{localStorage.removeItem('wstu');localStorage.removeItem('wstuKeep');localStorage.removeItem('wprof');localStorage.removeItem('wmids');localStorage.removeItem('wme')}catch(e){}
  sTokSet(''); delCookie('wz');
- db.profile=null; db.mineIds=[]; db.mine=''; db.usedPw=[]; db.outbox=[];
+ db.profile=null; db.mineIds=[]; db.mine=''; db.usedPw=usedLoad(); db.outbox=[];
  window._authDead=0; window._authMsg=''; window._st=''; window._stExp=false; window._pendD=null;
  try{localStorage.removeItem('wpend')}catch(e){}
  save(); draft={};
@@ -1860,7 +1862,7 @@ window.myTrip=myTrip;window.cancel=cancel;window.cancelMine=cancelMine;
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.setDir=setDir;window.draft=draft;window.render=render;
-const VER=172;
+const VER=173;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1887,7 +1889,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='172';
+ const SWV='173';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
