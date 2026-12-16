@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="198">
-<!-- ver 198 -->
+<meta name="app-ver" content="199">
+<!-- ver 199 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -574,7 +574,19 @@ async function flushOutbox(){
    try{ ok=await publish(ev) }catch(e){ ok=false }
    if(ok){
     if(ev&&ev.k==='c'&&ev.id){try{killLocal([ev.id])}catch(e){}}
-    if(ev&&ev.k==='v'&&db.votes&&db.votes[ev.i]){try{delete db.votes[ev.i].q;save()}catch(e){};try{if(view.name==='notsaved')vote()}catch(e){}}
+    if(ev&&ev.k==='v'&&db.votes&&db.votes[ev.i]){
+     try{delete db.votes[ev.i].q;save()}catch(e){}
+     try{                                     /* the registration landed late: book the seats it needs too */
+      if(!window._qBook){
+       window._qBook=1;
+       const rec=db.votes[ev.i]||{};
+       const rr=await bookFor(rec.d,rec);
+       if(rr&&rr.made&&rr.made.length){window._justRegistered=Date.now()}
+       window._qBook=0;
+      }
+     }catch(e){window._qBook=0}
+     try{if(view.name==='notsaved')vote()}catch(e){}
+    }
     resolved.add(ev);continue}
    if(window._lastReject){resolved.add(ev);continue}       /* the server said no: never retry */
    if(window._authDead){resolved.add(ev);continue}         /* dead session: never retry */
@@ -1848,7 +1860,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=198;
+const VER=199;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1875,7 +1887,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='198';
+ const SWV='199';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
