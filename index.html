@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="173">
-<!-- ver 173 -->
+<meta name="app-ver" content="174">
+<!-- ver 174 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -485,6 +485,7 @@ async function publish(obj){
    if(r&&r.why==='closed'){alert(regClosedAlert());return false}
    if(r&&r.why==='auth'){window._lastReject=true;sessionDead();return false}
    if(r&&r.why==='already')return true;
+   if(r&&r.why==='missing')return true;   /* nothing to retry: the server answered, the details are incomplete */
   }
   if(obj&&obj.k==='c'&&!SBADMIN&&sTok()){
    try{const r=await sbRpc('student_cancel',{tok:sTok(),p_id:obj.id});if(r&&r.ok)return true;if(r&&r.why==='auth'){window._lastReject=true;sessionDead();return false}}catch(e){}
@@ -1158,9 +1159,11 @@ function recVote(d){
  if(db.stu==null||db.stu<0)return;
  const _cy=cycleNow(),_cur=(db.votes||{})[db.stu]||{};
  if(!(_cur.c===_cy&&!isDel(db.stu))&&!isRegOpen())return;
- const nm=(db.profile||{}).name||'',now=Date.now(),cy=cycleNow();
- db.votes=Object.assign({},db.votes); db.votes[db.stu]={d:d,t:now,n:nm,c:cy};
- save(); send({k:'v',i:db.stu,d:d,t:now,n:nm,c:cy});
+ const p=db.profile||{}, prev=(db.votes||{})[db.stu]||{};
+ const nm=p.name||prev.n||'', ph=p.phone||prev.ph||'', st=prev.st||window._st||'';
+ const now=Date.now(),cy=cycleNow();
+ db.votes=Object.assign({},db.votes); db.votes[db.stu]={d:d,t:now,n:nm,ph:ph,st:st,c:cy};
+ save(); send({k:'v',i:db.stu,d:d,t:now,n:nm,ph:ph,st:st,c:cy});
 }
 function pickPhoto(inp){
  const f=(inp.files||[])[0]; if(!f)return;
@@ -1862,7 +1865,7 @@ window.myTrip=myTrip;window.cancel=cancel;window.cancelMine=cancelMine;
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.setDir=setDir;window.draft=draft;window.render=render;
-const VER=173;
+const VER=174;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1889,7 +1892,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='173';
+ const SWV='174';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
