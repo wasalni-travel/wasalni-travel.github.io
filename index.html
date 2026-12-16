@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="185">
-<!-- ver 185 -->
+<meta name="app-ver" content="186">
+<!-- ver 186 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -404,8 +404,8 @@ async function syncSB(force){
    if(my&&my.ok&&my.code!=null)db.stu=+my.code;
    if(my&&my.vote){
     const p=Object.assign({},db.profile||{});
-    if(!p.name&&my.vote.n)p.name=my.vote.n;
-    if(!p.phone&&my.vote.ph)p.phone=my.vote.ph;
+    if(my.vote.n)p.name=my.vote.n;
+    if(my.vote.ph)p.phone=my.vote.ph;
     db.profile=p;
     if(!window._st&&my.vote.st)window._st=my.vote.st;
     try{localStorage.setItem('wprof',JSON.stringify(p))}catch(e){}
@@ -694,17 +694,19 @@ function vBooked(mv){
  $(brand('طالب')+`<div style="text-align:center;margin-top:14px">
  <div style="width:92px;height:92px;border-radius:50%;background:rgba(53,211,143,.14);border:2px solid #35D38F;display:flex;align-items:center;justify-content:center;font-size:46px;margin:0 auto;color:#35D38F">✓</div>
  <h1 style="margin-top:16px;font-size:27px">تم الحجز</h1>
- <div class="sub" style="margin-top:8px">${late?'الرحلة دي اتلغت من الإدارة — تقدر تلغي حجزك من تحت.':'حجزك معانا — مستنيينك في الميعاد.'}</div>
+ <div class="sub" style="margin-top:8px">${late?'الرحلة دي اتلغت من الإدارة. كلمنا على واتساب ونشوفلك البديل.':'حجزك معانا — مستنيينك في الميعاد.'}</div>
  </div>
  ${vDataCard(mv)}
- ${(t&&!late)?`<div class="card" style="margin-top:12px"><div class="row"><span class="t2">ميعاد الرحلة</span><span class="t1">${esc(bk.map(b=>{const x=trip(b.tripId);return x?((x.dir||'out')==='back'?'الرجوع ':'الذهاب ')+x.time:''}).filter(Boolean).join(' • ')||t.time)}</span></div>
-  <div class="row" style="margin-top:10px"><span class="t2">السواق</span><span class="t1">${esc(t.driver||'')}</span></div>
-  <div class="row" style="margin-top:10px"><span class="t2">العربية</span><span class="t1">${esc(t.plate||'')}</span></div></div>`:''}
+
  <div class="card" style="margin-top:12px">
-  ${(function(){const d=mv.d||'out';const row=(l,v,mt)=>`<div class="row"${mt?' style="margin-top:10px"':''}><span class="t2">${l}</span><span class="price">${ar(v)} <span style="font-size:12px">ج</span></span></div>`;
-   if(d==='both')return row('إجمالي رايح',ONE,false)+row('إجمالي جاي',ONE,true)+row('إجمالي رايح و جاي',roundPrice(),true);
-   if(d==='back')return row('إجمالي جاي',ONE,false);
-   return row('إجمالي رايح',ONE,false)})()}
+  ${(function(){const d=mv.d||'out';
+   const sum={out:0,back:0}; let any=false;
+   bk.forEach(b=>{const x=trip(b.tripId);const dd=(x&&x.dir==='back')?'back':'out';const v=(b.paid!=null)?+b.paid:+((x&&x.price)||0);sum[dd]+=v;any=true});
+   if(!any){ if(d==='back')sum.back=ONE; else if(d==='both'){sum.out=ONE;sum.back=ONE} else sum.out=ONE }
+   const row=(l,v,mt)=>`<div class="row"${mt?' style="margin-top:10px"':''}><span class="t2">${l}</span><span class="price">${ar(v)} <span style="font-size:12px">ج</span></span></div>`;
+   if(d==='both')return row('إجمالي رايح',sum.out,false)+row('إجمالي جاي',sum.back,true)+row('إجمالي رايح و جاي',sum.out+sum.back,true);
+   if(d==='back')return row('إجمالي جاي',sum.back,false);
+   return row('إجمالي رايح',sum.out,false)})()}
  </div>
  <button class="btn ghost" onclick="go('home')" style="margin-top:12px">الرئيسية</button>`);
 }
@@ -1007,6 +1009,7 @@ function vote(){
  const cy=cycleNow(),mv=(db.votes||{})[db.stu];
  const mine=(mv&&mv.c===cy&&!isDel(db.stu))?mv:null;
  if(mine){ if(window._justRegistered&&Date.now()-window._justRegistered<120000)return vDone(mine); return vRegistered(mine) }
+ if(!window._vSynced){window._vSynced=1;sync(true).then(()=>{try{if(view.name==='vote')vote()}catch(e){}}).catch(()=>{})}
  if(!isRegOpen())return vClosed();
  if(!profOk()){view={name:'profile'};return profile()}
  if(window._vStep!=='stop')window._vStep='dir';
@@ -1050,8 +1053,8 @@ function vDir(){
 function vDirOk(){ if(!vPend())return alert('اختار رحلتك الأول'); vStep('stop') }
 function vStop(){
  const sel=window._st||'';
- const rows=STOPS.map(x=>`<div onclick="vSetStop(this)" data-st="${esc(x)}" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid ${sel===x?'#FFC24B':'rgba(255,194,75,.25)'};background:${sel===x?'rgba(255,194,75,.18)':'rgba(255,255,255,.05)'};border-radius:14px;padding:13px 15px;margin-bottom:10px">
-  <span class="t1" style="font-size:15px">${esc(x)}</span>${sel===x?'<span style="color:#FFC24B;font-size:17px">✓</span>':''}</div>`).join('');
+ const rows=STOPS.map(x=>`<button onclick="vSetStop(this)" data-st="${esc(x)}" style="cursor:pointer;width:100%;font-family:inherit;color:#fff;text-align:right;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid ${sel===x?'#FFC24B':'rgba(255,194,75,.25)'};background:${sel===x?'rgba(255,194,75,.18)':'rgba(255,255,255,.05)'};border-radius:14px;padding:13px 15px;margin-bottom:10px">
+  <span class="t1" style="font-size:15px">${sel===x?'<span style="color:#FFC24B;font-size:17px">✓ </span>':''}${esc(x)}</span></button>`).join('');
  $(brand('طالب')+`<h1 style="font-size:26px">هتركب من فين؟</h1>
  <div class="sub">اختار المحطة</div>
  <div style="margin-top:18px">${rows}</div>
@@ -1774,7 +1777,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;window.cancelM
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=185;
+const VER=186;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1801,7 +1804,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='185';
+ const SWV='186';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
