@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="179">
-<!-- ver 179 -->
+<meta name="app-ver" content="180">
+<!-- ver 180 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -632,6 +632,60 @@ async function bookFor(dir,mv){
   made.push(id);
  }
  return {full:false,made:made};
+}
+function login(){
+ if(!stuOk()){db.profile=null;try{localStorage.removeItem('wprof')}catch(e){}}
+ $(brand('طالب')+`<h1>تسجيل الدخول</h1>
+ <div class="sub">الباسورد بيجيلك مننا على واتساب — مش إنت اللي بتختاره.</div>
+ <div class="t2" style="margin-top:6px;color:#FFC24B">جامعة الزقازيق الأهلية</div>
+ <div class="card" style="margin-top:14px">
+  <div class="t1" style="font-size:16px">مش معاك باسورد؟</div>
+  <div class="t2" style="margin-top:6px">ابعتلنا على واتساب وهنبعتلك باسورد خاص بيك في نفس المحادثة.</div>
+  <a class="btn" href="${waLink(WA1)}" style="display:block;text-align:center;text-decoration:none;margin-top:12px">هات الباسورد على واتساب ${WA1D}</a>
+  <a class="btn ghost" href="${waLink(WA2)}" style="display:block;text-align:center;text-decoration:none;margin-top:8px">واتساب ${WA2D}</a>
+ </div>
+ <div class="card"><label>عندك باسورد؟ اكتبه هنا</label>
+ <input id="pw" placeholder="الباسورد بتاعك" inputmode="text" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters"
+  style="text-align:center;font-weight:900;letter-spacing:6px;font-size:22px;text-transform:uppercase"></div>
+ <button class="btn" onclick="doLogin()">دخول</button>
+ ${window._authMsg?`<div class="card" style="border-color:rgba(255,194,75,.5)"><div class="t1" style="font-size:14px">${esc(window._authMsg)}</div></div>`:''}
+ <div class="small" style="margin-top:6px">بتكتبه مرة واحدة بس — بعد كده التطبيق بيفتح لوحده على طول.</div>
+ <button class="btn ghost" onclick="go('home')">رجوع</button>
+ <div class="small">${linkTxt()}</div>`);
+}
+async function doLogin(){
+ const v=(document.getElementById('pw')||{}).value||'';
+ let i=-1;
+ let _tok=''; let _lock=0; try{const r=await sbRpc('student_login',{pw:v,p_dev:devId()});if(r&&r.idx!=null){i=+r.idx;_tok=r.token||''}else if(r&&r.why==='locked'){_lock=+r.wait||15}}
+ catch(e){return alert('مفيش نت دلوقتي — جرّب تاني بعد شوية')}
+ if(_lock){return alert('جرّبت كتير. استنى '+ar(_lock)+' دقيقة وجرّب تاني.')}
+ if(i<0){try{sTokSet('')}catch(e){}return alert('الباسورد غلط. اتأكد منه أو كلمنا على واتساب نبعتلك واحد.')}
+ if((db.usedPw||[]).indexOf(i)>=0){
+  try{sTokSet('')}catch(e){}
+  db.stu=null; try{localStorage.removeItem('wstu');localStorage.removeItem('wstuKeep')}catch(e){}
+  return alert('الباسورد ده اتستخدم خلاص على الجهاز ده. كلمنا على واتساب وهنبعتلك واحد جديد.');
+ }
+ window._authDead=0; window._authMsg='';
+ sTokSet(_tok);
+ db.stu=i; try{localStorage.setItem('wstu',String(i));localStorage.setItem('wstuKeep',String(i))}catch(e){}
+ const own=(db.bookings||[]).filter(b=>+b.ri===i).map(b=>b.id);
+ if(own.length){db.mineIds=[...new Set([...(db.mineIds||[]),...own])];db.mine=db.mineIds[db.mineIds.length-1];}
+ rememberMe();
+ db.usedPw=(db.usedPw||[]).concat([i]); try{localStorage.setItem('wused',JSON.stringify(db.usedPw))}catch(e){} save();
+ send({k:'p',i:i});
+ vote();
+}
+function logout(){
+ if(!confirm('تسجيل الخروج؟ الكود بيتستخدم مرة واحدة، فلو خرجت هتحتاج كود جديد من الإدارة عشان تدخل تاني.')) return;
+ if(pending()&&!confirm('فيه حجز لسه متزامنش مع السيرفر — لو خرجت دلوقتي هيتلغي. تحب تخرج؟')) return;
+ db.stu=null;
+ try{localStorage.removeItem('wstu');localStorage.removeItem('wstuKeep');localStorage.removeItem('wprof');localStorage.removeItem('wmids');localStorage.removeItem('wme')}catch(e){}
+ sTokSet(''); delCookie('wz');
+ db.profile=null; db.mineIds=[]; db.mine=''; db.usedPw=usedLoad(); db.outbox=[];
+ window._authDead=0; window._authMsg=''; window._st=''; window._stExp=false; window._pendD=null;
+ try{localStorage.removeItem('wpend')}catch(e){}
+ save(); draft={};
+ view={name:'login'}; login();
 }
 function vBooked(mv){
  const bk=(db.bookings||[]).filter(b=>+b.ri===db.stu&&!b.cancelled);
@@ -1701,7 +1755,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;window.cancelM
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=179;
+const VER=180;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1728,7 +1782,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='179';
+ const SWV='180';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
