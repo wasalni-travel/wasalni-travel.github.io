@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="193">
-<!-- ver 193 -->
+<meta name="app-ver" content="194">
+<!-- ver 194 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -496,7 +496,7 @@ async function publish(obj){
    if(r&&r.ok)return true;
    if(r&&r.why==='closed'){alert(regClosedAlert());return false}
    if(r&&r.why==='auth'){window._lastReject=true;sessionDead();return false}
-   if(r&&r.why==='already')return true;
+   if(r&&r.why==='already'){window._voteAlready=1;return true}
    if(r&&r.why==='missing')return true;   /* nothing to retry: the server answered, the details are incomplete */
   }
   if(obj&&obj.k==='c'&&!SBADMIN&&sTok()){
@@ -1075,7 +1075,7 @@ function vDataCard(mv){
  return `<div class="card" style="margin-top:20px">
   <div class="row"><span class="t2">الاسم</span><span class="t1">${esc(mv.n||'')}</span></div>
   <div class="row" style="margin-top:10px"><span class="t2">التليفون</span><span class="t1" dir="ltr">${esc(mv.ph||'')}</span></div>
-  <div class="row" style="margin-top:10px"><span class="t2">الرحلة</span><span class="t1">${vlabel(mv.d||'both')}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">الرحلة</span><span class="t1">${mv.d?vlabel(mv.d):'—'}</span></div>
   <div class="row" style="margin-top:10px"><span class="t2">المحطة</span><span class="t1">${esc(mv.st||'')}</span></div>
  </div>`;
 }
@@ -1262,8 +1262,16 @@ async function confirmVote(){
  if(db.vdel)delete db.vdel[db.stu];
  const img=(db.photos||{})[db.stu]||'';
  save();
- window._lastReject=false;
+ window._lastReject=false; window._voteAlready=0;
  const okV=await publish({k:'v',i:db.stu,d:rec.d,t:rec.t,n:nm,ph:ph,st:st,c:cy,img:img});
+ if(window._voteAlready){
+  window._voteAlready=0; delete db.votes[db.stu]; save();
+  try{localStorage.removeItem('wpend')}catch(e){} window._pendD=null; window._vStep=null;
+  await sync(true);
+  const mv=(db.votes||{})[db.stu]||{}; window._justRegistered=0;
+  view={name:'vote'}; vRegistered(mv);
+  return;
+ }
  if(!okV&&window._lastReject){delete db.votes[db.stu];save();vote();return}
  try{logApp(true)}catch(e){}
  window._justRegistered=Date.now();
@@ -1510,6 +1518,8 @@ function newCycle(){
  save(); send({k:'cy',n:n,t:t}); sync(true); adminVotes();
 }
 function adminVotes(){
+ if(db.auth==='admin'&&!SBADMIN&&!window._adminAsked){window._adminAsked=1;needAdmin(()=>{window._adminAsked=0;go('adminvotes')});return}
+ window._adminAsked=0;
  if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
  view={name:'adminvotes'};
  const c=voteCounts();
@@ -1620,6 +1630,8 @@ function adminStats(){
 
 function admin(){
  if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ if(!SBADMIN&&!window._adminAsked){window._adminAsked=1;needAdmin(()=>{window._adminAsked=0;go('admin')});return}
+ window._adminAsked=0
  try{ensureBoth(true)}catch(e){}
  const cards=db.trips.map(t=>{const bk=bookingsOf(t.id);
   return `<button class="card" onclick="adminTrip('${t.id}')" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer"><div class="row"><div><div class="t1">${esc(tripHead(t))}</div>
@@ -1779,7 +1791,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;window.cancelM
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=193;
+const VER=194;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1806,7 +1818,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='193';
+ const SWV='194';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
