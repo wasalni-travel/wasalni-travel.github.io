@@ -1,5 +1,5 @@
-const C='wasalni-v182';
-const VER='182';
+const C='wasalni-v183';
+const VER='183';
 const seen=new Map();
 self.addEventListener('message',e=>{try{
   if(e.data&&e.data.ver&&e.source&&e.source.id)seen.set(e.source.id,String(e.data.ver));

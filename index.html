@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="182">
-<!-- ver 182 -->
+<meta name="app-ver" content="183">
+<!-- ver 183 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -468,7 +468,7 @@ async function adminRoute(obj){
  if(k==='v'){await adminDo('vote_upsert',{i:obj.i,d:obj.d,t:obj.t||Date.now(),n:obj.n||'',ph:obj.ph||'',st:obj.st||'',c:obj.c||0,e:obj.e||Date.now(),img:obj.img||null,del:false});return true}
  if(k==='vd'){await adminDo('vote_del',{i:obj.i});return true}
  if(k==='att'){await adminDo('att_set',{code:obj.i,d:obj.d,v:obj.v||'',n:obj.n||'',st:obj.st||''});return true}
- if(k==='ro'){await adminDo('state_set',{k:'regOpen',v:{on:!!obj.on,t:obj.t||Date.now()}});return true}
+ if(k==='ro'){return await adminDo('state_set',{k:'regOpen',v:{on:!!obj.on,t:obj.t||Date.now()}})}
  if(k==='cy'){await adminDo('state_set',{k:'cycle',v:{n:obj.n||0,t:obj.t||Date.now()}});return true}
  if(k==='apd'){await adminDo('app_del',{id:obj.id});return true}
  if(k==='tr1'&&obj.t&&obj.t.id){
@@ -700,9 +700,12 @@ function vBooked(mv){
  ${(t&&!late)?`<div class="card" style="margin-top:12px"><div class="row"><span class="t2">ميعاد الرحلة</span><span class="t1">${esc(bk.map(b=>{const x=trip(b.tripId);return x?((x.dir||'out')==='back'?'الرجوع ':'الذهاب ')+x.time:''}).filter(Boolean).join(' • ')||t.time)}</span></div>
   <div class="row" style="margin-top:10px"><span class="t2">السواق</span><span class="t1">${esc(t.driver||'')}</span></div>
   <div class="row" style="margin-top:10px"><span class="t2">العربية</span><span class="t1">${esc(t.plate||'')}</span></div></div>`:''}
- ${totalCard(bk[0])}
- <button class="btn ghost" onclick="cancelMine()" style="margin-top:12px">إلغاء الحجز</button>
- <button class="btn ghost" onclick="go('home')">الرئيسية</button>`);
+ <div class="card" style="margin-top:12px">
+  <div class="row"><span class="t2">إجمالي رايح</span><span class="price">${ar(ONE)} <span style="font-size:12px">ج</span></span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">إجمالي جاي</span><span class="price">${ar(ONE)} <span style="font-size:12px">ج</span></span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">إجمالي رايح و جاي</span><span class="price">${ar(roundPrice())} <span style="font-size:12px">ج</span></span></div>
+ </div>
+ <button class="btn ghost" onclick="go('home')" style="margin-top:12px">الرئيسية</button>`);
 }
 async function cancelMine(){
  const all=(db.bookings||[]).filter(b=>+b.ri===db.stu&&!b.cancelled);
@@ -972,12 +975,15 @@ function regState(){try{const r=db&&db.regOpen;return {on:!!(r&&r.on),t:(r&&r.t)
 async function regKnown(){if(db.regOpen===undefined||(Date.now()-(LASTSYNC||0))>8000){try{await Promise.race([sync(true),new Promise(r=>setTimeout(r,3000))])}catch(e){}}return isRegOpen()}
 function isRegOpen(){return regState().on}
 function regClosedAlert(){return 'مش متاح دلوقتي. جرّب تاني بعد شوية.'}
-function toggleReg(){
+async function toggleReg(){
  if(db.auth!=='admin')return;
  const on=!isRegOpen(), t=Date.now();
- db.regOpen={on:on,t:t}; save();
- send({k:'ro',on:on?1:0,t:t});
- sync(true); adminVotes();
+ db.regOpen={on:on,t:t}; save(); try{adminVotes()}catch(e){}
+ let ok=false;
+ try{ ok=await send({k:'ro',on:on?1:0,t:t}) }catch(e){ ok=false }
+ await sync(true);
+ if(isRegOpen()!==on){ alert('مقدرتش أعدّل حالة التسجيل — اتأكد إنك داخل أدمن وجرّب تاني.'); }
+ try{adminVotes()}catch(e){}
 }
 function vPend(){let d=window._pendD;if(!d){try{d=localStorage.getItem('wpend')||''}catch(e){d=''}}return d}
 function vSetPend(d){window._pendD=d;try{localStorage.setItem('wpend',d)}catch(e){}}
@@ -1755,7 +1761,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;window.cancelM
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=182;
+const VER=183;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1782,7 +1788,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='182';
+ const SWV='183';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
