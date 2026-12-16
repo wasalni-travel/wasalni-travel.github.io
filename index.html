@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="188">
-<!-- ver 188 -->
+<meta name="app-ver" content="189">
+<!-- ver 189 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -703,7 +703,7 @@ function vBooked(mv){
   ${(function(){const d=mv.d||'out';
    const sum={out:0,back:0}; let any=false;
    bk.forEach(b=>{const x=trip(b.tripId);const dd=(x&&x.dir==='back')?'back':'out';const v=(b.paid!=null)?+b.paid:+((x&&x.price)||0);sum[dd]+=v;any=true});
-   if(!any){ if(d==='back')sum.back=ONE; else if(d==='both'){sum.out=ONE;sum.back=ONE} else sum.out=ONE }
+   if(!any){ if(d==='back')sum.back=ONE; else if(d==='both'){sum.out=roundPrice();sum.back=0} else sum.out=ONE }   /* a round trip is ١٣٠ in one line, never ٧٠+٧٠ */
    const row=(l,v,mt)=>`<div class="row"${mt?' style="margin-top:10px"':''}><span class="t2">${l}</span><span class="price">${ar(v)} <span style="font-size:12px">ج</span></span></div>`;
    if(d==='both')return row('إجمالي رايح و جاي',sum.out+sum.back,false);
    if(d==='back')return row('إجمالي جاي',sum.back,false);
@@ -1778,7 +1778,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;window.cancelM
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=188;
+const VER=189;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1805,7 +1805,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='188';
+ const SWV='189';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
