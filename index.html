@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="196">
-<!-- ver 196 -->
+<meta name="app-ver" content="197">
+<!-- ver 197 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -229,6 +229,12 @@ try{
   try{sync(true)}catch(e){}
  }).catch(()=>{})}
 }catch(e){}
+try{
+ setInterval(()=>{try{if(!document.hidden&&Date.now()-(LASTSYNC||0)>60000)sync(true)}catch(e){}},60000);
+ document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&Date.now()-(LASTSYNC||0)>30000)sync(true)}catch(e){}});
+ window.addEventListener('focus',()=>{try{if(Date.now()-(LASTSYNC||0)>30000)sync(true)}catch(e){}});
+ window.addEventListener('online',()=>{try{_flushNext=0;flushOutbox()}catch(e){}});
+}catch(e){}
 try{logOpen()}catch(e){}
 try{if(db.stu!=null){const own=(db.bookings||[]).filter(b=>+b.ri===db.stu).map(b=>b.id);if(own.length){db.mineIds=[...new Set([...(db.mineIds||[]),...own])];db.mine=db.mineIds[db.mineIds.length-1];save()}}}catch(e){}
 function usedLoad(){try{return JSON.parse(localStorage.getItem('wused')||'[]')}catch(e){return []}}
@@ -445,7 +451,14 @@ async function syncSB(force){
   return true;
  }catch(e){return false}
 }
-let RTW=null, RTREF=0, RTok=false;
+let RTW=null, RTREF=0, RTok=false, _syncT=null;
+function autoSync(minGap){
+ try{if(document.hidden)return}catch(e){}
+ const gap=minGap||15000, since=Date.now()-(LASTSYNC||0);
+ clearTimeout(_syncT);
+ if(since>=gap){_syncT=setTimeout(()=>{try{sync(true)}catch(e){}},250);return}
+ _syncT=setTimeout(()=>{try{autoSync(gap)}catch(e){}},gap-since+100);
+}
 function rtSend(topic,event,payload){try{RTW.send(JSON.stringify({topic:topic,event:event,payload:payload||{},ref:String(++RTREF)}))}catch(e){}}
 function startRealtime(){
  try{
@@ -456,7 +469,7 @@ function startRealtime(){
    RTok=true;
    clearInterval(window._rtH); window._rtH=setInterval(()=>rtSend('phoenix','heartbeat',{}),25000);
   };
-  RTW.onmessage=function(m){try{const d=JSON.parse(m.data);if(d&&d.event==='postgres_changes'){sync(true)}}catch(e){}};
+  RTW.onmessage=function(m){try{const d=JSON.parse(m.data);if(d&&d.event==='postgres_changes'){autoSync(15000)}}catch(e){}};
   RTW.onclose=function(){RTok=false;clearInterval(window._rtH);setTimeout(startRealtime,8000)};
   RTW.onerror=function(){try{RTW.close()}catch(e){}}
  }catch(e){setTimeout(startRealtime,15000)}
@@ -542,9 +555,12 @@ async function send(obj){
  if(['b','c','v'].indexOf(obj&&obj.k)<0)return false;   /* nothing to retry: this kind has no server path */
  db.outbox=(db.outbox||[]).concat([obj]); save(); return false;
 }
+let _flushNext=0,_flushTries=0,_flushT=null;
+function flushSoon(ms){try{clearTimeout(_flushT);_flushT=setTimeout(()=>{flushOutbox().catch(()=>{})},Math.max(800,ms||0))}catch(e){}}
 async function flushOutbox(){
  if(window._authDead)return;
  if(window._flushing)return;                       /* one flush at a time: an event is published once */
+ if(Date.now()<_flushNext)return;                  /* backing off: do not hammer the server */
  window._flushing=1;
  const resolved=new Set();
  try{
@@ -556,7 +572,10 @@ async function flushOutbox(){
    window._lastReject=false;
    let ok=false;
    try{ ok=await publish(ev) }catch(e){ ok=false }
-   if(ok){ if(ev&&ev.k==='c'&&ev.id){try{killLocal([ev.id])}catch(e){}} resolved.add(ev);continue}
+   if(ok){
+    if(ev&&ev.k==='c'&&ev.id){try{killLocal([ev.id])}catch(e){}}
+    if(ev&&ev.k==='v'&&db.votes&&db.votes[ev.i]){try{delete db.votes[ev.i].q;save()}catch(e){}}
+    resolved.add(ev);continue}
    if(window._lastReject){resolved.add(ev);continue}       /* the server said no: never retry */
    if(window._authDead){resolved.add(ev);continue}         /* dead session: never retry */
    if(['b','c','v'].indexOf(ev.k)<0){resolved.add(ev);continue}
@@ -564,7 +583,14 @@ async function flushOutbox(){
   }
  }finally{
   db.outbox=(db.outbox||[]).filter(ev=>!resolved.has(ev));   /* keep anything queued while we were working */
-  save(); window._flushing=0; try{redraw()}catch(e){}
+  save(); window._flushing=0;
+  if((db.outbox||[]).length){
+   _flushTries++;
+   const base=Math.min(60000,2000*Math.pow(2,Math.min(5,_flushTries-1)));
+   const wait=base+Math.floor(Math.random()*1200);
+   _flushNext=Date.now()+wait; flushSoon(wait);
+  }else{ _flushTries=0; _flushNext=0 }
+  try{redraw()}catch(e){}
  }
 }
 function pending(){return (db.outbox||[]).length}
@@ -1004,6 +1030,7 @@ function vote(){
  if(!stuOk()){view={name:'login'};return login()}
  view={name:'vote'};
  const cy=cycleNow(),mv=(db.votes||{})[db.stu];
+ if(mv&&mv.c===cy&&mv.q&&!isDel(db.stu)){view={name:'notsaved'};return vNotSaved('')}
  const mine=(mv&&mv.c===cy&&!isDel(db.stu))?mv:null;
  if(mine){ if(window._justRegistered&&Date.now()-window._justRegistered<120000)return vDone(mine); return vRegistered(mine) }
  if(!window._vSynced){window._vSynced=1;sync(true).then(()=>{try{if(view.name==='vote')vote()}catch(e){}}).catch(()=>{})}
@@ -1149,8 +1176,11 @@ function doneScreen(){
  vDone((db.votes||{})[db.stu]||{});
 }
 function vRetry(){
+ const mv=(db.votes||{})[db.stu]||{};
+ if(!window._pendD&&mv.d)window._pendD=mv.d;
+ if(!window._st&&mv.st)window._st=mv.st;
  try{ if(db.votes)delete db.votes[db.stu]; db.outbox=(db.outbox||[]).filter(e=>!(e&&e.k==='v')); save() }catch(e){}
- window._justRegistered=0; confirmVote();
+ window._justRegistered=0; _flushNext=0; confirmVote();
 }
 function vNotSaved(why){
  const msg=(why==='missing')?'البيانات مش كاملة — راجع الاسم والتليفون والمحطة وجرّب تاني.'
@@ -1287,9 +1317,11 @@ async function confirmVote(){
  if(!okV){
   const _why=window._vWhy||''; window._vWhy='';
   window._queued=1; window._vStep=null;
+  try{db.votes[db.stu]=Object.assign({},db.votes[db.stu],{q:1});save()}catch(e){}
   view={name:'notsaved'};
   return vNotSaved(_why);
  }
+ try{if(db.votes&&db.votes[db.stu]&&db.votes[db.stu].q){delete db.votes[db.stu].q;save()}}catch(e){}
  try{logApp(true)}catch(e){}
  window._justRegistered=Date.now();
  window._full=0;
@@ -1808,7 +1840,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=196;
+const VER=197;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1835,7 +1867,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='196';
+ const SWV='197';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
