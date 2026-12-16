@@ -608,6 +608,8 @@ function home(){
 }
 function enterStudent(){
  if(!stuOk()){view={name:'login'};return login()}
+ const mv=(db.votes||{})[db.stu]||{};
+ if(mv.c===cycleNow()&&!isDel(db.stu)&&profOk()){view={name:'direction'};return direction()}
  window._vStep='dir'; vote();
 }
 function direction(){
@@ -1122,8 +1124,7 @@ function vote(){
  const mine=(mv&&mv.c===cy&&!isDel(db.stu))?mv:null;
  if(mine)return vDone(mine);
  if(!isRegOpen())return vClosed();
- const p=db.profile||{};
- if(!nameOk(p.name||'')||!(p.phone||'').trim()){window._vStep='info';return vInfo()}
+ if(!profOk()){view={name:'profile'};return profile()}
  if(window._vStep!=='stop')window._vStep='dir';
  if(window._vStep==='stop')return vStop();
  return vDir();
