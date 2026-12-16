@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="175">
-<!-- ver 175 -->
+<meta name="app-ver" content="176">
+<!-- ver 176 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -1122,7 +1122,7 @@ function vote(){
  view={name:'vote'};
  const cy=cycleNow(),mv=(db.votes||{})[db.stu];
  const mine=(mv&&mv.c===cy&&!isDel(db.stu))?mv:null;
- if(mine)return vDone(mine);
+ if(mine)return vRegistered(mine);
  if(!isRegOpen())return vClosed();
  if(!profOk()){view={name:'profile'};return profile()}
  if(window._vStep!=='stop')window._vStep='dir';
@@ -1181,13 +1181,33 @@ function vClosed(){
  <a class="btn" href="${waLink(WA1)}" style="display:block;text-align:center;text-decoration:none;margin-top:18px">واتساب ${WA1D}</a>
  <button class="btn ghost" onclick="go('home')">رجوع</button>`);
 }
+function vDataCard(mv){
+ return `<div class="card" style="margin-top:20px">
+  <div class="row"><span class="t2">الاسم</span><span class="t1">${esc(mv.n||'')}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">التليفون</span><span class="t1" dir="ltr">${esc(mv.ph||'')}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">الرحلة</span><span class="t1">${vlabel(mv.d||'both')}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">المحطة</span><span class="t1">${esc(mv.st||'')}</span></div>
+ </div>`;
+}
 function vDone(mv){
- $(brand('طالب')+`<div style="text-align:center;margin-top:26px">
+ $(brand('طالب')+`<div style="text-align:center;margin-top:14px">
  <div style="width:92px;height:92px;border-radius:50%;background:rgba(53,211,143,.14);border:2px solid #35D38F;display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto;color:#35D38F">✓</div>
- <h1 style="margin-top:18px;font-size:27px">تم التسجيل بنجاح</h1>
+ <h1 style="margin-top:16px;font-size:27px">تم التسجيل بنجاح</h1>
  <div class="sub" style="margin-top:8px">شكراً ليك — ربنا يوفقك في رحلتك.</div>
  </div>
- <button class="btn ghost" onclick="go('home')" style="margin-top:26px">الرئيسية</button>`);
+ ${vDataCard(mv)}
+ <button class="btn ghost" onclick="go('home')" style="margin-top:20px">الرئيسية</button>`);
+}
+function vRegistered(mv){
+ $(brand('طالب')+`<div style="text-align:center;margin-top:14px">
+ <div style="width:92px;height:92px;border-radius:50%;background:rgba(255,194,75,.14);border:2px solid #FFC24B;display:flex;align-items:center;justify-content:center;font-size:44px;margin:0 auto;color:#FFC24B">✓</div>
+ <h1 style="margin-top:16px;font-size:26px">انت مسجل خلاص</h1>
+ <div class="sub" style="margin-top:8px">التسجيل مرة واحدة بس — مش هينفع تسجل تاني.</div>
+ </div>
+ ${vDataCard(mv)}
+ <div class="card" style="margin-top:12px;border-color:rgba(255,194,75,.4)"><div class="t2">لو محتاج تغيّر حاجة في تسجيلك كلمنا على واتساب.</div>
+ <a class="btn ghost" href="${waLink(WA1)}" style="display:block;text-align:center;text-decoration:none;margin-top:10px">واتساب ${WA1D}</a></div>
+ <button class="btn ghost" onclick="go('home')" style="margin-top:12px">الرئيسية</button>`);
 }
 function recVote(d){
  if(db.stu==null||db.stu<0)return;
@@ -1885,7 +1905,7 @@ window.myTrip=myTrip;window.cancel=cancel;window.cancelMine=cancelMine;
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.setDir=setDir;window.draft=draft;window.render=render;
-const VER=175;
+const VER=176;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1912,7 +1932,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='175';
+ const SWV='176';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
