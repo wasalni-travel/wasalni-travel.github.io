@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="200">
-<!-- ver 200 -->
+<meta name="app-ver" content="201">
+<!-- ver 201 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -1058,6 +1058,12 @@ function vote(){
  const cy=cycleNow(),mv=(db.votes||{})[db.stu];
  if(mv&&mv.c===cy&&mv.q&&!isDel(db.stu)){view={name:'notsaved'};return vNotSaved('')}
  const mine=(mv&&mv.c===cy&&!isDel(db.stu))?mv:null;
+ if(mine&&!window._vSynced){                 /* a remembered registration is only a claim: ask the server */
+  window._vSynced=1;
+  sync(true).then(()=>{try{if(view.name==='vote')vote()}catch(e){}})
+   .catch(()=>{try{if(view.name==='vote')vRegistered(mine)}catch(e){}});
+  return;
+ }
  if(mine){ if(window._justRegistered&&Date.now()-window._justRegistered<120000)return vDone(mine); return vRegistered(mine) }
  if(!window._vSynced){window._vSynced=1;sync(true).then(()=>{try{if(view.name==='vote')vote()}catch(e){}}).catch(()=>{})}
  if(!isRegOpen())return vClosed();
@@ -1310,11 +1316,7 @@ function chooseStop(el){
 async function confirmVote(){
  if(!stuOk()){view={name:'login'};return login()}
  const cy=cycleNow(), cur=(db.votes||{})[db.stu]||{};
- if(!(cur.c===cy&&!isDel(db.stu))&&!(await regKnown())){return}
- if(cur.c===cy&&!isDel(db.stu)){
-  alert('انت سجلت خلاص النهاردة.');
-  return;
- }
+ /* no device-side "already registered" guard: the server is the only authority */
  let pd=window._pendD; if(!pd){try{pd=localStorage.getItem('wpend')||''}catch(e){pd=''}}
  if(!pd)pd=(cur.d||'');
  const prof=Object.assign({},db.profile||{});
@@ -1881,7 +1883,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=200;
+const VER=201;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1902,13 +1904,12 @@ function checkVer(){
    if(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))return;
    let last=0;try{last=+(sessionStorage.getItem('wzReload')||0)}catch(e){}
    if(Date.now()-last<120000)return;
-   if(view.name==='login')return;
    try{sessionStorage.setItem('wzReload',String(Date.now()))}catch(e){}
    location.reload()}
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='200';
+ const SWV='201';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
@@ -1921,6 +1922,7 @@ if('serviceWorker' in navigator){
    try{if(sessionStorage.getItem('wasalni_swv')===SWV)return;sessionStorage.setItem('wasalni_swv',SWV)}catch(e){}
    location.reload()}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
+ setInterval(()=>{try{if(!document.hidden)checkVer()}catch(e){}},300000);
  setTimeout(checkVer,3000);
 }
 function bootSync(){sync(true).then(ok=>{try{logApp()}catch(e){}try{startRealtime()}catch(e){}if(!ok)setTimeout(bootSync,5000)}).catch(()=>setTimeout(bootSync,5000))}
