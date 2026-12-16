@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="180">
-<!-- ver 180 -->
+<meta name="app-ver" content="181">
+<!-- ver 181 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -347,7 +347,7 @@ function mineBooking(){const id=myId();return db.bookings.find(b=>b.id===id)}
 function addMine(id){db.mineIds=myIds().concat([id]);db.mine=id;try{localStorage.setItem('wmids',JSON.stringify(db.mineIds));localStorage.setItem('wme',id)}catch(e){}}
 function clearMine(){db.mineIds=[];db.mine='';try{localStorage.removeItem('wmids');localStorage.removeItem('wme')}catch(e){}}
 function needReturn(){const all=mineAll();if(!all.length)return false;const d=all[0]?trip(all[0].tripId):null;if(!d)return false;const hasOpp=all.some(b=>{const bt=trip(b.tripId);return bt&&(bt.dir||'out')!==(d.dir||'out')});return (db.mineIds||[]).length<2&&!hasOpp}
-function myTotal(){return mineAll().reduce((s,b)=>s+(b.paid||(trip(b.tripId)||{}).price||0),0)}
+function myTotal(){const list=(db.bookings||[]).filter(b=>+b.ri===db.stu&&!b.cancelled);return list.reduce((s,b)=>s+((b.paid!=null)?+b.paid:+((trip(b.tripId)||{}).price||0)),0)}
 function totalCard(b){
  const n=(db.bookings||[]).filter(x=>+x.ri===db.stu&&!x.cancelled).length;
  const mv=(db.votes||{})[db.stu]||{};
@@ -1755,7 +1755,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;window.cancelM
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=180;
+const VER=181;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1782,7 +1782,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='180';
+ const SWV='181';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
