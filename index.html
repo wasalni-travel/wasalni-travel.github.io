@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="183">
-<!-- ver 183 -->
+<meta name="app-ver" content="184">
+<!-- ver 184 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -449,7 +449,7 @@ function startRealtime(){
  }catch(e){setTimeout(startRealtime,15000)}
 }
 async function adminDo(kind,payload){
- if(!SBADMIN)return false;
+ if(!SBADMIN){ if(db.auth==='admin')needAdmin(null); return false }
  try{await sbRpc('admin_apply',{pw:SBADMIN,kind:kind,payload:payload});return true}catch(e){return false}
 }
 async function sync(force){
@@ -735,6 +735,14 @@ function killLocal(ids){
  save();
 }
 function cancel(id){if(!id)return;killLocal([id]);send({k:'c',id:id});sync(true)}
+function needAdmin(then){
+ if(SBADMIN)return true;
+ if(db.auth!=='admin')return false;
+ window._afterAdmin=(typeof then==='function')?then:null;
+ window._authNote='اكتب باسورد الأدمن تاني عشان التعديل يتم.';
+ view={name:'pass'}; askPass('admin');
+ return false;
+}
 function askPass(role){
  const t=role==='admin'?'الأدمن':'السواق';
  $(brand('باسوورد')+`<div class="center">
@@ -742,6 +750,7 @@ function askPass(role){
  <h1 style="margin-top:16px">باسوورد ${t}</h1><div class="sub">محدش يدخل غيرك</div></div>
  <div class="card" style="margin-top:26px"><label>الباسوورد</label>
  <input id="pw" type="password" placeholder="••••" onkeydown="if(event.key==='Enter')checkPass('${role}')"></div>
+ ${window._authNote?`<div class="small" style="color:#FFC24B;margin-top:8px">${esc(window._authNote)}</div>`:''}
  <button class="btn" onclick="checkPass('${role}')">دخول</button>
  <button class="btn ghost" onclick="go('home')">رجوع</button></div>`);
  setTimeout(()=>{const e=document.getElementById('pw');if(e)e.focus()},80);
@@ -755,7 +764,9 @@ async function checkPass(role){
   if(role==='driver'){SBDRIVER=v;sbRpc('driver_ok',{pw:v}).then(ok=>{if(!ok)SBDRIVER='';sync(true)}).catch(()=>{SBDRIVER='';sync(true)})}
   db.auth=role; try{localStorage.setItem('wauth',role)}catch(e){}
   rememberMe();
+  const _af=window._afterAdmin; window._afterAdmin=null; window._authNote='';
   go(role);
+  if(_af){setTimeout(()=>{try{_af()}catch(e){}},120);return}
  } else alert('الباسوورد غلط');
 }
 function adminSecurity(){
@@ -977,6 +988,7 @@ function isRegOpen(){return regState().on}
 function regClosedAlert(){return 'مش متاح دلوقتي. جرّب تاني بعد شوية.'}
 async function toggleReg(){
  if(db.auth!=='admin')return;
+ if(!needAdmin(()=>toggleReg()))return;
  const on=!isRegOpen(), t=Date.now();
  db.regOpen={on:on,t:t}; save(); try{adminVotes()}catch(e){}
  let ok=false;
@@ -1761,7 +1773,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;window.cancelM
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=183;
+const VER=184;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1788,7 +1800,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='183';
+ const SWV='184';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
