@@ -1,0 +1,1906 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A1B2E">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="وصلني">
+<meta name="app-ver" content="170">
+<!-- ver 170 -->
+<meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
+<meta property="og:site_name" content="وصلني">
+<meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
+<meta property="og:type" content="website">
+<title>وصلني</title>
+<style>
+:root{--navy:#071322;--navy2:#0A1B2E;--card:rgba(255,255,255,.06);--line:rgba(255,194,75,.28);
+--gold:#FFC24B;--orange:#FF8A3C;--muted:#9FB6CE;--green:#63D29B}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(120% 60% at 50% 0%,#123A5C 0%,var(--navy2) 45%,var(--navy) 100%);
+color:#fff;font-family:'Noto Kufi Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+min-height:100dvh;display:flex;justify-content:center}
+#app{width:100%;max-width:520px;min-height:100dvh;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(26px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-top:2px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,var(--orange),var(--gold));
+display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#071322}
+.bname{font-size:19px;font-weight:900;line-height:1.1}
+.bsub{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1.5px;direction:ltr}
+.role{font-size:12px;font-weight:800;color:var(--muted);background:rgba(255,255,255,.07);
+border:1.5px solid var(--line);padding:7px 14px;border-radius:20px}
+h1{font-size:26px;font-weight:900;line-height:1.3}
+h2{font-size:18px;font-weight:900;margin:18px 0 10px}
+.sub{font-size:14px;font-weight:700;color:var(--muted);line-height:1.6}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+.card.sel{border-color:var(--gold);background:rgba(255,194,75,.12)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.divider{height:1.5px;background:rgba(255,255,255,.1);margin:12px 0}
+.btn{display:block;width:100%;text-align:center;border:0;background:linear-gradient(90deg,var(--orange),var(--gold));
+color:#071322;font-size:18px;font-weight:900;padding:16px;border-radius:16px;margin-top:14px;
+font-family:inherit;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid var(--line)}
+.btn:active{transform:scale(.99)}
+.chip{display:inline-block;background:rgba(255,194,75,.16);color:var(--gold);font-size:12px;font-weight:900;
+padding:6px 12px;border-radius:15px}
+.chip.grey{background:rgba(255,255,255,.08);color:var(--muted)}
+.price{font-size:20px;font-weight:900;color:var(--gold)}
+.t1{font-size:17px;font-weight:900}
+.t2{font-size:12.5px;font-weight:700;color:var(--muted)}
+.bus{border:2px solid rgba(255,194,75,.35);border-radius:22px;padding:14px 10px;background:rgba(255,255,255,.04);margin-top:12px}
+.seatrow{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
+.seatrow.front{margin-bottom:14px}
+.seat{width:62px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+font-size:19px;font-weight:900;border:2px solid rgba(255,194,75,.55);color:var(--gold);
+background:rgba(255,194,75,.08);font-family:inherit;cursor:pointer}
+.seat.taken{border-color:rgba(255,255,255,.16);color:#7E93A8;background:rgba(255,255,255,.06);cursor:not-allowed}
+.seat.mine{border-color:var(--gold);background:linear-gradient(140deg,var(--orange),var(--gold));color:#071322}
+.driver{width:62px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+font-size:11px;font-weight:900;color:var(--muted);border:2px dashed rgba(255,255,255,.22)}
+.legend{display:flex;gap:12px;justify-content:center;margin-top:10px;font-size:11px;font-weight:800;color:var(--muted);flex-wrap:wrap}
+.dotl{width:11px;height:11px;border-radius:4px;display:inline-block;margin-left:5px;vertical-align:-1px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,var(--orange),var(--gold));
+color:#071322;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex:0 0 38px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1.5px solid rgba(255,255,255,.07)}
+.li:last-child{border-bottom:0}
+.ok{color:var(--green);font-size:12px;font-weight:900}
+input,select{width:100%;background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:14px;
+color:#fff;font-family:inherit;font-size:16px;font-weight:800;padding:13px 14px;margin-top:8px;outline:none}
+input::placeholder{color:#5F7A93}
+select option{background:#0A1B2E;color:#fff}
+label{font-size:12px;font-weight:800;color:var(--muted)}
+.banner{background:rgba(99,210,155,.12);border:1.5px solid var(--green);border-radius:18px;padding:14px;text-align:center;margin-top:12px}
+.pill{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center}
+.small{font-size:11px;color:#5F7A93;text-align:center;margin-top:auto;padding-top:18px;line-height:1.7}
+.big{font-size:64px;font-weight:900;color:var(--gold);line-height:1.1;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LS='wasalni_v2';
+const SB='https://cfggcplxpkyxfvjcgend.supabase.co';
+const SBA='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmZ2djcGx4cGt5eGZ2amNnZW5kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MjExMTEsImV4cCI6MjExMjk5NzExMX0.uU-SQmfW0IbdNfR3fUiTMRuXFZDioBO7fkFDeaIncCo';
+let SBADMIN='';   /* kept in memory only, never stored */
+function sTok(){try{return localStorage.getItem('wsess')||''}catch(e){return ''}}
+function sTokSet(v){try{if(v)localStorage.setItem('wsess',v);else localStorage.removeItem('wsess')}catch(e){}}
+let SBDRIVER='';
+function sbH(extra){return Object.assign({'apikey':SBA,'Authorization':'Bearer '+SBA,'Content-Type':'application/json'},extra||{})}
+async function sbRpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH(),body:JSON.stringify(body||{})});const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null}
+async function sbSel(t,q){const r=await fetch(SB+'/rest/v1/'+t+'?'+q,{headers:sbH()});const x=await r.text();if(!r.ok)throw new Error(x);return x?JSON.parse(x):[]}
+const ONE=70, BOTH=130, RT=ONE*2-BOTH;
+const WA1='201213336125', WA2='201500866508', WA1D='01213336125', WA2D='01500866508';
+const CODES_N=102;   /* 0 is his own code, 1-100 are the sheets, 101 is the disposable test code */   /* the codes themselves live on the server; the page only knows how many */
+function h32(x){let h=5381;for(let i=0;i<x.length;i++)h=((h*33)^x.charCodeAt(i))>>>0;return h.toString(16)}
+function normCode(x){return String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function codeIndex(x){return -1}   /* server decides now */
+function stuOk(){return db.stu!=null&&db.stu>=0&&db.stu<CODES_N}
+const NAME_ERR='اكتب اسمك ثنائي — كلمتين على الأقل';
+function nameWords(x){return String(x||'').trim().split(/\s+/).filter(w=>w.length>0)}
+function nameOk(x){return nameWords(x).length>=2}
+function nameErrShow(id,show){const e=document.getElementById(id);if(e)e.style.display=show?'block':'none'}
+const YEARS=['الأولى','التانية','التالتة','الرابعة','الخامسة'];
+const COLLEGES=['طب بشري','طب أسنان','صيدلة','تمريض','حاسبات ومعلومات'];
+function profOk(){return !!(db.profile&&db.profile.year&&db.profile.college)}
+function setYear(y){db.profile=Object.assign({},db.profile,{year:y});try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}profile()}
+function setCollege(c){db.profile=Object.assign({},db.profile,{college:c});try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}profile()}
+function pickPhoto(inp){
+ const f=inp.files&&inp.files[0]; if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{const im=new Image();
+  im.onload=()=>{const m=Math.min(im.width,im.height);
+   const c=document.createElement('canvas');c.width=220;c.height=220;
+   const g=c.getContext('2d');
+   g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,220,220);
+   db.photo=c.toDataURL('image/jpeg',0.7);
+   const mk=(sz,q)=>{const t2=document.createElement('canvas');t2.width=sz;t2.height=sz;
+     t2.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,sz,sz);
+     return t2.toDataURL('image/jpeg',q)};
+   let th=mk(72,0.34); if(th.length>2300)th=mk(56,0.28); if(th.length>2300)th=mk(44,0.24);
+   db.thumb=th;
+   try{localStorage.setItem('wthumb',db.thumb)}catch(e){}
+   try{localStorage.setItem('wphoto',db.photo)}catch(e){}
+   profile();};
+  im.src=rd.result};
+ rd.readAsDataURL(f);
+}
+function profile(){
+ if(!stuOk()){view={name:'login'};return login()}
+ const p=db.profile||{};
+ const yb=YEARS.map((n,i)=>{const y=i+1,on=p.year===y;
+  return `<button onclick="setYear(${y})" style="cursor:pointer;font-family:inherit;font-size:15px;font-weight:900;padding:12px 10px;border-radius:14px;border:1.5px solid ${on?'#FFC24B':'rgba(255,255,255,.18)'};background:${on?'rgba(255,194,75,.22)':'rgba(255,255,255,.06)'};color:#fff">${n}</button>`}).join('');
+ const cb=COLLEGES.map(c=>{const on=p.college===c;
+  return `<button onclick="setCollege('${c}')" style="cursor:pointer;font-family:inherit;font-size:15px;font-weight:900;padding:12px 10px;border-radius:14px;border:1.5px solid ${on?'#FFC24B':'rgba(255,255,255,.18)'};background:${on?'rgba(255,194,75,.22)':'rgba(255,255,255,.06)'};color:#fff">${c}</button>`}).join('');
+ $(brand('طالب')+`<h1>بياناتك</h1><div class="sub">مرة واحدة بس، وبعد كده التطبيق هيفتح على طول</div>
+ <div class="card" style="text-align:center">
+  <label style="display:block;text-align:right">صورتك <span style="color:#FFC24B;font-size:12px">(اختياري)</span></label>
+  <div class="small" style="text-align:right">مش مطلوبة عشان تكمّل — بتساعد السواق يعرفك بس.</div>
+  <div style="margin-top:10px">
+   ${db.photo?`<img src="${db.photo}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2.5px solid #FFC24B">`
+   :`<div style="width:96px;height:96px;border-radius:50%;margin:0 auto;border:2px dashed rgba(255,194,75,.5);display:flex;align-items:center;justify-content:center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFC24B" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>`}
+  </div>
+  <label class="btn ghost" style="margin-top:12px;display:block;cursor:pointer;font-family:inherit;text-align:center">
+   ${db.photo?'غيّر الصورة':'ارفع صورتك'}
+   <input type="file" accept="image/*" onchange="pickPhoto(this)" style="display:none">
+  </label>
+ </div>
+ <div class="card"><label style="display:block;text-align:right">اسمك</label>
+  <input id="pn" placeholder="اكتب اسمك" value="${esc((db.profile||{}).name||'')}" oninput="db.profile=Object.assign({},db.profile,{name:this.value})"></div>
+ <div class="card"><label style="display:block;text-align:right;margin-bottom:10px">السنة</label>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${yb}</div></div>
+ <div class="card"><label style="display:block;text-align:right;margin-bottom:10px">الكلية</label>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${cb}</div></div>
+ <button class="btn" onclick="saveProfile()" style="position:sticky;bottom:12px">يلا بينا</button>
+ <div class="small">${linkTxt()}</div>`);
+}
+function saveProfile(){
+ const nm=((document.getElementById('pn')||{}).value||((db.profile||{}).name)||'').trim();
+ if(nm)db.profile=Object.assign({},db.profile,{name:nm});
+ if(!nm)return alert('اكتب اسمك');
+ if(!db.profile||!db.profile.year)return alert('اختار السنة');
+ if(!db.profile.college)return alert('اختار الكلية');
+ try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}
+ rememberMe();
+ const reg={name:nm,yr:db.profile.year,col:db.profile.college,t:Date.now()};
+ db.regs=Object.assign({},db.regs); db.regs[db.stu]=reg;
+ if(db.thumb){db.photos=Object.assign({},db.photos);db.photos[db.stu]=db.thumb;try{localStorage.setItem('wph',JSON.stringify(db.photos))}catch(e){}}
+ save();
+ send({k:'r',i:db.stu,name:reg.name,yr:reg.yr,col:reg.col,t:reg.t,img:db.thumb||''});
+ try{localStorage.setItem('wlast',String(Date.now()))}catch(e){}
+ go('direction');
+}
+const STOPS=['بنك الإسكندرية - شارع شلتوت','جيهنا','كوبري الصحارة','أبو شلبي','الصالحية','الجامعة'];
+const SEATROWS=[[1,2],[3,4,5],[6,7,8],[9,10,11],[12,13,14]];
+let db=load(), view={name:'home'}, draft={}, SYNC=false, LASTSYNC=0, ROUND=false;
+const GEN='fresh-2026-12-16';
+try{
+ if(localStorage.getItem('wgen')!==GEN){
+  localStorage.setItem('wgen',GEN);
+  db.votes={}; db.att={}; db.usedPw=[]; db.regs={}; db.regDel=[]; db.freed=[];
+  db.bookings=[]; db.cancelled=[]; db.outbox=[]; db.photos={}; db.mineIds=[]; db.mine='';
+  try{localStorage.removeItem('wmids');localStorage.removeItem('wme');localStorage.removeItem('wph')}catch(e){}
+  save();
+ }
+}catch(e){}
+try{
+ const _m=recallMe();
+ if(!(db.profile&&db.profile.college)){
+  if(_m&&_m.p&&_m.p.college){db.profile=_m.p;try{localStorage.setItem('wprof',JSON.stringify(_m.p))}catch(e){}}
+ }
+ if(!db.auth){const _wa=localStorage.getItem('wauth')||((_m&&_m.a)?_m.a:'');if(_wa){db.auth=_wa;try{localStorage.setItem('wauth',_wa)}catch(e){}}}
+ if(db.stu===null||db.stu===undefined){
+  const _k=localStorage.getItem('wstuKeep')||localStorage.getItem('wstu')||(_m&&_m.s!=null?String(_m.s):null);
+  if(_k!==null&&_k!==undefined&&_k!==''){db.stu=Number(_k);try{localStorage.setItem('wstu',_k)}catch(e){}}
+ }
+ if(db.stu!==null&&db.stu!==undefined&&db.profile&&db.profile.college){try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}}
+}catch(e){}
+function isInstalled(){try{return !!((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)}catch(e){return false}}
+function logOpen(){
+ try{
+  if(!stuOk())return;
+  const now=Date.now(); let last=0; try{last=+(localStorage.getItem('wopLast')||0)}catch(e){}
+  if(now-last<30*60*1000)return;
+  try{localStorage.setItem('wopLast',String(now))}catch(e){}
+  const i=db.stu, cur=(db.opens||{})[i]||{};
+  const rec={n:(cur.n||0)+1,first:cur.first||now,last:now,st:isInstalled()};
+  db.opens=Object.assign({},db.opens||{}); db.opens[i]=rec;
+  save();
+  sbRpc('open_log',{p_code:i,p_t:now,p_st:!!rec.st,p_n:rec.n}).then(()=>{}).catch(()=>{});
+ }catch(e){}
+}
+try{logOpen()}catch(e){}
+try{if(db.stu!=null){const own=(db.bookings||[]).filter(b=>+b.ri===db.stu).map(b=>b.id);if(own.length){db.mineIds=[...new Set([...(db.mineIds||[]),...own])];db.mine=db.mineIds[db.mineIds.length-1];save()}}}catch(e){}
+function load(){let _o=null;try{const r=localStorage.getItem(LS);if(r)_o=JSON.parse(r)}catch(e){}
+ if(_o){
+  try{
+   if(!_o.auth){const _wa=localStorage.getItem('wauth');if(_wa)_o.auth=_wa}
+   if(!_o.profile){const _wp=localStorage.getItem('wprof');if(_wp)_o.profile=JSON.parse(_wp)}
+   if(_o.stu===null||_o.stu===undefined){const _k=localStorage.getItem('wstuKeep')||localStorage.getItem('wstu');if(_k!==null&&_k!=='')_o.stu=Number(_k)}
+  }catch(e){}
+  return _o;
+ }
+ return {trips:[
+  {id:'t1',dir:'out',from:'فاقوس',to:'جامعة الزقازيق الأهلية',time:'٣:٠٠ عصراً',price:70,driver:'محمد السواق',plate:'هايس أبيض',phone:'',stops:STOPS.slice(),started:false},
+  {id:'t2',dir:'back',from:'جامعة الزقازيق الأهلية',to:'فاقوس',time:'٦:٠٠ مساءً',price:70,driver:'محمد السواق',plate:'هايس أبيض',phone:'',stops:STOPS.slice(),started:false}],
+  drivers:[{id:'d1',name:'محمد السواق',phone:'',plate:'هايس أبيض'}], votes:{}, att:{}, opens:{}, cycle:{n:0,t:0}, vdel:{}, bookings:[], cancelled:[], usedPw:[], freed:[], regs:{}, regDel:[], photos:JSON.parse(localStorage.getItem('wph')||'{}'), thumb:localStorage.getItem('wthumb')||'', outbox:[], profile:JSON.parse(localStorage.getItem('wprof')||'null'), auth:'',   /* never restored from storage: the panel needs the password every session */ photo:localStorage.getItem('wphoto')||'', mine:localStorage.getItem('wme')||'',
+ mineIds:JSON.parse(localStorage.getItem('wmids')||'[]'),
+ stu:(localStorage.getItem('wstu')===null?null:Number(localStorage.getItem('wstu')))}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(db))}catch(e){}}
+const el=document.getElementById('app');
+let _rv='';
+const $=h=>{const keep=window.scrollY,same=(_rv===view.name);
+ const ae=document.activeElement;
+ const f=(ae&&ae.tagName==='INPUT'&&ae.id)?{id:ae.id,v:ae.value,s:ae.selectionStart,e:ae.selectionEnd}:null;
+ el.innerHTML=h;
+ if(f){const n=document.getElementById(f.id);
+  if(n){if(n.value!==f.v)n.value=f.v;try{n.focus();n.setSelectionRange(f.s,f.e)}catch(_){}}}
+ if(same){window.scrollTo(0,keep)}else{window.scrollTo(0,0);_rv=view.name}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function setCookie(k,v){try{document.cookie=k+'='+encodeURIComponent(v)+';path=/;max-age=31536000;SameSite=Lax'}catch(e){}}
+function getCookie(k){try{const m=document.cookie.match('(^|;)\\s*'+k+'=([^;]+)');return m?decodeURIComponent(m[2]):null}catch(e){return null}}
+function rememberMe(){
+ try{setCookie('wz',btoa(unescape(encodeURIComponent(JSON.stringify({s:db.stu,p:db.profile||null,a:db.auth||''}))))) }catch(e){}
+}
+function recallMe(){
+ try{const raw=getCookie('wz'); if(!raw)return null; return JSON.parse(decodeURIComponent(escape(atob(raw))))}catch(e){return null}
+}
+function yrLbl(y){if(y===null||y===undefined||y==='')return '';const n=Number(y);if(!isNaN(n)&&n>=1&&n<=YEARS.length)return YEARS[n-1];return String(y)}
+function ar(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
+function ava(i,letter,sz){const im=(db.photos||{})[i];
+ const s2=sz||34;
+ return im?`<img src="${im}" style="width:${s2}px;height:${s2}px;border-radius:50%;object-fit:cover;border:1.5px solid #FFC24B;flex:0 0 auto">`
+  :`<div class="av" style="width:${s2}px;height:${s2}px;flex:0 0 auto">${esc(letter||'•')}</div>`}
+function dirlbl(d){return d==='out'?'رايح':(d==='back'?'جاي':'رايح جاي')}
+function nowStr(){try{return new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function brand(role){const staff=(role==='السواق'||role==='الأدمن');
+ const _v=(db.stu!=null)?((db.votes||{})[db.stu]||{}):{};
+ const _nm=staff?'':((_v.n||(db.profile||{}).name||'').trim());
+ if(_nm){
+  return `<div class="top"><div class="brand">${ava(db.stu,(_nm||'•').trim()[0],44)}
+<div><div class="bname" style="font-size:22px">${esc(_nm)}</div><div class="bsub">WASALNI TRAVEL</div></div></div>
+<div style="display:flex;align-items:center;gap:8px"><div class="role">${role}</div></div></div>`;
+ }
+ return `<div class="top"><div class="brand"><div class="logo">و</div>
+<div><div class="bname">وصلني</div><div class="bsub">WASALNI TRAVEL</div></div></div>
+<div style="display:flex;align-items:center;gap:8px">${staff?`<span class="chip" style="font-size:13px">${nowStr()}</span>`:''}<div class="role">${role}</div></div></div>`}
+function trip(id){return db.trips.find(t=>t.id===id)}
+function bookingsOf(id){return (db.bookings||[]).filter(b=>b.tripId===id&&!b.cancelled)}
+function bothTrip(){return (db.trips||[]).find(t=>(t.dir||'')==='both')||null}
+function roundPrice(){const b=bothTrip();return (b&&+b.price)?+b.price:BOTH}
+function ensureBoth(pub){
+ if(db.bothDeleted)return null;
+ let b=bothTrip();
+ if(!b){
+  b={id:'t-both',dir:'both',from:'جامعة الزقازيق الأهلية',to:'فاقوس',time:'٤:٣٠ عصراً',price:BOTH,
+     driver:'محمد السواق',plate:'هايس أبيض',phone:'',stops:STOPS.slice(),started:false,
+     buses:[{id:'t-both-b1',drv:''}]};
+  db.trips=(db.trips||[]).concat([b]); save();
+ }
+ if(pub){const now=Date.now();if(!window.__bothPubAt||now-window.__bothPubAt>60000){window.__bothPubAt=now;try{pubTrips(b)}catch(e){}}}
+ return b;
+}
+function tripHead(t){
+ const f=(t&&t.from)||'فاقوس', to=(t&&t.to)||'جامعة الزقازيق الأهلية', d=(t&&t.dir)||'out';
+ if(d==='both')return f+' ⇄ '+to;
+ /* one-way: arrow points at the destination as stored; only flip a back trip whose from/to are still in the default (town first) order */
+ const flip=(d==='back')&&(String(f).indexOf('جامعة')<0);
+ return flip?(to+' ← '+f):(f+' ← '+to);
+}
+function tripStops(t){return (t&&t.stops&&t.stops.length)?t.stops.slice():STOPS.slice()}
+function tripBuses(t){if(!t)return[]; if(!t.buses||!t.buses.length)t.buses=[{id:t.id+'-b1',drv:''}]; return t.buses}
+function bookingsOfBus(tid,bid){const t=trip(tid); const first=tripBuses(t)[0]; return (db.bookings||[]).filter(b=>b.tripId===tid&&(b.bus||(first&&first.id))===bid)}
+function seatsIn(tid,bid){
+ const sm=db.seats||{}; let n=0, seen=false;
+ for(const k in sm){const p=k.split('|'); if(p[0]!==tid)continue; if(bid&&p[1]&&p[1]!==bid)continue; n++; seen=true}
+ if(seen)return n;
+ return bookingsOfBus(tid,bid).reduce((s,b)=>s+(+b.seats||1),0)
+}
+function busFree(t,bid){return Math.max(0,14-seatsIn(t.id,bid))}
+function tripTaken(t){
+ const sm=db.seats||{}; let n=0, seen=false;
+ for(const k in sm){if(k.split('|')[0]===t.id){n++;seen=true}}
+ if(seen)return n;
+ return (db.bookings||[]).filter(b=>b.tripId===t.id).reduce((s,b)=>s+(+b.seats||1),0)
+}
+function tripSeats(t){return tripBuses(t).length*14}
+function tripFree(t){return Math.max(0,tripSeats(t)-tripTaken(t))}
+function firstFreeBus(t){return tripBuses(t).find(b=>busFree(t,b.id)>0)||null}
+function arrivedBanner(t){
+ if(!t||!t.arrived)return '';
+ return `<div class="card" style="border-color:rgba(53,211,143,.55);background:rgba(53,211,143,.12);display:flex;align-items:center;gap:10px">
+  <span style="width:34px;height:34px;border-radius:50%;background:rgba(53,211,143,.2);border:2px solid #35D38F;display:flex;align-items:center;justify-content:center;color:#35D38F;font-weight:900">✓</span>
+  <div><div class="t1" style="font-size:16px;color:#7be8b4">الباص وصل</div>
+  <div class="t2">${esc(t.driver||'السواق')}${t.plate?' • '+esc(t.plate):''}${t.arrived?' • '+tsStr(t.arrived):''}</div></div></div>`;
+}
+function setArrived(tid,on){
+ if(db.auth!=='driver'&&db.auth!=='admin')return;
+ const t=trip(tid); if(!t)return;
+ t.arrived=on?Date.now():0;
+ db.trips=db.trips.map(x=>x.id===tid?t:x);
+ save(); pubTripState(t); redraw();
+}
+function firstFreeSeat(t,bid){for(let n=1;n<=14;n++){if(!seatTaken(t.id,bid,n))return n}return 0}
+function seatTaken(id,bus,seat){
+ if(seat===undefined){seat=bus;const t=trip(id);bus=(tripBuses(t)[0]||{}).id}
+ if((db.seats||{})[id+'|'+bus+'|'+seat])return 1;
+ if((db.seats||{})[id+'||'+seat])return 1;
+ return (db.bookings||[]).find(b=>b.tripId===id&&b.seat===seat&&(b.bus||((tripBuses(trip(id))[0]||{}).id))===bus)}
+function myIds(){const a=(db.mineIds&&db.mineIds.length)?db.mineIds:(db.mine?[db.mine]:[]);return [...new Set(a)].filter(id=>db.bookings.some(b=>b.id===id))}
+function myId(){const a=myIds();return a.length?a[a.length-1]:''}
+function mineAll(){return myIds().map(id=>db.bookings.find(b=>b.id===id)).filter(Boolean)}
+function mineBooking(){const id=myId();return db.bookings.find(b=>b.id===id)}
+function addMine(id){db.mineIds=myIds().concat([id]);db.mine=id;try{localStorage.setItem('wmids',JSON.stringify(db.mineIds));localStorage.setItem('wme',id)}catch(e){}}
+function clearMine(){db.mineIds=[];db.mine='';try{localStorage.removeItem('wmids');localStorage.removeItem('wme')}catch(e){}}
+function needReturn(){const all=mineAll();if(!all.length)return false;const d=all[0]?trip(all[0].tripId):null;if(!d)return false;const hasOpp=all.some(b=>{const bt=trip(b.tripId);return bt&&(bt.dir||'out')!==(d.dir||'out')});return (db.mineIds||[]).length<2&&!hasOpp}
+function myTotal(){return mineAll().reduce((s,b)=>s+(b.paid||(trip(b.tripId)||{}).price||0),0)}
+function totalCard(b){const n=mineAll().length;
+ if(ROUND)return `<div class="card row"><span class="t2">إجمالي رايح جاي</span><span class="price">${ar(roundPrice())} <span style="font-size:12px">ج</span></span></div>`;
+ return `<div class="card row"><span class="t2">سعر الرحلة</span><span class="price">${ar(myTotal())} <span style="font-size:12px">ج</span></span></div>`}
+function priceFor(t){if(t&&t.priceSet&&+t.price)return +t.price;return ONE}   /* every single seat is ٧٠; the round trip total is ١٣٠ */
+
+/* ---------- sync with the backend ---------- */
+let LINK='down', LINKT=0;
+function linkTxt(){return LINK==='live'?'متصل':'مش قادر أوصل بالسيرفر — بحاول تاني'}
+function linkOk(){LINK='live';LINKT=Date.now();redraw()}
+function sessionDead(){
+ if(window._authDead)return;
+ window._authDead=1; window._authMsg='الكود بتاعك خلص. ادخل بكودك تاني.';
+ db.outbox=(db.outbox||[]).filter(e=>!(e&&(e.k==='b'||e.k==='c')));
+ try{save()}catch(e){}
+ try{sTokSet('')}catch(e){}
+ if(view.name!=='login'){view={name:'login'};login()}
+}
+function linkBad(){if(LINK!=='down'){LINK='down';LINKT=Date.now();redraw()}}
+function sbTrip(t){return {id:t.id,dir:t.dir,from:t.from_,to:t.to_,time:t.time,price:t.price,driver:t.driver,plate:t.plate,phone:t.phone,stops:t.stops||STOPS.slice(),started:!!t.started,arrived:!!t.arrived,buses:t.buses||[],priceSet:!!t.price_set}}
+function sbBk(b){return {id:b.id,tripId:b.trip_id,bus:b.bus,seat:b.seat,seats:b.seats||1,name:b.name,stop:b.stop,paid:b.paid,yr:b.yr,col:b.col,ri:b.ri}}
+async function syncSB(force){
+ if(!force && Date.now()-LASTSYNC<1500) return true;
+ try{
+  const trips=await sbSel('trips','select=*&order=t.asc');
+  const st=await sbSel('state','select=*');
+  if(Array.isArray(trips))db.trips=trips.map(sbTrip);
+  try{const ts=await sbRpc('trip_seats',{}); if(Array.isArray(ts)){const m={};(ts||[]).forEach(r=>{const n=Math.max(1,+r.n||1);for(let i=0;i<n;i++)m[r.trip+'|'+(r.bus||'')+'|'+(+r.seat+i)]=1});db.seats=m}}catch(e){}
+  (st||[]).forEach(r=>{if(r.k==='regOpen')db.regOpen=r.v;if(r.k==='cycle')db.cycle=r.v});
+  if(SBADMIN){
+   const snap=await sbRpc('admin_snapshot',{pw:SBADMIN});
+   const vv={};(snap.votes||[]).forEach(v=>{if(!v.del)vv[v.i]={d:v.d,t:v.t,n:v.n,ph:v.ph,st:v.st,c:v.c,e:v.e,img:v.img}});
+   db.votes=vv;
+   db.bookings=(snap.bookings||[]).filter(b=>!b.cancelled).map(sbBk);
+   const ap={};(snap.apps||[]).forEach(a=>{if(!a.del)ap[a.id]={id:a.id,t:a.t,inst:a.inst,n:a.n,ph:a.ph,st:a.st,code:a.code}});
+   db.apps=ap;
+   const op={};(snap.opens||[]).forEach(o=>{op[o.code]={n:o.n,first:o.first,last:o.last,st:o.st}});
+   db.opens=op;
+   const at={};(snap.att||[]).forEach(a=>{at[a.code+'|'+a.d]={v:a.v,t:a.t,n:a.n,st:a.st}});
+   db.att=at;
+  } else if(SBDRIVER){
+   const ds=await sbRpc('driver_snapshot',{pw:SBDRIVER});
+   const by=new Map((db.bookings||[]).map(b=>[b.id,b]));
+   (ds.bookings||[]).filter(b=>!b.cancelled).map(sbBk).forEach(b=>by.set(b.id,b));
+   db.bookings=[...by.values()];
+   const at={};(ds.att||[]).forEach(a=>{at[a.code+'|'+a.d]={v:a.v,t:a.t,n:a.n,st:a.st}});
+   db.att=at;
+   (ds.state||[]).forEach(r=>{if(r.k==='regOpen')db.regOpen=r.v;if(r.k==='cycle')db.cycle=r.v});
+   if(ds.votes){const vv=Object.assign({},db.votes||{});ds.votes.forEach(v=>{vv[v.i]={d:v.d,t:v.t||0,n:v.n,ph:'',st:v.st,c:v.c}});db.votes=vv}
+  } else if(db.stu!=null){
+   const my=sTok()?await sbRpc('student_my',{tok:sTok()}):null;
+   if(my&&my.ok&&my.code!=null)db.stu=+my.code;
+   if(my&&my.vote){
+    const p=Object.assign({},db.profile||{});
+    if(!p.name&&my.vote.n)p.name=my.vote.n;
+    if(!p.phone&&my.vote.ph)p.phone=my.vote.ph;
+    db.profile=p;
+    if(!window._st&&my.vote.st)window._st=my.vote.st;
+    try{localStorage.setItem('wprof',JSON.stringify(p))}catch(e){}
+   }
+   if(my&&my.vote){db.votes=Object.assign({},db.votes||{});db.votes[db.stu]={d:my.vote.d,t:my.vote.t,n:my.vote.n,ph:my.vote.ph,st:my.vote.st,c:my.vote.c,e:my.vote.e}}
+   if(my&&Array.isArray(my.bookings)){
+    const srvIds=new Set(my.bookings.map(b=>b.id));
+    db.bookings=(db.bookings||[]).filter(b=>!(+b.ri===db.stu)||srvIds.has(b.id));
+   }
+   if(my&&my.bookings&&my.bookings.length){
+    const srv=my.bookings.map(sbBk);
+    const k=b=>b.tripId+'|'+(b.bus||'')+'|'+b.seat;
+    const sk=new Set(srv.map(k)), si=new Set(srv.map(b=>b.id));
+    db.bookings=(db.bookings||[]).filter(b=>si.has(b.id)||!sk.has(k(b)));
+    const by=new Map((db.bookings||[]).map(b=>[b.id,b]));
+    srv.forEach(b=>by.set(b.id,b));
+    db.bookings=[...by.values()];
+    const own=my.bookings.map(b=>b.id);
+    db.mineIds=[...new Set([...(db.mineIds||[]),...own])];
+    if(!db.mine&&own.length)db.mine=own[own.length-1];
+   }
+  }
+  SYNC=true; LASTSYNC=Date.now(); LINK='live'; save(); redraw();
+  return true;
+ }catch(e){return false}
+}
+let RTW=null, RTREF=0, RTok=false;
+function rtSend(topic,event,payload){try{RTW.send(JSON.stringify({topic:topic,event:event,payload:payload||{},ref:String(++RTREF)}))}catch(e){}}
+function startRealtime(){
+ try{
+  if(RTW&&(RTW.readyState===0||RTW.readyState===1))return;
+  RTW=new WebSocket(SB.replace('https://','wss://')+'/realtime/v1/websocket?apikey='+SBA+'&vsn=1.0.0');
+  RTW.onopen=function(){
+   rtSend('realtime:public:events','phx_join',{config:{postgres_changes:[{event:'INSERT',schema:'public',table:'events'}]}});
+   RTok=true;
+   clearInterval(window._rtH); window._rtH=setInterval(()=>rtSend('phoenix','heartbeat',{}),25000);
+  };
+  RTW.onmessage=function(m){try{const d=JSON.parse(m.data);if(d&&d.event==='postgres_changes'){sync(true)}}catch(e){}};
+  RTW.onclose=function(){RTok=false;clearInterval(window._rtH);setTimeout(startRealtime,8000)};
+  RTW.onerror=function(){try{RTW.close()}catch(e){}}
+ }catch(e){setTimeout(startRealtime,15000)}
+}
+async function adminDo(kind,payload){
+ if(!SBADMIN)return false;
+ try{await sbRpc('admin_apply',{pw:SBADMIN,kind:kind,payload:payload});return true}catch(e){return false}
+}
+async function sync(force){
+ if(window._authDead)return false;
+ if(!force && Date.now()-LASTSYNC<1500) return SYNC;
+ try{ if(pending()) await flushOutbox() }catch(e){}
+ const ok=await syncSB(force);
+ if(ok){ try{ensureBoth(true)}catch(e){} } else { linkBad() }
+ return ok;
+}
+async function adminRoute(obj){
+ if(!SBADMIN||!obj)return false;
+ const k=obj.k;
+ if(k==='b'){await adminDo('booking_upsert',{id:obj.id,trip_id:obj.tripId,bus:obj.bus||'',seat:obj.seat,seats:obj.seats||1,name:obj.name||'',stop:obj.stop||'',paid:obj.paid||0,yr:obj.yr||'',col:obj.col||'',ri:obj.ri});return true}
+ if(k==='c'){await adminDo('booking_del',{id:obj.id});return true}
+ if(k==='v'){await adminDo('vote_upsert',{i:obj.i,d:obj.d,t:obj.t||Date.now(),n:obj.n||'',ph:obj.ph||'',st:obj.st||'',c:obj.c||0,e:obj.e||Date.now(),img:obj.img||null,del:false});return true}
+ if(k==='vd'){await adminDo('vote_del',{i:obj.i});return true}
+ if(k==='att'){await adminDo('att_set',{code:obj.i,d:obj.d,v:obj.v||'',n:obj.n||'',st:obj.st||''});return true}
+ if(k==='ro'){await adminDo('state_set',{k:'regOpen',v:{on:!!obj.on,t:obj.t||Date.now()}});return true}
+ if(k==='cy'){await adminDo('state_set',{k:'cycle',v:{n:obj.n||0,t:obj.t||Date.now()}});return true}
+ if(k==='apd'){await adminDo('app_del',{id:obj.id});return true}
+ if(k==='tr1'&&obj.t&&obj.t.id){
+  const t=obj.t;
+  await adminDo('trip_upsert',{id:t.id,dir:t.dir||'out',from_:t.from||'فاقوس',to_:t.to||'جامعة الزقازيق الأهلية',time:t.time||'',price:+t.price||0,driver:t.driver||'',plate:t.plate||'',phone:t.phone||'',stops:t.stops||STOPS.slice(),started:!!t.started,arrived:!!t.arrived,buses:t.buses||[],price_set:!!t.priceSet});
+  return true;
+ }
+ if(k==='trd'&&obj.id){await adminDo('trip_del',{id:obj.id});return true}
+ if(k==='tr'){
+  const keep=new Set((obj.list||[]).map(t=>t.id));
+  for(const t of (obj.list||[])) await adminDo('trip_upsert',{id:t.id,dir:t.dir||'out',from_:t.from||'فاقوس',to_:t.to||'جامعة الزقازيق الأهلية',time:t.time||'',price:+t.price||0,driver:t.driver||'',plate:t.plate||'',phone:t.phone||'',stops:t.stops||STOPS.slice(),started:!!t.started,arrived:!!t.arrived,buses:t.buses||[],price_set:!!t.priceSet});
+  return true;
+ }
+ return false;
+}
+async function publish(obj){
+ try{
+  if(SBADMIN&&await adminRoute(obj))return true;
+  if(obj&&obj.k==='v'&&!SBADMIN){
+   const r=await sbRpc('student_register',{tok:sTok(),p_name:obj.n||'',p_phone:obj.ph||'',p_station:obj.st||'',p_dir:obj.d||'both',p_cycle:obj.c||0});
+   if(r&&r.ok)return true;
+   if(r&&r.why==='closed'){alert(regClosedAlert());return false}
+   if(r&&r.why==='auth'){window._lastReject=true;sessionDead();return false}
+   if(r&&r.why==='already')return true;
+  }
+  if(obj&&obj.k==='c'&&!SBADMIN&&sTok()){
+   try{const r=await sbRpc('student_cancel',{tok:sTok(),p_id:obj.id});if(r&&r.ok)return true;if(r&&r.why==='auth'){window._lastReject=true;sessionDead();return false}}catch(e){}
+   return false;
+  }
+  if(obj&&obj.k==='b'&&!SBADMIN){
+   const r=await sbRpc('student_book',{tok:sTok(),p_trip:obj.tripId,p_bus:obj.bus||'',p_seat:obj.seat,p_name:obj.name||'',p_stop:obj.stop||'',p_paid:obj.paid||0,p_yr:obj.yr||'',p_col:obj.col||''});
+   if(r&&r.ok){
+    if(r.id&&r.id!==obj.id){                     /* the server's row replaces the local one */
+     const old=obj.id, nid=r.id;
+     db.bookings=(db.bookings||[]).map(b=>b.id===old?Object.assign({},b,{id:nid,bus:(r.bus||b.bus)}):b);
+     db.mineIds=[...new Set((db.mineIds||[]).map(x=>x===old?nid:x))];
+     if(db.mine===old)db.mine=nid;
+     try{localStorage.setItem('wmids',JSON.stringify(db.mineIds));localStorage.setItem('wme',db.mine||'')}catch(e){}
+     save();
+    }
+    return true;
+   }
+   if(r&&r.why==='taken'){window._lastReject=true;alert('الكرسي ده اتحجز. اختار كرسي تاني.');return false}
+   if(r&&r.why==='no_trip'){window._lastReject=true;alert('الرحلة دي مش موجودة. اختار رحلة تانية.');return false}
+   if(r&&r.why==='no_bus'){window._lastReject=true;alert('الباص ده مش موجود في الرحلة. اختار باص تاني.');return false}
+   if(r&&r.why==='bad_seat'){window._lastReject=true;alert('الكرسي ده مش موجود. اختار كرسي تاني.');return false}
+   if(r&&r.why==='auth'){window._lastReject=true;sessionDead();return false}
+  }
+ }catch(e){}
+ return false;
+}
+async function send(obj){
+ if(window._authDead&&obj&&(obj.k==='b'||obj.k==='c'||obj.k==='v'))return false;   /* dead session: never queue a write that would land later */
+ if(obj&&obj.k==='b'&&(db.cancelled||[]).indexOf(obj.id)>=0)return true;
+ if(await publish(obj))return true;
+ if(window._authDead&&obj&&(obj.k==='b'||obj.k==='c'||obj.k==='v'))return false;   /* the write failed because the session died: do not queue it */
+ if(['b','c','v'].indexOf(obj&&obj.k)<0)return false;   /* nothing to retry: this kind has no server path */
+ db.outbox=(db.outbox||[]).concat([obj]); save(); return false;
+}
+async function flushOutbox(){
+ if(window._authDead)return;
+ if(window._flushing)return;                       /* one flush at a time: an event is published once */
+ window._flushing=1;
+ const resolved=new Set();
+ try{
+  const cxl=new Set(db.cancelled||[]);
+  const q=(db.outbox||[]).slice().filter(ev=>!(ev&&ev.k==='b'&&cxl.has(ev.id)));
+  q.sort((a,b)=>(a&&a.k==='c'?0:1)-(b&&b.k==='c'?0:1));
+  for(const ev of q){
+   if(!ev)continue;
+   window._lastReject=false;
+   let ok=false;
+   try{ ok=await publish(ev) }catch(e){ ok=false }
+   if(ok){resolved.add(ev);continue}
+   if(window._lastReject){resolved.add(ev);continue}       /* the server said no: never retry */
+   if(window._authDead){resolved.add(ev);continue}         /* dead session: never retry */
+   if(['b','c','v'].indexOf(ev.k)<0){resolved.add(ev);continue}
+   /* otherwise keep it for the next flush */
+  }
+ }finally{
+  db.outbox=(db.outbox||[]).filter(ev=>!resolved.has(ev));   /* keep anything queued while we were working */
+  save(); window._flushing=0;
+ }
+}
+function pending(){return (db.outbox||[]).length}
+function reReg(){
+ if(!stuOk()||!profOk())return;
+ const last=Number(localStorage.getItem('wlast')||0);
+ if(Date.now()-last<6*3600*1000)return;
+ const p=db.profile;
+ send({k:'r',i:db.stu,name:p.name||'',yr:p.year,col:p.college,t:Date.now(),img:db.thumb||''});
+ try{localStorage.setItem('wlast',String(Date.now()))}catch(e){}
+}
+let lastSeatCount=-1;
+function redraw(){
+ const ae=document.activeElement;
+ if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT')&&ae.id)return;   /* he is typing: leave the form alone */
+ const v=view.name;
+ if(v==='profile')return;
+ if(v==='seats'){const t=trip(draft.tripId);const n=t?bookingsOf(t.id).length:-1;if(n===lastSeatCount)return;lastSeatCount=n;}
+ if(v==='home')home();
+ else if(v==='direction')direction();
+ else if(v==='student')student();
+ else if(v==='seats')render();
+ else if(v==='done'){doneScreen()}
+ else if(v==='mytrip'){const b=mineBooking();b?myTrip(b):student()}
+ else if(v==='login')login();
+ else if(v==='profile')profile();
+ else if(v==='driver')driver();
+ else if(v==='drivertrip')driverTrip(view.id);
+ else if(v==='admin')admin();
+ else if(v==='adminregs')adminRegs();
+ else if(v==='adminstats')adminStats();
+ else if(v==='drivers')drivers();
+ else if(v==='vote')vote();
+ else if(v==='adminvotes')adminVotes();
+ else if(v==='admintrip')adminTrip(view.id);
+}
+
+/* ---------- screens ---------- */
+function home(){
+ $(`<div class="center" style="text-align:center">
+ <div class="logo" style="width:96px;height:96px;border-radius:28px;font-size:52px;margin:0 auto">و</div>
+ <div style="font-size:40px;font-weight:900;margin-top:16px">وصلني</div>
+ <div class="bsub" style="font-size:15px;margin-top:6px">WASALNI TRAVEL</div>
+ <div class="sub" style="margin-top:10px">رحلات جامعة الزقازيق الأهلية</div>
+ <div style="margin-top:34px;display:flex;flex-direction:column;gap:12px">
+ <div class="card row" onclick="enterStudent()" style="text-align:right;width:100%;cursor:pointer">
+ <span style="font-size:18px;font-weight:900">طالب</span>
+ <span style="display:flex;gap:8px">
+  <span class="chip">صوّت</span>
+ </span></div>
+ <button class="card row" onclick="go('driver')" style="cursor:pointer;text-align:right;width:100%;font-family:inherit;color:#fff">
+ <span style="font-size:18px;font-weight:900">سواق</span><span class="chip">رحلتك</span></button>
+ <button class="card row" onclick="go('admin')" style="cursor:pointer;text-align:right;width:100%;font-family:inherit;color:#fff">
+ <span style="font-size:18px;font-weight:900;color:#FFC24B">الأدمن</span><span class="chip">إدارة</span></button>
+ </div>
+ </div>`);
+}
+function enterStudent(){
+ if(!stuOk()){view={name:'login'};return login()}
+ vote();
+}
+function direction(){
+ if(!stuOk()){view={name:'login'};return login()}
+ if(!profOk()){view={name:'profile'};return profile()}
+ const _rm='';
+ $(brand('طالب')+`<h1>رايح ولا جاي؟</h1><div class="sub">اختار نوع رحلتك</div>${_rm}
+ ${(()=>{const c=voteCounts();return `<div class="card" style="margin-top:14px"><div class="row"><div class="t2">التصويت دلوقتي</div><span class="chip" onclick="vote()" style="cursor:pointer">صوّت</span></div>
+ <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><span class="chip">رايح و جاي ${ar(c.both)}</span><span class="chip">رايح فقط ${ar(c.out)}</span><span class="chip">جاي فقط ${ar(c.back)}</span></div>
+ <div class="small" style="margin-top:8px">بيتسجل لوحده مع حجزك، وتقدر تغيّره من «صوّت».</div></div>`})()}
+ ${(()=>{const o=isRegOpen();const st=o?'cursor:pointer':';opacity:.4;cursor:default';
+  const tap=d=>o?`onclick="setDir('${d}')"`:'disabled';
+  return `<div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+  <button class="card row" ${tap('both')} style="width:100%;text-align:right;font-family:inherit;color:#fff;${st}">
+   <span style="font-size:18px;font-weight:900">رايح و جاي</span><span class="chip">${ar(roundPrice())} ج</span></button>
+  <button class="card row" ${tap('out')} style="width:100%;text-align:right;font-family:inherit;color:#fff;${st}">
+   <span style="font-size:18px;font-weight:900">رايح فقط</span><span class="chip">${ar(ONE)} ج</span></button>
+  <button class="card row" ${tap('back')} style="width:100%;text-align:right;font-family:inherit;color:#fff;${st}">
+   <span style="font-size:18px;font-weight:900">جاي فقط</span><span class="chip">${ar(ONE)} ج</span></button>
+ </div>`})()}
+ <button class="btn ghost" onclick="go('home')">رجوع</button>
+ <div style="display:flex;justify-content:flex-start;margin-top:16px">
+  <div onclick="myInfo()" title="البيانات الشخصية" style="width:62px;height:62px;border-radius:50%;cursor:pointer;border:2px solid #FFC24B;background:#0d1b2a;box-shadow:0 6px 18px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;overflow:hidden">
+   ${ava(db.stu,(((db.votes||{})[db.stu]||{}).n||'•').trim()[0],58)}
+  </div>
+ </div>`);
+}
+function waLink(num){return 'https://wa.me/'+num+'?text='+encodeURIComponent('عايز باسورد تطبيق وصلني ترافيل')}
+function login(){
+ if(!stuOk()){db.profile=null;try{localStorage.removeItem('wprof')}catch(e){}}
+ $(brand('طالب')+`<h1>تسجيل الدخول</h1>
+ <div class="sub">الباسورد بيجيلك مننا على واتساب — مش إنت اللي بتختاره.</div>
+ <div class="t2" style="margin-top:6px;color:#FFC24B">جامعة الزقازيق الأهلية</div>
+ <div class="card" style="margin-top:14px">
+  <div class="t1" style="font-size:16px">مش معاك باسورد؟</div>
+  <div class="t2" style="margin-top:6px">ابعتلنا على واتساب وهنبعتلك باسورد خاص بيك في نفس المحادثة.</div>
+  <a class="btn" href="${waLink(WA1)}" style="display:block;text-align:center;text-decoration:none;margin-top:12px">هات الباسورد على واتساب ${WA1D}</a>
+  <a class="btn ghost" href="${waLink(WA2)}" style="display:block;text-align:center;text-decoration:none;margin-top:8px">واتساب ${WA2D}</a>
+ </div>
+ <div class="card"><label>عندك باسورد؟ اكتبه هنا</label>
+ <input id="pw" placeholder="الكود بتاعك" inputmode="text" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters"
+  style="text-align:center;font-weight:900;letter-spacing:6px;font-size:22px;text-transform:uppercase"></div>
+ <button class="btn" onclick="doLogin()">دخول</button>
+ ${window._authMsg?`<div class="card" style="border-color:rgba(255,194,75,.5)"><div class="t1" style="font-size:14px">${esc(window._authMsg)}</div></div>`:''}
+ <div class="small" style="margin-top:6px">بتكتبه مرة واحدة بس — بعد كده التطبيق بيفتح لوحده على طول.</div>
+ <button class="btn ghost" onclick="go('home')">رجوع</button>
+ <div class="small">${linkTxt()}</div>`);
+}
+async function doLogin(){
+ const v=(document.getElementById('pw')||{}).value||'';
+ let i=-1;
+ let _tok=''; let _lock=0; try{const r=await sbRpc('student_login',{pw:v,p_dev:devId()});if(r&&r.idx!=null){i=+r.idx;_tok=r.token||''}else if(r&&r.why==='locked'){_lock=+r.wait||15}}
+ catch(e){return alert('مفيش نت دلوقتي — جرّب تاني بعد شوية')}
+ if(_lock){return alert('جرّبت كتير. استنى '+ar(_lock)+' دقيقة وجرّب تاني.')}
+ if(i<0){try{sTokSet('')}catch(e){}return alert('الكود غلط. اتأكد منه أو كلمنا على واتساب نبعتلك واحد.')}
+ window._authDead=0; window._authMsg='';
+ if((db.usedPw||[]).indexOf(i)>=0){
+  try{sTokSet('')}catch(e){}
+  db.stu=null; try{localStorage.removeItem('wstu');localStorage.removeItem('wstuKeep')}catch(e){}
+  return alert('الكود ده اتستخدم قبل كده. كلمنا على واتساب نبعتلك كود جديد.');
+ }
+ sTokSet(_tok);
+ db.stu=i; try{localStorage.setItem('wstu',String(i));localStorage.setItem('wstuKeep',String(i))}catch(e){}
+ const own=(db.bookings||[]).filter(b=>+b.ri===i).map(b=>b.id);
+ if(own.length){db.mineIds=[...new Set([...(db.mineIds||[]),...own])];db.mine=db.mineIds[db.mineIds.length-1];}
+ rememberMe();
+ db.usedPw=(db.usedPw||[]).concat([i]); save();
+ send({k:'p',i:i});
+ vote();
+}
+function logout(){
+ if(!confirm('تسجيل الخروج؟ هتحتاج باسورد جديد من الإدارة عشان تدخل تاني.')) return;
+ db.stu=null; try{localStorage.removeItem('wstu')}catch(e){}
+ draft={}; go('home');
+}
+function setDir(d){draft.dir=d;ROUND=(d==='both');view={name:'student'};student()}
+function student(){
+ if(!stuOk()){view={name:'login'};return login()}
+ if(!profOk()){view={name:'profile'};return profile()}
+ if(!draft.dir){view={name:'direction'};return direction()}
+ if(ROUND){
+  const have0=mineAll();
+  const outT=db.trips.find(t=>(t.dir||'out')==='out'&&!have0.some(b=>b.tripId===t.id));
+  const backT=db.trips.find(t=>(t.dir||'out')==='back'&&!have0.some(b=>b.tripId===t.id));
+  if(!outT&&!backT){const mb=mineBooking(); if(mb){view={name:'mytrip'};return myTrip(mb)}
+   $(brand('طالب')+`<h1>مفيش رحلات متاحة دلوقتي</h1><div class="card t2">مفيش رحلات مفتوحة للحجز. جرّب تاني بعد شوية.</div><button class="btn ghost" onclick="go('home')">رجوع</button>`);return}
+  return seats((outT||backT).id);
+ }
+ const need=draft.dir==='both'?2:1;
+ if(mineAll().length>=need){view={name:'mytrip'};return myTrip(mineBooking())}
+ const have=mineAll().map(b=>b.tripId);
+ let list=draft.dir==='both'?db.trips.slice():db.trips.filter(t=>(t.dir||'out')===draft.dir);
+ list=list.filter(t=>have.indexOf(t.id)<0);
+ const cards=list.map(t=>{const n=bookingsOf(t.id).length;
+  return `<button class="card" onclick="seats('${t.id}')" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer">
+  <div class="row"><div><div class="t1">${esc(tripHead(t))}</div><div class="t2">${esc(t.time)}</div></div>
+  ${ROUND?'':`<div class="price">${ar(priceFor(t))}<span style="font-size:12px">ج</span></div>`}</div>
+  <div class="divider"></div>
+  <div class="row"><span class="chip">${ar(tripFree(t))} كراسي فاضية</span><span class="chip grey">${dirlbl(t.dir)}</span></div></button>`}).join('');
+ const rtCard=ROUND?`<div class="card row" style="margin-bottom:12px"><span class="t1">رايح جاي</span><span class="price">${ar(roundPrice())}<span style="font-size:12px">ج</span></span></div>`:'';
+ $(brand('طالب')+`<h1>أهلاً بيك</h1><div class="sub">اختار رحلتك</div>${rtCard}${cards||(LINK==='live'?'<div class="card t2">مفيش رحلات متاحة دلوقتي</div>':'<div class="card t2">مقدرناش نجيب الرحلات. اتأكد من النت وجرّب تاني.</div>')}
+ <div class="small">${linkTxt()}</div>
+ <button class="btn ghost" onclick="go('direction')">رجوع</button>`);
+}
+function seats(id){
+ if(!stuOk()){view={name:'login'};return login()}
+ if(!profOk()){view={name:'profile'};return profile()}
+ const t=trip(id); if(!t)return go('direction');
+ lastSeatCount=bookingsOf(id).length;
+ draft={tripId:id,seat:null,stop:null,name:''};
+ view={name:'seats'}; render();
+}
+function render(){
+ if(!stuOk()){view={name:'login'};return login()}
+ if(!profOk()){view={name:'profile'};return profile()}
+ const t=trip(draft.tripId); if(!t){view={name:'direction'};return direction()}
+ const bk=bookingsOf(t.id); const mid=myId();
+ const buses=tripBuses(t);
+ if(!draft.bus||!buses.some(b=>b.id===draft.bus))draft.bus=(firstFreeBus(t)||buses[0]).id;
+ const curBus=draft.bus;
+ const busChips=buses.length>1?`<div style="display:flex;align-items:center;gap:8px;overflow-x:auto;margin:0 0 12px">`+buses.map((b,i)=>{const f=busFree(t,b.id);
+   return `<span class="chip" onclick="pickBus('${b.id}')" style="flex:0 0 auto;display:inline-flex;align-items:center;padding:9px 13px;line-height:1.4;font-size:13px;cursor:pointer;white-space:nowrap;border-color:${b.id===curBus?'#FFC24B':'rgba(255,194,75,.28)'};color:${f?'#FFC24B':'#ff9d9d'}">باص ${ar(i+1)} · ${f?ar(f)+' فاضي':'اكتمل'}</span>`}).join('')+`</div>`:'';
+ const rows=SEATROWS.map((r,ri)=>`<div class="seatrow${ri===0?' front':''}">`+
+  (ri===0?`<div class="driver">السواق</div>`:'')+
+  r.map(n=>{const b=seatTaken(t.id,curBus,n);
+    const isMine=b&&b.id===mid;
+    const cls='seat'+(b?(isMine?' mine':' taken'):'')+(draft.seat===n&&!b?' mine':'');
+    const txt=b?(b.name||'•').trim()[0]:ar(n);
+    return `<button class="${cls}" ${b?'disabled':''} onclick="pick(${n})">${esc(txt)}</button>`}).join('')+`</div>`).join('');
+ $(brand('اختيار الكرسي')+`${arrivedBanner(t)}<div class="row" style="margin-top:10px"><h1 style="font-size:22px">${esc(t.time)}</h1><span class="chip">${ar(tripFree(t))} فاضي</span></div>
+ <div class="bus">${busChips}${rows}</div>
+ <div class="legend"><span><span class="dotl" style="background:rgba(255,194,75,.25);border:1.5px solid #FFC24B"></span>فاضي</span>
+ <span><span class="dotl" style="background:#FFC24B"></span>كرسيك</span>
+ <span><span class="dotl" style="background:rgba(255,255,255,.15)"></span>محجوز</span></div>
+ <div class="card"><label>اسمك</label><input id="nm" placeholder="اكتب اسمك" value="${esc(draft.name)}" oninput="draft.name=this.value;nameErrShow('nm_err',false)">
+ <div id="nm_err" class="small" style="color:#ff9d9d;margin-top:6px;display:none">${NAME_ERR}</div>
+ <label style="display:block;margin-top:12px">هتركب من فين؟</label>
+ <select id="st" onchange="draft.stop=this.value"><option value="">اختار المحطة</option>
+ ${tripStops(t).map(s=>`<option ${draft.stop===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+ <div class="card row"><span class="t2">${ROUND?(mineAll().length?'الرحلة التانية':'سعر رايح جاي'):'سعر الكرسي'}</span><span class="price">${ROUND?(mineAll().length?'ضمن الـ'+ar(roundPrice()):ar(roundPrice())):ar(priceFor(t))}<span style="font-size:12px">ج</span></span></div>
+ ${ROUND?(mineAll().length?'<div class="small" style="color:#FFC24B">دي رحلة الرجوع — ضمن الـ'+ar(roundPrice())+' ج</div>':''):''}
+ <button class="btn" onclick="confirmBook()">${draft.seat?('أكّد كرسي '+ar(draft.seat)):'اختار كرسي الأول'}</button>
+ <button class="btn ghost" onclick="go('student')">رجوع</button>
+ <div class="small">${linkTxt()}</div>`);
+ const _nm=document.getElementById('nm'); if(_nm&&draft.name)_nm.value=draft.name;
+ const _st=document.getElementById('st'); if(_st&&draft.stop)_st.value=draft.stop;
+}
+function pickBus(bid){draft.bus=bid;draft.seat=null;render()}
+function pick(n){const t=trip(draft.tripId);if(seatTaken(t.id,draft.bus||(tripBuses(t)[0]||{}).id,n))return;
+ draft.name=document.getElementById('nm').value;draft.stop=document.getElementById('st').value;
+ draft.seat=n;render()}
+async function confirmBook(){
+ if(window._booking)return; window._booking=1;
+ try{ await _confirmBook() } finally { window._booking=0 }
+}
+async function _confirmBook(){
+ if(!stuOk()){view={name:'login'};return login()}
+ if(!profOk()){view={name:'profile'};return profile()}
+ const t=trip(draft.tripId); if(!t)return go('direction');
+ draft.name=(document.getElementById('nm').value||draft.name||'').trim();
+ draft.stop=draft.stop||document.getElementById('st').value;
+ if(!draft.seat)return alert('اختار كرسي');
+ if(!draft.name)return alert('اكتب اسمك');
+ if(!nameOk(draft.name))return nameErrShow('nm_err',true);
+ if(!draft.stop)return alert('اختار المحطة');
+ let busId=draft.bus;
+ if(!busId||busFree(t,busId)<=0){const fb=firstFreeBus(t); if(!fb)return alert('الرحلة اكتملت، كل الباصات مليانة'); busId=fb.id}
+ let seat=draft.seat;
+ if(!seat||seatTaken(t.id,busId,seat)){seat=firstFreeSeat(t,busId); if(!seat)return alert('الباص ده اكتمل، اختار باص تاني')}
+ const id='b'+Date.now()+Math.random().toString(36).slice(2,6);
+ const paid=ROUND?(((t.dir||'out')==='back')?0:roundPrice()):priceFor(t);   /* a round trip records ١٣٠ once, on the outbound leg; the return leg records nothing extra */
+ const nSeats=1;
+ addMine(id);
+ db.bookings=(db.bookings||[]).concat([{id:id,tripId:t.id,bus:busId,seat:seat,seats:nSeats,name:draft.name,stop:draft.stop,paid:paid,yr:(db.profile||{}).year,col:(db.profile||{}).college,ri:db.stu}]);
+ save();
+ const _sent=await send({k:'b',id:id,tripId:t.id,bus:busId,seat:seat,seats:nSeats,name:draft.name,stop:draft.stop,paid:paid,yr:(db.profile||{}).year,col:(db.profile||{}).college,ri:db.stu});
+ if(!_sent){
+  if(window._lastReject){db.bookings=(db.bookings||[]).filter(b=>b.id!==id);save();return}
+  alert('مفيش نت دلوقتي — حجزك اتحفظ على تليفونك وهيتزامن أول ما الشبكة ترجع.');
+ }
+ recVote(ROUND?'both':(draft.dir||((t.dir||'out')==='back'?'back':'out')));
+ if(ROUND&&(t.dir||'out')==='out'){
+  const backT=db.trips.find(x=>(x.dir||'out')==='back'&&!mineAll().some(m=>m.tripId===x.id));
+  if(backT){window._st='';draft.stop=null;await sync(true);return seats(backT.id)}
+ }
+ view={name:'mytrip'};
+ const b=mineBooking();
+ if(b)myTrip(b); else {alert('حصلت مشكلة، جرب تاني');go('student')}
+}
+function myTrip(b){
+ const t=trip(b.tripId);
+ if(!t){$(brand('رحلتك')+`<h1>حجزك</h1><div class="card"><div class="t1">كرسي ${ar(b.seat)}</div>
+  <div class="t2" style="margin-top:6px">مقدرناش نجيب تفاصيل الرحلة دلوقتي. اتأكد من النت وجرّب تاني.</div></div>
+  <button class="btn" onclick="sync(true).then(()=>redraw())">جرّب تاني</button>
+  <button class="btn ghost" onclick="go('student')">رجوع</button>`);return}
+ const legs=(db.mineIds&&db.mineIds.length?db.mineIds:[b.id]).map(id=>(db.bookings||[]).find(x=>x.id===id)).filter(Boolean);
+ const legCard=legs.length>1?`<div class="card"><div class="t2" style="margin-bottom:8px">رحلتين — الذهاب والرجوع</div>`+legs.map((L,i)=>{const LT=trip(L.tripId)||t;
+   return `<div class="li" style="border:0;padding:8px 0"><div style="flex:1"><div class="t1" style="font-size:14px">${(LT.dir||'out')==='back'?'الرجوع':'الذهاب'} • ${esc(LT.time)}</div>
+   <div class="t2">${esc(LT.dir==='back'?'جامعة الزقازيق الأهلية ← فاقوس':'فاقوس ← جامعة الزقازيق الأهلية')} • ${esc(L.stop||'')}</div></div>
+   <span class="chip">كرسي ${ar(L.seat)}</span></div>`}).join('')+`</div>`:'';
+ const others=bookingsOf(t.id).filter(x=>x.id!==b.id);
+ const lis=others.length?others.map(o=>`<div class="li"><div class="av">${esc((o.name||'•').trim()[0])}</div>
+  <div style="flex:1"><div class="t1" style="font-size:14px">${esc(o.name)}</div><div class="t2">${esc(o.stop)}</div></div>
+  <div class="chip grey">كرسي ${ar(o.seat)}</div></div>`).join(''):'<div class="t2">لسه محدش حجز معاك</div>';
+ $(brand('رحلتك')+legCard+(t.started?`<div class="banner"><div style="font-size:13px;font-weight:900;color:var(--green)">الباص اتحرك</div>
+  <div class="t1" style="margin-top:4px">السواق بدأ الحركة</div></div>`:
+  `<div class="card"><div class="row"><div><div class="t2">حالة الباص</div><div class="t1">لسه في المحطة</div></div><span class="chip grey">${esc(t.time)}</span></div></div>`)+
+ `<div class="card" style="text-align:center">${db.photo?`<img src="${db.photo}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #FFC24B;margin-bottom:6px">`:""}<div class="t2">كرسيك</div><div class="big" style="font-size:34px">${ar(b.seat)}</div>
+  <div class="chip" style="margin-top:6px">${esc(t.time)} • ${esc(b.stop)}</div></div>
+ <div class="card"><div class="row"><div style="display:flex;align-items:center;gap:10px">
+  <div class="av" style="background:#1B4A70;color:#fff">${esc((t.driver||'م').trim()[0])}</div>
+  <div><div class="t1" style="font-size:14px">${esc(t.driver)}</div><div class="t2">${esc(t.plate)}</div></div></div>
+  ${t.phone?`<a class="chip" href="tel:${esc(t.phone)}" style="text-decoration:none">اتصال</a>`:''}</div></div>
+ <h2>هتركب مع مين؟</h2><div class="card">${(db.auth==='admin'||db.auth==='driver')?lis:(tripTaken(t)>1?`<div class="t1">معاك ${ar(tripTaken(t)-1)} راكب على الرحلة دي</div><div class="t2" style="margin-top:6px">الأسماء بتظهر للسواق والأدمن بس.</div>`:'<div class="t2">لسه محدش حجز معاك</div>')}</div>
+ ${totalCard(b)}
+ ${needReturn()?`<button class="btn" onclick="go('student')">احجز رحلة الرجوع</button>`:''}
+ ${pending()?'<div class="small">النت مش واصل — حجزك محفوظ على تليفونك وهيتزامن لوحده أول ما النت يرجع</div>':''}
+ <button class="btn ghost" onclick="cancelMine()">إلغاء الحجز</button>
+ <button class="btn ghost" onclick="go('home')">الرئيسية</button>
+`);
+}
+async function cancelMine(){
+ const all=mineAll(); if(!all.length)return;
+ if(!confirm('تلغي الحجز بتاعك؟ الكرسي هيفضى لكل الناس.'))return;
+ const ids=all.map(b=>b.id);
+ let failed=false;
+ for(const id of ids){
+  let ok=false;
+  if(sTok()){try{const r=await sbRpc('student_cancel',{tok:sTok(),p_id:id});ok=!!(r&&r.ok)}catch(e){ok=false}}
+  if(!ok){failed=true;db.outbox=(db.outbox||[]).concat([{k:'c',id:id}]);save()}
+ }
+ if(failed){alert('الالغاء مش واصل للسيرفر دلوقتي — حجزك لسه زي ما هو، وهنحاول تاني لوحدنا أول ما الشبكة ترجع.');await sync(true);return}
+ killLocal(ids); clearMine();
+ await sync(true); go('direction');
+}
+function killLocal(ids){
+ ids=ids.filter(Boolean); if(!ids.length)return;
+ db.cancelled=[...new Set([...(db.cancelled||[]),...ids])];
+ db.bookings=(db.bookings||[]).filter(b=>ids.indexOf(b.id)<0);
+ db.outbox=(db.outbox||[]).filter(ev=>!(ev&&ev.k==='b'&&ids.indexOf(ev.id)>=0));
+ save();
+}
+function cancel(id){if(!id)return;killLocal([id]);send({k:'c',id:id});sync(true)}
+function askPass(role){
+ const t=role==='admin'?'الأدمن':'السواق';
+ $(brand('باسوورد')+`<div class="center">
+ <div style="text-align:center"><div class="logo" style="width:76px;height:76px;border-radius:22px;font-size:38px;margin:0 auto">و</div>
+ <h1 style="margin-top:16px">باسوورد ${t}</h1><div class="sub">محدش يدخل غيرك</div></div>
+ <div class="card" style="margin-top:26px"><label>الباسوورد</label>
+ <input id="pw" type="password" placeholder="••••" onkeydown="if(event.key==='Enter')checkPass('${role}')"></div>
+ <button class="btn" onclick="checkPass('${role}')">دخول</button>
+ <button class="btn ghost" onclick="go('home')">رجوع</button></div>`);
+ setTimeout(()=>{const e=document.getElementById('pw');if(e)e.focus()},80);
+}
+async function checkPass(role){
+ const v=(document.getElementById('pw').value||'').trim();
+ let okSrv=false;
+ try{okSrv=await sbRpc(role==='admin'?'admin_adopt':'driver_adopt',{pw:v})}catch(e){okSrv=false}
+ if(okSrv){
+  if(role==='admin'){SBADMIN=v;sbRpc('admin_ok',{pw:v}).then(ok=>{if(!ok)SBADMIN='';sync(true)}).catch(()=>{SBADMIN=''})}
+  if(role==='driver'){SBDRIVER=v;sbRpc('driver_ok',{pw:v}).then(ok=>{if(!ok)SBDRIVER='';sync(true)}).catch(()=>{SBDRIVER='';sync(true)})}
+  db.auth=role; try{localStorage.setItem('wauth',role)}catch(e){}
+  rememberMe();
+  go(role);
+ } else alert('الباسوورد غلط');
+}
+function adminSecurity(){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ view={name:'adminsec'};
+ $(brand('الأدمن')+`<h1 style="font-size:22px">الباسوردات</h1>
+ <div class="sub">غيّر باسوردك من هنا — بيتخزن على السيرفر مش في الصفحة</div>
+ <div class="card" style="margin-top:14px">
+  <label>باسورد الأدمن الحالي</label><input id="p_old" type="password">
+  <label style="display:block;margin-top:10px">الباسورد الجديد (٦ حروف على الأقل)</label><input id="p_new" type="password">
+  <label style="display:block;margin-top:10px">تاني مرة</label><input id="p_new2" type="password">
+ </div>
+ <button class="btn" onclick="saveAdminPass()">احفظ باسورد الأدمن</button>
+ <div class="card" style="margin-top:14px">
+  <label>باسورد السواق الحالي</label><input id="d_old" type="password">
+  <label style="display:block;margin-top:10px">باسورد السواق الجديد (٤ حروف على الأقل)</label><input id="d_new" type="password">
+ </div>
+ <button class="btn ghost" onclick="saveDriverPass()">احفظ باسورد السواق</button>
+ <button class="btn ghost" onclick="go('admin')">رجوع</button>`);
+}
+async function saveAdminPass(){
+ const g=id=>((document.getElementById(id)||{}).value||'').trim();
+ const o=g('p_old'),n=g('p_new'),n2=g('p_new2');
+ if(!o||!n)return alert('اكتب الباسورد الحالي والجديد');
+ if(n!==n2)return alert('الجديد مش متطابق');
+ if(n.length<6)return alert('الباسورد الجديد قصير');
+ try{await sbRpc('admin_set_password',{pw_old:o,pw_new:n});SBADMIN=n;alert('تم. باسوردك الجديد شغال من دلوقتي.');adminSecurity()}
+ catch(e){alert('مقدرتش أغيّره — اتأكد من الباسورد الحالي')}
+}
+async function saveDriverPass(){
+ const g=id=>((document.getElementById(id)||{}).value||'').trim();
+ const o=g('d_old'),n=g('d_new');
+ if(!o||!n)return alert('اكتب باسورد السواق الحالي والجديد');
+ if(n.length<4)return alert('الباسورد قصير');
+ try{await sbRpc('driver_set_password',{pw_old:o,pw_new:n});alert('تم تغيير باسورد السواق.');adminSecurity()}
+ catch(e){alert('مقدرتش أغيّره — اتأكد من الباسورد الحالي')}
+}
+function staffOut(){ db.auth=''; try{localStorage.removeItem('wauth')}catch(e){} go('home') }
+function dayKey(t){const d=new Date(t||Date.now());const p=n=>String(n<10?'0'+n:''+n);return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function dayLabel(dk){try{const a=String(dk).split('-');return ar(+a[2])+'/'+ar(+a[1])}catch(e){return dk}}
+function attRec(i,dk){const k=(+i)+'|'+(dk||dayKey());return (db.att||{})[k]||null}
+function attState(code,cy){const a=attRec(code);return (a&&a.v)?a.v:''}
+function attOn(code,cy){return attState(code,cy)==='yes'}
+function cycleStudents(){
+ const cy=cycleNow(),out=[];
+ for(const k in (db.votes||{})){const v=db.votes[k]||{};if(v.c!==cy)continue;if(isDel(+k))continue;out.push(Object.assign({i:+k},v))}
+ return out;
+}
+function driverStops(){
+ const sts=cycleStudents(),m=new Map();
+ sts.forEach(v=>{const s=v.st||'بدون محطة';if(!m.has(s))m.set(s,[]);m.get(s).push(v)});
+ const order=STOPS.concat([...m.keys()].filter(k=>STOPS.indexOf(k)<0));
+ return order.filter(s=>m.has(s)||s===STOPS[0]).map(s=>({name:s,list:m.get(s)||[]}));
+}
+function driver(){
+ if(db.auth!=='driver'){view={name:'pass'};return askPass('driver')}
+ view={name:'driver'};
+ const cy=cycleNow(), sts=cycleStudents(), pres=sts.filter(v=>attOn(v.i,cy)).length;
+ const cards=driverStops().map((o,i)=>{
+  const p=o.list.filter(v=>attOn(v.i,cy)).length;
+  return `<button class="card" onclick="driverStop(${i})" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer;margin-top:10px">
+   <div class="row"><div><div class="t1">${esc(o.name)}</div>
+   <div class="t2">${ar(p)} حضر من ${ar(o.list.length)}</div></div>
+   <span class="chip ${p&&p===o.list.length?'':'grey'}">${ar(o.list.length)}</span></div></button>`}).join('');
+ $(brand('السواق')+`<h1 style="font-size:22px">الحضور</h1>
+ <div class="sub">دورة ${ar(cy+1)} — سجّل حضور الطلبة محطة محطة</div>
+ <div class="card row" style="margin-top:12px"><div><div class="t2">إجمالي حضر</div><div class="t1" style="font-size:22px">${ar(pres)} من ${ar(sts.length)}</div></div></div>
+ ${cards||'<div class="card"><div class="t2">مفيش حد سجل في الدورة دي لسه</div></div>'}
+ <h2>الوصول</h2>
+ ${(db.trips||[]).map(t=>`<div class="card" style="margin-top:10px">
+   <div class="row"><div><div class="t1" style="font-size:15px">${esc(t.time||'')}</div>
+   <div class="t2">${esc(tripHead(t))}${t.arrived?' • وصل '+tsStr(t.arrived):''}</div></div>
+   ${t.arrived?'<span class="chip" style="border-color:rgba(53,211,143,.5);color:#7be8b4">وصل</span>':''}</div>
+   <button class="btn${t.arrived?' ghost':''}" onclick="setArrived('${t.id}',${t.arrived?'false':'true'})" style="margin-top:10px${t.arrived?';color:#ff9d9d':''}">${t.arrived?'إلغاء الوصول':'وصلت ✓'}</button></div>`).join('')||'<div class="card"><div class="t2">مفيش رحلات</div></div>'}
+ <button class="btn ghost" onclick="go('home')">رجوع</button>`);
+}
+function driverStop(i){
+ if(db.auth!=='driver'){view={name:'pass'};return askPass('driver')}
+ const o=(driverStops()||[])[i]; if(!o)return driver();
+ view={name:'driverstop',i:i};
+ const cy=cycleNow();
+ const rows=o.list.map(v=>{
+  const on=attOn(v.i,cy);
+  return `<div class="card" style="padding:12px 14px"><div class="row">
+   <div style="display:flex;align-items:center;gap:10px">${ava(v.i,((v.n||'•').trim()[0]),32)}
+    <div><div class="t1" style="font-size:15px">${esc(v.n||'بدون اسم')}</div>
+    <div class="t2">${v.ph?`<a href="tel:${esc(v.ph)}" style="color:#FFC24B;text-decoration:none">${esc(v.ph)}</a>`:'مفيش رقم'}</div></div></div>
+   <button class="chip" onclick="toggleAtt(${v.i})" style="font-family:inherit;cursor:pointer;border-color:${on?'#35D38F':'rgba(255,255,255,.25)'};background:${on?'rgba(53,211,143,.18)':'transparent'};color:${on?'#35D38F':'#fff'}">${on?'حضر ✓':'حضر'}</button>
+  </div></div>`}).join('');
+ $(brand('السواق')+`<h1 style="font-size:20px">${esc(o.name)}</h1>
+ <div class="sub">${ar(o.list.filter(v=>attOn(v.i,cy)).length)} حضر من ${ar(o.list.length)}</div>
+ ${rows||'<div class="card"><div class="t2">مفيش حد في المحطة دي</div></div>'}
+ <button class="btn ghost" onclick="driver()">رجوع</button>`);
+}
+function toggleAtt(code){
+ const cy=cycleNow();
+ setAtt(code,!attOn(code,cy));
+ if(view.name==='driverstop')driverStop(view.i); else driver();
+}
+function driverTrip(id){
+ if(db.auth!=='driver'){view={name:'pass'};return askPass('driver')}
+ view={name:'drivertrip',id:id};
+ const t=trip(id);const bk=bookingsOf(id);
+ const stops=t.stops.map(s=>{const p=bk.filter(b=>b.stop===s);
+  return `<div class="card" style="padding:12px 14px"><div class="row"><div>
+   <div class="t1" style="font-size:14px">${esc(s)}</div>
+   <div class="t2" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">${p.length?p.map(x=>`<span style="display:inline-flex;align-items:center;gap:6px">${ava(x.ri,(x.name||'•').trim()[0],22)}<span>${esc(x.name)} (كرسي ${ar(x.seat)})${x.yr?(' • سنة '+ar(x.yr)):''}${x.col?(' '+esc(x.col)):''}</span></span>`).join(''):'مفيش حد'}</div></div>
+   <span class="chip">${ar(p.length)}</span></div></div>`}).join('');
+ $(brand('السواق')+`<h1 style="font-size:22px">${esc(t.time)}</h1>
+ ${arrivedBanner(t)}
+ ${t.arrived?`<button class="btn ghost" onclick="setArrived('${t.id}',false)" style="color:#ff9d9d;margin-top:8px">إلغاء الوصول</button>`:`<button class="btn ghost" onclick="setArrived('${t.id}',true)" style="margin-top:8px">تسجيل الوصول</button>`}
+ <div class="row" style="margin-top:14px;gap:10px">
+  <div class="card" style="flex:1;text-align:center;padding:14px;margin-top:0"><div style="font-size:26px;font-weight:900;color:var(--gold)">${ar(tripTaken(t))}</div><div class="t2">حاجز</div></div>
+  <div class="card" style="flex:1;text-align:center;padding:14px;margin-top:0"><div style="font-size:26px;font-weight:900">${ar(tripFree(t))}</div><div class="t2">فاضي</div></div>
+  <div class="card" style="flex:1;text-align:center;padding:14px;margin-top:0">${(function(){const tot=bk.reduce((s,b)=>s+(b.paid==null?t.price:b.paid),0);
+  if(tot===0&&bk.length)return '<div style="font-size:15px;font-weight:900;color:#FFC24B">ضمن رايح جاي</div>';
+  return `<div style="font-size:26px;font-weight:900">${ar(tot)}</div><div class="t2">ج</div>`})()}</div>
+ </div>
+ <h2>المحطات</h2>${stops}
+ <button class="btn" onclick="toggleStart('${id}')">${t.started?'الباص متحرك — إيقاف':'بدأت الحركة'}</button>
+ <button class="btn ghost" onclick="go('driver')">رجوع</button>`);
+}
+function toggleStart(id){const t=trip(id);t.started=!t.started;save();driverTrip(id)}
+function pubDrivers(){db.drivers=db.drivers||[];save();publish({k:'dr',list:db.drivers});sync(true)}
+function pubTrips(t){
+ if(db.auth!=='admin')return;
+ save();
+ const one=(t&&t.id)?t:(view&&view.name==='admintrip'?trip(view.id):null);
+ if(!one)return;
+ publish({k:'tr1',t:one});
+ sync(true);
+}
+function pubTripState(t){
+ if(!t)return;
+ save();
+ if(SBDRIVER||db.auth==='driver'){sbRpc('driver_apply',{pw:SBDRIVER,kind:'trip_state',payload:{id:t.id,started:!!t.started,arrived:!!t.arrived}}).then(()=>sync(true)).catch(()=>{sync(true)});return}
+ if(SBADMIN){adminDo('trip_upsert',{id:t.id,dir:t.dir||'out',from_:t.from,to_:t.to,time:t.time,price:+t.price||0,driver:t.driver,plate:t.plate,phone:t.phone||'',stops:t.stops||STOPS.slice(),started:!!t.started,arrived:!!t.arrived,buses:t.buses||[],price_set:!!t.priceSet}).then(()=>sync(true));return}
+ publish({k:'tr1',t:t});
+}
+function drvById(id){return (db.drivers||[]).find(d=>d.id===id)}
+function drivers(){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ view={name:'drivers'};
+ const list=(db.drivers||[]);
+ const rows=list.length?list.map(d=>`<div class="li">
+  <div style="flex:1"><div class="t1" style="font-size:15px">${esc(d.name||'بدون اسم')}</div>
+  <div class="t2">${esc(d.phone||'بدون رقم')}${d.plate?' • '+esc(d.plate):''}</div></div>
+  <button class="chip grey" style="border:0;font-family:inherit" onclick="editDriver('${d.id}')">تعديل</button>
+  <button class="chip grey" style="border:0;font-family:inherit;margin-right:6px" onclick="delDriver('${d.id}')">حذف</button></div>`).join(''):'<div class="t2">لسه مفيش سواقين — ضيف أول واحد</div>';
+ $(brand('الأدمن')+`<h1 style="font-size:22px">السواقين</h1>
+ <div class="sub">${ar(list.length)} سواق — ضيف براحتك واختار منهم في الرحلات</div>
+ <div class="card" style="margin-top:14px">${rows}</div>
+ <h2>ضيف سواق</h2>
+ <div class="card">
+  <label>الاسم</label><input id="d_name" placeholder="اسم السواق">
+  <label style="display:block;margin-top:10px">الرقم</label><input id="d_phone" inputmode="tel" placeholder="01xxxxxxxxx">
+  <label style="display:block;margin-top:10px">العربية</label><input id="d_plate" placeholder="هايس أبيض">
+ </div>
+ <button class="btn" onclick="addDriver()">ضيف السواق</button>
+ <button class="btn ghost" onclick="go('admin')">رجوع</button>`);
+}
+function addDriver(){
+ const g=id=>((document.getElementById(id)||{}).value||'').trim();
+ const name=g('d_name'); if(!name)return alert('اكتب اسم السواق');
+ db.drivers=(db.drivers||[]).concat([{id:'d'+Date.now(),name:name,phone:g('d_phone'),plate:g('d_plate')}]);
+ pubDrivers();drivers();
+}
+function editDriver(id){
+ const d=drvById(id); if(!d)return;
+ const name=prompt('اسم السواق',d.name||''); if(name===null)return;
+ const phone=prompt('رقم السواق',d.phone||''); if(phone===null)return;
+ const plate=prompt('العربية',d.plate||''); if(plate===null)return;
+ db.drivers=(db.drivers||[]).map(x=>x.id===id?Object.assign({},x,{name:name.trim()||x.name,phone:phone.trim(),plate:plate.trim()}):x);
+ const old=d.name;
+ if(old&&old!==name.trim())db.trips=db.trips.map(t=>t.driver===old?Object.assign({},t,{driver:name.trim()}):t);
+ pubDrivers();(db.trips||[]).filter(t=>t.driver===name.trim()).forEach(t=>pubTrips(t));drivers();
+}
+function delDriver(id){
+ const d=drvById(id); if(!d)return;
+ if(!confirm('تحذف '+d.name+'؟'))return;
+ db.drivers=(db.drivers||[]).filter(x=>x.id!==id);
+ pubDrivers();drivers();
+}
+function delTrip(id){
+ const t=trip(id); if(!t)return;
+ if(bookingsOf(id).length)return alert('في حجوزات على الرحلة دي — احذفها الأول');
+ if(!confirm('تحذف رحلة '+tripHead(t)+'؟'))return;
+ if((t.dir||'')==='both')db.bothDeleted=true;
+ db.trips=db.trips.filter(x=>x.id!==id);
+ if(SBADMIN)adminDo('trip_del',{id:id}).then(()=>sync(true));
+ else publish({k:'trd',id:id});
+ go('admin');
+}
+function saveTrip(id){
+ const g=x=>((document.getElementById(x)||{}).value||'').trim();
+ const t=trip(id); if(!t)return;
+ t.time=g('e_time')||t.time;
+ const pv=g('e_price'); if(pv!==''){const pv2=+pv; if(pv2&&pv2!==priceFor(t)){t.price=pv2;t.priceSet=true}}
+ t.driver=g('e_driver')||t.driver;
+ t.plate=g('e_plate')||t.plate;
+ const stTxt=(document.getElementById('e_stops')||{}).value||'';
+ const stList=stTxt.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(stList.length)t.stops=stList;
+ db.trips=db.trips.map(x=>x.id===id?t:x);
+ pubTrips(t);adminTrip(id);
+}
+
+const VOPTS=[['both','رايح و جاي'],['out','رايح فقط'],['back','جاي فقط']];
+function cycleNow(){try{const c=db&&db.cycle;return (c&&typeof c.n==='number')?c.n:0}catch(e){return 0}}
+function cycleLeft(){return 0}
+function leftTxt(){const t=Math.max(0,Math.floor(cycleLeft()/1000)),h=Math.floor(t/3600),m=Math.floor((t%3600)/60);
+ return (h?ar(h)+' ساعة ':'')+ar(m)+' دقيقة'}
+function vlabel(d){return d==='both'?'رايح و جاي':(d==='out'?'رايح فقط':'جاي فقط')}
+function isDel(i){return !!(db.vdel&&db.vdel[i])}
+function voteCounts(){const c={both:0,out:0,back:0},cy=cycleNow();for(const k in (db.votes||{})){const v=db.votes[k]||{};if(v.c!==cy)continue;if(isDel(+k))continue;if(c[v.d]!=null)c[v.d]++}return c}
+function regState(){try{const r=db&&db.regOpen;return {on:!!(r&&r.on),t:(r&&r.t)||0}}catch(e){return {on:false,t:0}}}
+async function regKnown(){if(db.regOpen===undefined||(Date.now()-(LASTSYNC||0))>8000){try{await Promise.race([sync(true),new Promise(r=>setTimeout(r,3000))])}catch(e){}}return isRegOpen()}
+function isRegOpen(){return regState().on}
+function regClosedAlert(){return 'مش متاح دلوقتي. جرّب تاني بعد شوية.'}
+function toggleReg(){
+ if(db.auth!=='admin')return;
+ const on=!isRegOpen(), t=Date.now();
+ db.regOpen={on:on,t:t}; save();
+ send({k:'ro',on:on?1:0,t:t});
+ sync(true); adminVotes();
+}
+function vote(){
+ if(!stuOk()){view={name:'login'};return login()}
+ view={name:'vote'};
+ const cy=cycleNow(),mv=(db.votes||{})[db.stu];
+ const mine=(mv&&mv.c===cy&&!isDel(db.stu))?mv:null;
+ const allowed=!!mine||isRegOpen();
+ if(!mine&&window._stCycle!==cy){window._st='';window._stExp=false;window._stCycle=cy}
+ let _pd=window._pendD; if(!_pd){try{_pd=localStorage.getItem('wpend')||''}catch(e){_pd=''}}
+ const selD=_pd||(mine?mine.d:'');
+ const c=voteCounts();
+ const prof=db.profile||{};
+ const rec0=(mv&&mv.c===cy)?mv:(db.votes||{})[db.stu]||{};
+ const stSel=window._st||rec0.st||'';
+ const stExp=!!window._stExp;
+ const btns=VOPTS.map(([d,lbl])=>`<button class="card row" ${allowed?`onclick="selVote('${d}')"`:'disabled'} style="width:100%;text-align:right;font-family:inherit;cursor:${allowed?'pointer':'default'};${allowed?'':'opacity:.45;'}border-color:${selD===d?'#FFC24B':'rgba(255,194,75,.28)'};background:${selD===d?'rgba(255,194,75,.18)':'rgba(255,255,255,.06)'}">
+  <span class="t1" style="font-size:18px">${lbl}</span>
+  <span style="display:flex;align-items:center;gap:8px"><span class="price">${ar(d==='both'?roundPrice():ONE)} <span style="font-size:12px">ج</span></span><span class="chip">${ar(c[d])} صوت</span></span></button>`).join('');
+ $(brand('طالب')+`<h1 style="font-size:26px">رايح ولا جاي؟</h1>
+ <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">${btns}</div>
+ <div class="card" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+  ${(prof.name&&nameOk(prof.name))?`<div class="row"><span class="t2">الاسم</span><span class="t1">${esc(prof.name)}</span></div>`:`<div class="row"><span class="t2">الاسم</span><input id="vf_name" value="${esc(window._vfName!=null?window._vfName:(prof.name||''))}" placeholder="اكتب اسمك" oninput="window._vfName=this.value;nameErrShow('vf_name_err',false)"></div>
+  <div id="vf_name_err" class="small" style="color:#ff9d9d;margin-top:6px;display:none">${NAME_ERR}</div>`}
+  ${prof.phone?`<div class="row"><span class="t2">التليفون</span><span class="t1" dir="ltr">${esc(prof.phone)}</span></div>`:`<div class="row"><span class="t2">التليفون</span><input id="vf_ph" inputmode="tel" dir="ltr" value="${esc(window._vfPh!=null?window._vfPh:(prof.phone||''))}" placeholder="01xxxxxxxxx" oninput="window._vfPh=this.value"></div>`}
+ </div>
+ <div style="margin-top:12px">
+  <div onclick="toggleStop()" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(255,194,75,.28);background:rgba(255,255,255,.05);border-radius:14px;padding:12px 14px">
+   ${stSel?`<span class="t2" style="font-size:14px">المحطة</span><span style="display:flex;align-items:center;gap:8px;min-width:0"><span class="t1" style="font-size:16px;color:#FFC24B;text-align:left">${esc(stSel)}</span><span style="color:#FFC24B;font-size:17px">✓</span></span>`:`<span class="t1" style="font-size:16px">المحطة</span><span style="color:#FFC24B;font-size:17px">⌄</span>`}
+  </div>
+  ${stExp?`<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">${STOPS.map(x=>`<div class="stoptap" onclick="chooseStop(this)" data-st="${esc(x)}" style="cursor:pointer;border:1px solid rgba(255,194,75,.25);background:rgba(255,255,255,.05);border-radius:12px;padding:9px 12px"><span class="t1" style="font-size:14px">${esc(x)}</span></div>`).join('')}</div>`:''}
+ </div>
+ <button class="btn" ${allowed?'onclick="confirmVote()"':'disabled'} style="margin-top:16px${allowed?'':';opacity:.45'}">تم</button>
+ <button class="btn ghost" onclick="go('direction')" style="margin-top:10px">احجز كرسيك</button>
+ <button class="btn ghost" onclick="go('home')">رجوع</button>
+ <div style="display:flex;justify-content:flex-start;margin-top:16px">
+  <div onclick="myInfo()" title="البيانات الشخصية" style="width:62px;height:62px;border-radius:50%;cursor:pointer;border:2px solid #FFC24B;background:#0d1b2a;box-shadow:0 6px 18px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;overflow:hidden">
+   ${ava(db.stu,(((db.votes||{})[db.stu]||{}).n||'•').trim()[0],58)}
+  </div>
+ </div>
+ <div class="small" style="text-align:right;margin-top:6px">البيانات الشخصية</div>
+`);
+ if(window._vT)clearInterval(window._vT);
+ const cy0=cy, open0=allowed;
+ window._vT=setInterval(()=>{
+  if(view.name!=='vote'){clearInterval(window._vT);return}
+  if(cycleNow()!==cy0||isRegOpen()!==open0){clearInterval(window._vT);vote();return}
+ },15000);
+}
+function recVote(d){
+ if(db.stu==null||db.stu<0)return;
+ const _cy=cycleNow(),_cur=(db.votes||{})[db.stu]||{};
+ if(!(_cur.c===_cy&&!isDel(db.stu))&&!isRegOpen())return;
+ const nm=(db.profile||{}).name||'',now=Date.now(),cy=cycleNow();
+ db.votes=Object.assign({},db.votes); db.votes[db.stu]={d:d,t:now,n:nm,c:cy};
+ save(); send({k:'v',i:db.stu,d:d,t:now,n:nm,c:cy});
+}
+function pickPhoto(inp){
+ const f=(inp.files||[])[0]; if(!f)return;
+ const r=new FileReader();
+ r.onload=function(){
+  const im=new Image();
+  im.onload=function(){
+   function make(sz,q){
+    const c=document.createElement('canvas'); c.width=sz; c.height=sz;
+    const x=c.getContext('2d');
+    const s2=Math.min(im.width,im.height), sx=(im.width-s2)/2, sy=(im.height-s2)/2;
+    x.drawImage(im,sx,sy,s2,s2,0,0,sz,sz);
+    return c.toDataURL('image/jpeg',q);
+   }
+   let url=make(72,0.34);
+   if(url.length>2300)url=make(60,0.3);
+   if(url.length>2300)url=make(48,0.26);
+   if(url.length>2300)url=make(40,0.24);
+   db.photos=Object.assign({},db.photos||{}); db.photos[db.stu]=url;
+   try{localStorage.setItem('wph',JSON.stringify(db.photos))}catch(e){}
+   save(); send({k:'ph',i:db.stu,img:url}); sync(true); myInfo();
+  };
+  im.src=r.result;
+ };
+ r.readAsDataURL(f);
+}
+function delVote(code){
+ if(db.auth!=='admin')return;
+ const v=(db.votes||{})[code]||{};
+ if(!confirm('تحذف '+(v.n||'الشخص ده')+' من التسجيل؟'))return;
+ db.votes=Object.assign({},db.votes); delete db.votes[code];
+ db.vdel=Object.assign({},db.vdel||{}); db.vdel[code]={t:Date.now()};
+ db.photos=Object.assign({},db.photos||{}); delete db.photos[code];
+ try{localStorage.setItem('wph',JSON.stringify(db.photos))}catch(e){}
+ save();
+ send({k:'ph',i:code,img:''});
+ send({k:'vd',i:code,t:Date.now()}); sync(true);
+ if(view.name==='adminperson')adminVotes(); else adminVotes();
+}
+function doneScreen(){
+ if(!stuOk()){view={name:'login'};return login()}
+ view={name:'done'};
+ const mv=(db.votes||{})[db.stu]||{};
+ $(brand('طالب')+`<div style="text-align:center;margin-top:18px">
+ <div style="width:88px;height:88px;border-radius:50%;background:rgba(53,211,143,.14);border:2px solid #35D38F;display:flex;align-items:center;justify-content:center;font-size:46px;margin:0 auto;color:#35D38F">✓</div>
+ <h1 style="margin-top:16px;font-size:26px">${window._queued?'اتحفظ على تليفونك':'تم التسجيل بنجاح'}</h1>
+ ${window._queued?'<div class="sub" style="color:#FFC24B">مفيش نت دلوقتي — هيتأكد على السيرفر أول ما الشبكة ترجع.</div>':''}
+ <div class="sub">${vlabel(mv.d||'both')}</div></div>
+ <div class="card" style="margin-top:18px">
+  <div class="row"><span class="t2">الاسم</span><span class="t1">${esc(mv.n||'')}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">التليفون</span><span class="t1" dir="ltr">${esc(mv.ph||'')}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">المحطة</span><span class="t1">${esc(mv.st||'')}</span></div>
+ </div>
+ <button class="btn ghost" onclick="go('home')">الرئيسية</button>`);
+}
+function EDIT_MS(){return 14*24*60*60*1000}
+function canEditNow(){const v=(db.votes||{})[db.stu]||{};return (Date.now()-(v.e||0))>=EDIT_MS()}
+function editLeftTxt(){const v=(db.votes||{})[db.stu]||{};const left=EDIT_MS()-(Date.now()-(v.e||0));
+ const d=Math.ceil(left/86400000); return d<=1?'بكرة':('بعد '+ar(d)+' يوم')}
+function myInfo(){
+ if(!stuOk()){view={name:'login'};return login()}
+ view={name:'myinfo'};
+ const v=(db.votes||{})[db.stu]||{}, p=db.profile||{};
+ const nm=v.n||p.name||'', ph=v.ph||p.phone||'';
+ const ok=canEditNow();
+ if(!ok){
+  $(brand('طالب')+`<h1 style="font-size:24px">البيانات الشخصية</h1>
+  <div class="sub">بتتغير مرة واحدة كل ١٤ يوم.</div>
+  <div class="card" style="margin-top:14px;text-align:center">
+   <div style="display:flex;justify-content:center">${ava(db.stu,(nm||'•').trim()[0],104)}</div>
+   <div class="t1" style="margin-top:10px">${esc(nm||'بدون اسم')}</div>
+   <div class="t2" style="margin-top:4px">${ph?esc(ph):'مفيش رقم'}</div>
+  </div>
+  <div class="card" style="margin-top:12px;border-color:rgba(255,194,75,.35)"><div class="small">تقدر تغيّر بياناتك وصورتك ${editLeftTxt()}.</div></div>
+  <button class="btn ghost" onclick="vote()">رجوع</button>`);
+  return;
+ }
+ $(brand('طالب')+`<h1 style="font-size:24px">البيانات الشخصية</h1>
+ <div class="sub">تعدّل اسمك ورقم تليفونك وصورتك — مرة كل ١٤ يوم.</div>
+ <div class="card" style="margin-top:14px">
+  <label>الاسم</label><input id="mi_name" value="${esc(nm)}" placeholder="اسمك" oninput="nameErrShow('mi_name_err',false)">
+  <div id="mi_name_err" class="small" style="color:#ff9d9d;margin-top:6px;display:none">${NAME_ERR}</div>
+  <label style="display:block;margin-top:10px">رقم التليفون</label>
+  <input id="mi_ph" type="tel" inputmode="tel" value="${esc(ph)}" placeholder="01xxxxxxxxx">
+ </div>
+ <div class="card" style="margin-top:12px;text-align:center">
+  <div style="display:flex;justify-content:center">${ava(db.stu,(nm||'•').trim()[0],104)}</div>
+  <div class="small" style="margin-top:10px">صورتك</div>
+  <label class="chip" style="cursor:pointer;text-decoration:none;display:inline-block;margin-top:8px">${((db.photos||{})[db.stu])?'غيّر الصورة':'ضيف صورة'}<input type="file" accept="image/*" onchange="pickMyPhoto(this)" style="display:none"></label>
+ </div>
+ <button class="btn" onclick="saveMyInfo()">حفظ</button>
+ <button class="btn ghost" onclick="vote()">رجوع</button>`);
+}
+function pickMyPhoto(inp){
+ if(!canEditNow())return alert('تقدر تغيّر صورتك '+editLeftTxt());
+ const f=inp.files&&inp.files[0]; if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{const im=new Image();
+  im.onload=()=>{
+   const m=Math.min(im.width,im.height);
+   const mk=(sz,q)=>{const c=document.createElement('canvas');c.width=c.height=sz;
+     c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,sz,sz);
+     return c.toDataURL('image/jpeg',q)};
+   let url=mk(96,0.4); if(url.length>2300)url=mk(72,0.32); if(url.length>2300)url=mk(56,0.26);
+   db.photos=Object.assign({},db.photos||{}); db.photos[db.stu]=url;
+   try{localStorage.setItem('wph',JSON.stringify(db.photos))}catch(e){}
+   const old=(db.votes||{})[db.stu]||{};
+   if(old.c===cycleNow()){db.votes=Object.assign({},db.votes);db.votes[db.stu]=Object.assign({},old,{e:Date.now()})}
+   save(); send({k:'ph',i:db.stu,img:url}); send({k:'v',i:db.stu,d:(db.votes[db.stu]||{}).d,t:(db.votes[db.stu]||{}).t,n:(db.votes[db.stu]||{}).n||'',ph:(db.votes[db.stu]||{}).ph||'',st:(db.votes[db.stu]||{}).st||'',c:cycleNow(),e:(db.votes[db.stu]||{}).e,img:url}); sync(true); myInfo();
+  };
+  im.src=rd.result};
+ rd.readAsDataURL(f);
+}
+function saveMyInfo(){
+ if(!canEditNow())return alert('تقدر تغيّر بياناتك '+editLeftTxt());
+ const g=id=>((document.getElementById(id)||{}).value||'').trim();
+ const nm=g('mi_name'), ph=g('mi_ph');
+ if(!nm){nameErrShow('mi_name_err',false);return alert('اكتب اسمك')}
+ if(!nameOk(nm))return nameErrShow('mi_name_err',true);
+ const cy=cycleNow(), old=(db.votes||{})[db.stu]||{};
+ db.profile=Object.assign({},db.profile||{},{name:nm,phone:ph});
+ try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}
+ if(old.c===cy){
+  db.votes=Object.assign({},db.votes);
+  db.votes[db.stu]=Object.assign({},old,{n:nm,ph:ph,e:Date.now()});
+  save(); send({k:'v',i:db.stu,d:db.votes[db.stu].d,t:db.votes[db.stu].t,n:nm,ph:ph,st:db.votes[db.stu].st||'',c:cy,e:db.votes[db.stu].e,img:(db.photos||{})[db.stu]||''}); sync(true);
+ } else { save(); }
+ alert('تم الحفظ');
+ vote();
+}
+function selVote(d){
+ if(!stuOk()){view={name:'login'};return login()}
+ const cy=cycleNow(), cur=(db.votes||{})[db.stu]||{};
+ if(cur.c===cy&&!isDel(db.stu)){
+  alert('انت سجلت خلاص النهاردة.');
+  return;
+ }
+ if(!isRegOpen()){
+  window._regMsg='';
+  draft.dir=d; view={name:'direction'}; direction();
+  sync(true);                                  /* refresh behind him, never block the tap */
+  return;
+ }
+ window._regMsg='';
+ window._pendD=d; try{localStorage.setItem('wpend',d)}catch(e){}
+ vote();
+ sync(true);
+}
+function toggleStop(){
+ window._stExp=!window._stExp;
+ vote();
+}
+function chooseStop(el){
+ window._st=(el&&el.getAttribute('data-st'))||'';
+ window._stExp=false;
+ vote();
+}
+async function confirmVote(){
+ if(!stuOk()){view={name:'login'};return login()}
+ const cy=cycleNow(), cur=(db.votes||{})[db.stu]||{};
+ if(!(cur.c===cy&&!isDel(db.stu))&&!(await regKnown())){return}
+ if(cur.c===cy&&!isDel(db.stu)){
+  alert('انت سجلت خلاص النهاردة.');
+  return;
+ }
+ let pd=window._pendD; if(!pd){try{pd=localStorage.getItem('wpend')||''}catch(e){pd=''}}
+ if(!pd)pd=(cur.d||'');
+ const g=id=>((document.getElementById(id)||{}).value||'').trim();
+ const prof=Object.assign({},db.profile||{});
+ const nm=g('vf_name')||prof.name||'';
+ const ph=g('vf_ph')||prof.phone||'';
+ const st=window._st||'';
+ if(!pd){alert('اختار رحلتك الأول');return}
+ if(!nm){nameErrShow('vf_name_err',false);alert('اكتب اسمك');return}
+ if(!nameOk(nm)){nameErrShow('vf_name_err',true);return}
+ if(!ph){alert('اكتب رقم التليفون');return}
+ if(!st){alert('اختار محطتك');return}
+ prof.name=nm; prof.phone=ph; db.profile=prof;
+ try{localStorage.setItem('wprof',JSON.stringify(prof))}catch(e){}
+ const rec={d:pd,t:Date.now(),n:nm,ph:ph,st:st,c:cy};
+ db.votes=Object.assign({},db.votes||{}); db.votes[db.stu]=rec;
+ if(db.vdel)delete db.vdel[db.stu];
+ const img=(db.photos||{})[db.stu]||'';
+ save();
+ window._lastReject=false;
+ const okV=await publish({k:'v',i:db.stu,d:rec.d,t:rec.t,n:nm,ph:ph,st:st,c:cy,img:img});
+ if(!okV&&window._lastReject){delete db.votes[db.stu];save();vote();return}
+ try{logApp(true)}catch(e){}
+ window._queued=!okV;
+ if(db.regDel&&db.regDel.length&&db.regDel.indexOf(db.stu)>=0){db.regDel=db.regDel.filter(x=>x!==db.stu);db.regDelT=Object.assign({},db.regDelT||{});delete db.regDelT[db.stu];save()}
+ try{localStorage.removeItem('wpend')}catch(e){} window._pendD=null; window._vfName=null; window._vfPh=null;
+ window._st=''; window._stExp=false;
+ if(!window._queued){await sync(true)}
+ doneScreen();
+}
+function tsStr(t){if(!t)return '';try{const d=new Date(t);return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+' • '+d.toLocaleDateString('ar-EG',{day:'numeric',month:'numeric'})}catch(e){return ''}}
+function appCounts(){
+ const used=Object.keys(db.apps||{}).filter(k=>!(db.apps[k]||{}).del).length;
+ let all=0; for(const k in (db.votes||{})){if(!isDel(+k))all++}
+ const c=voteCounts();
+ const oks=Object.keys(db.opens||{}).filter(k=>((db.opens[k]||{}).n||0)>0);
+ const total=oks.reduce((s,k)=>s+(((db.opens[k]||{}).n)||0),0);
+ const inst=oks.filter(k=>!!(db.opens[k]||{}).st).length;
+ return {used:used,all:all,cyc:c.both+c.out+c.back,openers:oks.length,totalOpens:total,installed:inst};
+}
+function devId(){try{let d=localStorage.getItem('wdev');if(!d){d='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);localStorage.setItem('wdev',d)}return d}catch(e){return ''}}
+function logApp(force){
+ try{
+  let dev=localStorage.getItem('wdev');
+  if(!dev){dev='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{localStorage.setItem('wdev',dev)}catch(e){}}
+  const inst=isInstalled()?1:0;
+  let was=''; try{was=localStorage.getItem('wap_'+dev)||''}catch(e){}
+  if(was==='n')return;                       /* already sent with his details */
+  if(!force&&(was==='i'||was===(inst?'i':'o')))return;
+  try{localStorage.setItem('wap_'+dev,((db.profile||{}).name)?'n':(inst?'i':'o'))}catch(e){}
+  const prof=db.profile||{};
+  sbRpc('app_log',{p_id:dev,p_t:Date.now(),p_inst:inst,p_n:prof.name||'',p_ph:prof.phone||'',p_st:window._st||'',p_code:(db.stu!=null?db.stu:null)}).then(()=>{}).catch(()=>{});
+ }catch(e){}
+}
+function delApp(id){if(db.auth!=='admin')return;db.apps=Object.assign({},db.apps||{});delete db.apps[id];save();publish({k:'apd',id:id});adminApps()}
+function unseenApps(){const seen=+(db.appsSeen||0);return Object.keys(db.apps||{}).filter(k=>((db.apps[k]||{}).t||0)>seen).length}
+function markAppsSeen(){db.appsSeen=Date.now();save();adminApps()}
+async function adminCodes(){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ view={name:'admincodes'};
+ let list=[];try{const r=await sbRpc('admin_codes',{pw:SBADMIN});list=(r&&r.codes)||[]}catch(e){}
+ const nm=i=>{const v=(db.votes||{})[i]||{};const g=(db.regs||{})[i]||{};return (v.n||g.name||'').trim()};
+ const cells=list.map(o=>{const n=nm(o.idx);return `<div class="li"><div style="flex:1"><div class="t1" style="font-size:14px">كود ${ar(o.idx+1)}</div><div class="t2">${esc(n||'فاضي')}</div></div><span class="chip" style="font-family:monospace;letter-spacing:1px">${esc(o.code||'—')}</span></div>`}).join('');
+ $(brand('الأدمن')+`<h1 style="font-size:22px">أكواد الطلبة</h1><div class="sub">${ar(list.length)} كود • الأكواد دي بس اللي شغالة دلوقتي</div>
+ <button class="btn ghost" onclick="copyCodes()">انسخ كل الأكواد</button>
+ <div style="margin-top:10px">${cells||'<div class="t2">مقدرتش أجيب الأكواد دلوقتي.</div>'}</div>`);
+ window._codes=list;
+}
+function copyCodes(){
+ const l=window._codes||[];const t=l.map(o=>'كود '+(o.idx+1)+': '+(o.code||'')).join('\n');
+ try{navigator.clipboard.writeText(t);alert('اتنسخوا.')}catch(e){alert(t)}
+}
+function adminApps(){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ view={name:'adminapps'};
+ const seen=+(db.appsSeen||0);
+ const list=Object.keys(db.apps||{}).map(k=>Object.assign({id:k},db.apps[k]||{})).sort((a,b)=>(b.t||0)-(a.t||0));
+ const rows=list.length?list.map(a=>{
+  const vv=(a.code!=null?(db.votes||{})[a.code]:null)||{};
+  const rg=(a.code!=null?((db.regs||{})[a.code]||{}):{});
+  const nm=(a.n||vv.n||rg.name||'').trim()||'فتح التطبيق بس';
+  const okCode=(a.code!=null&&+a.code>=0&&+a.code<CODES_N);
+  const when=(function(t){if(!t)return '';const d=new Date(t);return ar(d.getDate())+'/'+ar(d.getMonth()+1)+' • '+ar(d.getHours())+':'+String(d.getMinutes()).padStart(2,'0')})(a.t);
+  return `<div class="li">${ava(a.code==null?0:a.code,(nm||'•').trim()[0],40)}<div style="flex:1"><div class="t1" style="font-size:14px">${esc(nm)}${(a.t||0)>seen?' <span style="color:#FFC24B">•</span>':''}</div>
+  <div class="t2">${a.ph?`<a href="tel:${esc(a.ph)}" style="color:#FFC24B;text-decoration:none">${esc(a.ph)}</a>`:'مفيش رقم'}${a.st?' • '+esc(a.st):''}</div>
+  <div class="t2">${when}${okCode?' • كود '+ar(+a.code+1):''}</div></div>
+  <span class="chip ${a.inst?'':'grey'}" style="${a.inst?'border-color:rgba(53,211,143,.5);color:#7be8b4':''}">${a.inst?'متسطّب':'فتح بس'}</span>
+  <span class="chip" onclick="delApp('${a.id}')" style="cursor:pointer;border-color:rgba(255,120,120,.5);color:#ff9d9d">حذف</span></div>`}).join(''):'<div class="t2">لسه محدش فتح التطبيق</div>';
+ const inst=list.filter(a=>a.inst).length;
+ $(brand('الأدمن')+`<h1 style="font-size:22px">التطبيق</h1>
+ <div class="sub">${ar(list.length)} جهاز فتح التطبيق • ${ar(inst)} وسطّبوه على الشاشة</div>
+ <div class="row" style="gap:10px;margin-top:12px">
+  <div class="card" style="flex:1;text-align:center"><div style="font-size:26px;font-weight:900;color:var(--gold)">${ar(unseenApps())}</div><div class="t2">جديد</div></div>
+  <div class="card" style="flex:1;text-align:center"><div style="font-size:26px;font-weight:900">${ar(list.length)}</div><div class="t2">كل الأجهزة</div></div>
+ </div>
+ <div class="card" style="margin-top:12px">${rows}</div>
+ <button class="btn ghost" onclick="markAppsSeen()">علّم الكل مقروء</button>
+ <button class="btn ghost" onclick="go('admin')">رجوع</button>`);
+}
+function appPeople(){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ view={name:'apppeople'};
+ const cy=cycleNow(), a=appCounts();
+ const regs=[]; for(const k in (db.votes||{})){const v=db.votes[k]||{};if(v.c===cy)regs.push(Object.assign({i:+k},v))}
+ regs.sort((x,y)=>(y.t||0)-(x.t||0));
+ const have=new Set(regs.map(v=>v.i));
+ const opened=[];
+ (db.usedPw||[]).forEach(i=>{if(!have.has(+i))opened.push(+i)});
+ opened.sort((x,y)=>x-y);
+ const regRows=regs.map(v=>`<div class="li" onclick="adminPerson(${v.i})" style="cursor:pointer">${ava(v.i,((v.n||'•').trim()[0]),40)}
+  <div style="flex:1"><div class="t1" style="font-size:14px">${esc(v.n||'بدون اسم')}</div>
+  <div class="t2">${vlabel(v.d||'both')} • ${v.st?esc(v.st):'مفيش محطة'}</div>
+  <div class="t2">${v.ph?`<a href="tel:${esc(v.ph)}" style="color:#FFC24B;text-decoration:none">${esc(v.ph)}</a>`:'مفيش رقم'}</div></div>
+  <span class="chip">كود ${ar(v.i+1)}</span></div>`).join('');
+ const openRows=opened.map(i=>{
+  const nm=((db.regs||{})[i]||{}).name||'';
+  return `<div class="li">${ava(i,(nm||'•').trim()[0],40)}<div style="flex:1"><div class="t1" style="font-size:14px">${nm?esc(nm):'فتح بس'}</div>
+  <div class="t2">دخل التطبيق وماكمّلش بياناته</div></div><span class="chip grey">كود ${ar(i+1)}</span></div>`}).join('');
+ $(brand('الأدمن')+`<h1 style="font-size:22px">التطبيق</h1>
+ <div class="sub">مين نزّل ومين سجّل</div>
+ <div class="card" style="margin-top:12px">
+  <div class="row"><span class="t2">عدد اللي فتحوا التطبيق</span><span class="t1">${ar(a.openers)}</span></div>
+  <div class="row" style="margin-top:8px"><span class="t2">إجمالي الفتحات</span><span class="t1">${ar(a.totalOpens)}</span></div>
+  <div class="row" style="margin-top:8px"><span class="t2">عدد اللي نزّلوه</span><span class="t1">${ar(a.installed)}</span></div>
+  <div class="row" style="margin-top:8px"><span class="t2">سجّلوا بياناتهم</span><span class="t1">${ar(a.all)}</span></div>
+  <div class="row" style="margin-top:8px"><span class="t2">الدورة الحالية</span><span class="t1">${ar(a.cyc)}</span></div>
+ </div>
+ <h2>مين فتح التطبيق (${ar(a.openers)})</h2>
+ ${(function(){
+   const ks=Object.keys(db.opens||{}).filter(k=>((db.opens[k]||{}).n||0)>0).sort((x,y)=>((db.opens[y]||{}).last||0)-((db.opens[x]||{}).last||0));
+   if(!ks.length)return '<div class="card"><div class="t2">مفيش فتحات مسجلة لسه</div></div>';
+   return '<div class="card">'+ks.map(k=>{
+     const o=db.opens[k]||{}, v=(db.votes||{})[k]||{}, rg=(db.regs||{})[k]||{};
+     const nm=v.n||rg.name||'بدون اسم';
+     return `<div class="li" onclick="adminPerson(${k},'app')" style="cursor:pointer">${ava(+k,(nm||'•').trim()[0],40)}<div style="flex:1"><div class="t1" style="font-size:14px">${esc(nm)}</div>
+     <div class="t2">${ar(o.n||0)} فتحة • آخر فتح ${tsStr(o.last)}</div>
+     <div class="t2">${o.st?'منزّل التطبيق':'من المتصفح'}</div></div><span class="chip">كود ${ar((+k)+1)}</span></div>`}).join('')+'</div>';
+ })()}
+ <h2>مسجلين في الدورة (${ar(regs.length)})</h2>
+ ${regRows?`<div class="card">${regRows}</div>`:'<div class="card"><div class="t2">مفيش حد سجّل في الدورة دي</div></div>'}
+ <h2>فتحوا وما سجلوش (${ar(opened.length)})</h2>
+ ${openRows?`<div class="card">${openRows}</div>`:'<div class="card"><div class="t2">كل اللي فتحوا سجلوا</div></div>'}
+ <button class="btn ghost" onclick="go('admin')">رجوع</button>`);
+}
+function adminPerson(code,from){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ const v=(db.votes||{})[code]||null;
+ view={name:'adminperson',code:code};
+ const cy=cycleNow(), a=attState(code,cy), o=(db.opens||{})[code]||{}, rg=(db.regs||{})[code]||{};
+ const regd=!!(v&&v.c===cy&&!isDel(code));
+ const nm=(v&&v.n)||rg.name||'بدون اسم';
+ const ph=(v&&v.ph)||'', st=(v&&v.st)||'';
+ const back=from==='app'?'appPeople()':'adminVotes()';
+ $(brand('الأدمن')+`<div style="text-align:center;margin-top:10px">${ava(code,(nm||'•').trim()[0],96)}</div>
+ <h1 style="text-align:center;font-size:24px;margin-top:10px">${esc(nm)}</h1>
+ <div class="sub" style="text-align:center">${regd?vlabel(v.d||'both')+' • دورة '+ar((v.c||0)+1):'مسجلش'}</div>
+ <div class="card" style="margin-top:14px">
+  <div class="row"><span class="t2">التليفون</span><span class="t1">${ph?`<a href="tel:${esc(ph)}" style="color:#FFC24B;text-decoration:none">${esc(ph)}</a>`:'—'}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">المحطة</span><span class="t1">${regd&&st?esc(st):'مسجلش'}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">عدد الفتحات</span><span class="t1">${ar(o.n||0)}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">آخر فتح</span><span class="t1">${o.last?tsStr(o.last):'—'}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">نزّل التطبيق</span><span class="t1">${o.st?'أيوه':'لأ'}</span></div>
+  <div class="row" style="margin-top:10px"><span class="t2">الحضور</span><span class="chip" style="border-color:${a==='yes'?'#35D38F':(a==='no'?'#B4544F':'rgba(255,255,255,.25)')};color:${a==='yes'?'#35D38F':(a==='no'?'#e79b97':'#fff')}">${a==='yes'?'حضر':(a==='no'?'لم يحضر':'لسه')}</span></div>
+ </div>
+ <button class="btn" onclick="setAtt(${code},${a==='yes'?"''":'true'});adminPerson(${code},${from?`'${from}'`:'null'})">${a==='yes'?'إلغاء الحضور':'علّمه حضر'}</button>
+ <button class="btn ghost" onclick="setAtt(${code},'no');adminPerson(${code},${from?`'${from}'`:'null'})" style="color:#e79b97">علّمه لم يحضر</button>
+ <button class="btn ghost" onclick="delPhoto(${code})" style="color:#ff9d9d">احذف الصورة</button>
+ ${v?`<button class="btn ghost" onclick="newCodeFor(${code})">كود جديد للطالب</button>`:''}
+ ${v?`<button class="btn ghost" onclick="delVote(${code})" style="color:#ff9d9d">احذف الشخص من التسجيل</button>`:''}
+ <button class="btn ghost" onclick="${back}">رجوع</button>`);
+}
+async function newCodeFor(code){
+ if(db.auth!=='admin')return;
+ if(SBADMIN){
+  try{
+   const r=await sbRpc('admin_issue_code',{pw:SBADMIN,p_idx:code});
+   alert('تم. الكود الجديد للطالب: '+(r.new_code||'').toUpperCase()+'\nالكود القديم اتحرر ومبقاش شغال.');
+   sync(true); return;
+  }catch(e){alert('مقدرتش أطلع كود جديد دلوقتي.')}
+  return;
+ }
+ const v=(db.votes||{})[code]; if(!v)return alert('الشخص ده مش مسجل، مفيش كود أغيّره.');
+ let free=-1;
+ for(let i=0;i<CODES_N;i++){
+  if(i===code)continue;
+  if((db.votes||{})[i])continue;
+  if((db.usedPw||[]).indexOf(i)>=0)continue;
+  if((db.regDel||[]).indexOf(i)>=0)continue;
+  free=i; break;
+ }
+ if(free<0)return alert('مفيش كود فاضي. لازم تفضي كود الأول من صفحة المسجلين.');
+ if(!confirm('أديه كود جديد ('+ar(free+1)+') وأحرر القديم ('+ar(code+1)+')؟'))return;
+ const now=Date.now();
+ db.votes=Object.assign({},db.votes||{}); delete db.votes[code];
+ db.votes[free]=Object.assign({},v,{t:now,e:now});
+ db.usedPw=(db.usedPw||[]).filter(x=>x!==code).concat([free]);
+ db.freed=(db.freed||[]).filter(x=>x!==free).concat([code]);
+ db.bookings=(db.bookings||[]).map(b=>+b.ri===code?Object.assign({},b,{ri:free}):b);
+ if(db.photos&&db.photos[code]!=null){db.photos=Object.assign({},db.photos);db.photos[free]=db.photos[code];delete db.photos[code];try{localStorage.setItem('wph',JSON.stringify(db.photos))}catch(e){}}
+ save();
+ publish({k:'vd',i:code,t:now});
+ publish({k:'f',i:code});
+ publish({k:'p',i:free});
+ publish({k:'v',i:free,d:v.d,t:now,n:v.n||'',ph:v.ph||'',st:v.st||'',c:v.c||0,e:now,img:(db.photos||{})[free]||''});
+ (db.bookings||[]).filter(b=>+b.ri===free).forEach(b=>publish({k:'b',id:b.id,tripId:b.tripId,bus:b.bus||'',seat:b.seat,seats:b.seats||1,name:b.name,stop:b.stop,paid:b.paid,yr:b.yr,col:b.col,ri:free}));
+ alert('تمام. الكود الجديد بتاع '+((v.n||'').trim()||'الطالب')+' هو: '+(free+1)+'\nالكود القديم ('+(code+1)+') اتحرر ومبقاش شغال.');
+ sync(true); adminPerson(free);
+}
+function delPhoto(code){
+ if(db.auth!=='admin')return;
+ db.photos=Object.assign({},db.photos||{}); delete db.photos[code];
+ try{localStorage.setItem('wph',JSON.stringify(db.photos))}catch(e){}
+ save(); send({k:'ph',i:code,img:''}); sync(true); adminPerson(code);
+}
+function attShow(){
+ window._attShow=!window._attShow;
+ adminVotes();
+}
+function attBtn(i,av){
+ const on=av==='yes', off=av==='no';
+ return `<span onclick="event.stopPropagation();setAtt(${i},'yes')" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:5px 7px;border-radius:999px;font-size:11px;font-weight:900;border:1px solid ${on?'#35D38F':'rgba(53,211,143,.45)'};background:${on?'#35D38F':'transparent'};color:${on?'#06251a':'#7be8b4'}">حضر</span><span onclick="event.stopPropagation();setAtt(${i},'no')" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:5px 7px;border-radius:999px;font-size:11px;font-weight:900;border:1px solid ${off?'#B4544F':'rgba(180,84,79,.5)'};background:${off?'#B4544F':'transparent'};color:${off?'#fff':'#e79b97'}">لم يحضر</span>`;
+}
+async function setAtt(i,v){
+ if(db.auth!=='admin'&&db.auth!=='driver')return;
+ const dk=dayKey(), key=(+i)+'|'+dk, cur=(db.att||{})[key];
+ const val=(v===true||v==='yes')?'yes':(v==='no'?'no':'');
+ const same=!!(cur&&cur.v===val);
+ db.att=Object.assign({},db.att||{});
+ const vt=(db.votes||{})[i]||{}, rg=(db.regs||{})[i]||{};
+ const nm=vt.n||rg.name||'', st=vt.st||'';
+ if(!val||same) delete db.att[key];
+ else db.att[key]={i:+i,d:dk,v:val,t:Date.now(),n:nm,st:st};
+ save();
+ const rec=db.att[key];
+ await send({k:'att',i:+i,d:dk,v:rec?rec.v:'',t:rec?rec.t:Date.now(),n:nm,st:st});
+ await sync(true);
+ if(view.name==='attday')attDay(view.dk); else adminVotes();
+}
+function attDay(dk){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ view={name:'attday',dk:dk};
+ const arr=Object.keys(db.att||{}).map(k=>({k:k,a:db.att[k]||{}})).filter(o=>o.a.v&&(o.a.d||String(o.k).split('|')[1])===dk).map(o=>o.a);
+ const yes=arr.filter(a=>a.v==='yes').sort((x,y)=>(y.t||0)-(x.t||0));
+ const no=arr.filter(a=>a.v==='no').sort((x,y)=>(y.t||0)-(x.t||0));
+ const nmOf=a=>a.n||((db.votes||{})[a.i]||{}).n||((db.regs||{})[a.i]||{}).name||'';
+ const row=(a,color)=>`<div class="li">${ava(a.i,((nmOf(a)||'•').trim()[0]),40)}<div style="flex:1"><div class="t1" style="font-size:14px">${esc(nmOf(a)||'بدون اسم')}</div>
+  <div class="t2">${a.st?esc(a.st):'مفيش محطة'}</div></div><span class="chip" style="border-color:${color};color:${color}">${a.v==='yes'?'حضر':'لم يحضر'}</span></div>`;
+ $(brand('الأدمن')+`<h1 style="font-size:22px">حضور ${dayLabel(dk)}</h1>
+ <div class="sub">سجل الحضور — كل الأيام: ${ar(yes.length)} حضر • ${ar(no.length)} لم يحضر</div>
+ <h2>حضر (${ar(yes.length)})</h2>
+ ${yes.length?`<div class="card">${yes.map(a=>row(a,'#35D38F')).join('')}</div>`:'<div class="card"><div class="t2">مفيش حد اتحسب حاضر</div></div>'}
+ <h2>لم يحضر (${ar(no.length)})</h2>
+ ${no.length?`<div class="card">${no.map(a=>row(a,'#e79b97')).join('')}</div>`:'<div class="card"><div class="t2">مفيش حد متسجل غايب</div></div>'}
+ <button class="btn ghost" onclick="adminVotes()">رجوع</button>`);
+}
+function newCycle(){
+ if(db.auth!=='admin')return;
+ if(!confirm('تبدأ دورة جديدة؟\nالتسجيلات والأعداد هتبدأ من صفر، والأسماء القديمة هتتشال من القوايم.\nسجل الحضور مش بيتمسح.'))return;
+ const n=((db.cycle||{}).n||0)+1, t=Date.now();
+ db.cycle={n:n,t:t};
+ save(); send({k:'cy',n:n,t:t}); sync(true); adminVotes();
+}
+function adminVotes(){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ view={name:'adminvotes'};
+ const c=voteCounts();
+ const cy=cycleNow();
+ const allV=Object.keys(db.votes||{}).map(k=>Object.assign({i:+k},db.votes[k])).filter(v=>!isDel(v.i));
+ const byDir=d=>allV.filter(v=>v.d===d&&v.c===cy).sort((a,b)=>(b.t||0)-(a.t||0));
+ const otherV=allV.filter(v=>v.c!==cy).sort((a,b)=>(b.t||0)-(a.t||0));
+ const sec=(d,lbl)=>`<h2>${lbl} (${ar(c[d])})</h2>`+(byDir(d).length?`<div class="card">`+byDir(d).map(v=>{
+   const nm=v.n||((db.regs||{})[v.i]||{}).name||'بدون اسم';
+   const ph=v.ph||'', st=v.st||'';
+   return `<div class="li" onclick="adminPerson(${v.i})" style="cursor:pointer">${ava(v.i,(nm||'•').trim()[0],40)}<div style="flex:1"><div class="t1" style="font-size:14px">${esc(nm)}</div>
+   <div class="t2">${st?esc(st):'مفيش محطة'}</div>
+   ${ph?`<div class="t2"><a href="tel:${esc(ph)}" style="color:#FFC24B;text-decoration:none">${esc(ph)}</a></div>`:'<div class="t2">مفيش رقم</div>'}</div>
+   <span class="chip" onclick="event.stopPropagation();delVote(${v.i})" style="cursor:pointer;border-color:rgba(255,120,120,.5);color:#ff9d9d">حذف</span></div>`}).join('')+`</div>`:'<div class="card"><div class="t2">مفيش أصوات</div></div>');
+ $(brand('الأدمن')+`<h1 style="font-size:22px">التصويت</h1>
+ <div class="sub">دورة ${ar(cy+1)} — ${ar(c.both+c.out+c.back)} صوت، وبتتصفّر لما تبدأ دورة جديدة</div>
+ ${(function(){const o=isRegOpen();return `<button class="btn${o?' ghost':''}" onclick="toggleReg()" style="margin-top:12px${o?';color:#ff9d9d':''}">${o?'اقفل التسجيل':'افتح التسجيل'}</button>`})()}
+ ${sec('both','رايح و جاي')}${sec('out','رايح فقط')}${sec('back','جاي فقط')}
+ ${otherV.length?`<h2>مسجلين في دورة تانية (${ar(otherV.length)})</h2><div class="card">`+otherV.map(v=>{
+   const nm=v.n||((db.regs||{})[v.i]||{}).name||'بدون اسم';
+   return `<div class="li" onclick="adminPerson(${v.i})" style="cursor:pointer">${ava(v.i,(nm||'•').trim()[0],40)}<div style="flex:1"><div class="t1" style="font-size:14px">${esc(nm)}</div>
+   <div class="t2">${v.st?esc(v.st):'مفيش محطة'}${v.ph?' • '+esc(v.ph):''}</div></div>
+   <span class="chip" style="border-color:rgba(255,194,75,.5)">دورة ${ar((+v.c||0)+1)}</span></div>`}).join('')+`</div>`:''}
+ ${(function(){
+   const dels=Object.keys(db.votes||{}).map(k=>Object.assign({i:+k},db.votes[k])).filter(v=>isDel(v.i)).sort((a,b)=>(b.t||0)-(a.t||0));
+   if(!dels.length)return '';
+   return `<h2>محذوفين (${ar(dels.length)})</h2><div class="card">`+dels.map(v=>{
+     const nm=v.n||((db.regs||{})[v.i]||{}).name||'بدون اسم';
+     return `<div class="li" onclick="adminPerson(${v.i})" style="cursor:pointer;opacity:.62">${ava(v.i,(nm||'•').trim()[0],40)}<div style="flex:1"><div class="t1" style="font-size:14px">${esc(nm)}</div>
+     <div class="t2">${v.st?esc(v.st):'مفيش محطة'}${v.ph?' • '+esc(v.ph):''}</div></div>
+     <span class="chip" onclick="event.stopPropagation();restoreOne(${v.i})" style="cursor:pointer;border-color:rgba(53,211,143,.5);color:#7be8b4">رجّع المحذوف</span></div>`}).join('')+`</div>`;
+ })()}
+ ${(function(){
+   const all=Object.keys(db.votes||{}).map(k=>Object.assign({i:+k},db.votes[k])).filter(v=>v.c===cy&&!isDel(v.i)).sort((a,b)=>(b.t||0)-(a.t||0));
+   if(!all.length)return `<h2>الحضور</h2><div class="card"><div class="t2">مفيش حد مسجل في الدورة دي</div></div>`;
+   const attOf=i=>attOn(i,cy)?'yes':((attRec(i)||{}).v==='no'?'no':'');
+   const shown=window._attShow?all:all.filter(v=>attOf(v.i)!=='yes');
+   const yes=all.filter(v=>attOf(v.i)==='yes').length;
+   const left=all.length-yes;
+   const head=`<h2 style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>حضور الدورة دي (${ar(left)} باقي • ${ar(yes)} حضر)</span>${yes?`<span class="chip" onclick="attShow()" style="cursor:pointer">${window._attShow?'إخفاء الحضر':'رجّع الحاضرين ('+ar(yes)+')'}</span>`:''}</h2>`;
+   if(!shown.length)return head+`<div class="card"><div class="t2">كل اللي سجلوا اتحسبوا حاضرين. دوس «رجّع الحاضرين» لو عايز ترجع حد.</div></div>`;
+   return head+`<div class="card">`+shown.map(v=>{
+     const nm=v.n||((db.regs||{})[v.i]||{}).name||'بدون اسم';
+     return `<div class="li" style="cursor:default">${ava(v.i,(nm||'•').trim()[0],40)}<div style="flex:1"><div class="t1" style="font-size:14px">${esc(nm)}</div>
+     <div class="t2">${v.st?esc(v.st):'مفيش محطة'}</div></div>
+     <span style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap">${attBtn(v.i,attOf(v.i))}</span></div>`}).join('')+`</div>`;
+ })()}
+ ${(function(){
+   const days={};
+   for(const k in (db.att||{})){const a=db.att[k]||{};if(!a.v)continue;const dk=a.d||String(k).split('|')[1];if(!dk)continue;(days[dk]=days[dk]||[]).push(a)}
+   const ks=Object.keys(days).sort((x,y)=>x<y?1:(x>y?-1:0));
+   if(!ks.length)return `<h2>سجل الحضور</h2><div class="card"><div class="t2">مفيش حضور متسجل لسه</div></div>`;
+   return `<h2>سجل الحضور</h2><div class="card">`+ks.map(dk=>{
+     const arr=days[dk], yes=arr.filter(a=>a.v==='yes').length;
+     return `<div class="li" onclick="attDay('${dk}')" style="cursor:pointer"><div style="flex:1"><div class="t1" style="font-size:15px">${dayLabel(dk)}</div>
+     <div class="t2">${ar(arr.length)} متسجل</div></div><span class="chip" style="border-color:rgba(53,211,143,.5);color:#7be8b4">${ar(yes)} حضر</span>
+     <span style="color:#FFC24B;font-size:16px">‹</span></div>`}).join('')+`</div>`;
+ })()}
+ <button class="btn" onclick="newCycle()" style="margin-top:16px">ابدأ دورة جديدة</button>
+ <button class="btn ghost" onclick="purgeAll()" style="color:#ff9d9d">حذف كل المحذوفين</button>
+ <button class="btn ghost" onclick="go('admin')">رجوع</button>`);
+}
+function restoreOne(i){
+ if(db.auth!=='admin')return;
+ db.vdel=Object.assign({},db.vdel||{}); delete db.vdel[i]; save(); send({k:'vun',i:+i,t:Date.now()}); sync(true); adminVotes();
+}
+function purgeAll(){
+ if(db.auth!=='admin')return;
+ const codes=Object.keys(db.votes||{}).filter(k=>isDel(+k)).map(Number);
+ if(!codes.length)return alert('مفيش محذوفين');
+ if(!confirm('تحذف '+ar(codes.length)+' نهائي؟'))return;
+ db.votes=Object.assign({},db.votes); codes.forEach(c=>{delete db.votes[c]});
+ save(); send({k:'vpurge',l:codes,t:Date.now()}); sync(true); adminVotes();
+}
+
+function stuKey(b){return (b.ri!=null&&b.ri!=='')?('i'+b.ri):('n'+(b.name||'?'))}
+function statsData(){/*deleted excluded below*/
+ const m=new Map();
+ (db.bookings||[]).forEach(b=>{const t=trip(b.tripId);if(!t)return;const k=stuKey(b);
+  if(!m.has(k))m.set(k,{name:b.name||'',yr:b.yr||'',col:b.col||'',out:null,back:null});
+  const o=m.get(k); if(b.name&&!o.name)o.name=b.name; if(b.yr&&!o.yr)o.yr=b.yr; if(b.col&&!o.col)o.col=b.col;
+  const d=(t.dir||'out'); if(d==='back'){if(!o.back)o.back={b:b,t:t}}else{if(!o.out)o.out={b:b,t:t}};});
+ return [...m.values()];
+}
+function statRow(o){
+ const leg=(x,lbl)=>{if(!x)return '';const t=x.t,b=x.b;
+  return `<div class="row" style="margin-top:8px"><span class="chip">${lbl}</span><span class="t2">${esc(t.time||'')}</span><span class="chip">كرسي ${ar(b.seat||0)}</span></div>`
+   +(b.stop?`<div class="t2" style="margin-top:4px">محطة: ${esc(b.stop)}</div>`:'')};
+ return `<div class="card" style="margin-top:10px"><div class="t1">${esc(o.name||'بدون اسم')}</div>
+ <div class="t2">${esc(o.col||'—')}${o.yr?' • '+esc(yrLbl(o.yr)):''}</div>${leg(o.out,'رايح')}${leg(o.back,'جاي')}</div>`;
+}
+function adminStats(){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ const all=statsData();
+ const rt=all.filter(o=>o.out&&o.back), on=all.filter(o=>o.out&&!o.back), bk=all.filter(o=>o.back&&!o.out);
+ const nreg=Object.keys(db.votes||{}).filter(k=>{const v=db.votes[k]||{};return !isDel(+k)&&v.c===cycleNow()}).length;
+ const sec=(title,arr,empty)=>`<h2>${title} (${ar(arr.length)})</h2>`+(arr.length?arr.map(statRow).join(''):`<div class="card"><div class="t2">${empty}</div></div>`);
+ $(brand('الأدمن')+`<h1>الإحصائيات</h1>
+ <div class="row" style="gap:10px">
+  <div class="card" style="flex:1;text-align:center"><div style="font-size:28px;font-weight:900">${ar(nreg)}</div><div class="t2">سجلوا في التطبيق</div></div>
+  <div class="card" style="flex:1;text-align:center"><div style="font-size:28px;font-weight:900;color:#FFC24B">${ar(all.length)}</div><div class="t2">حجزوا رحلة</div></div>
+ </div>
+ ${sec('رايح جاي',rt,'مفيش حد حاجز رايح وراجع')}
+ ${sec('رايح فقط',on,'مفيش حد رايح لوحده')}
+ ${sec('جاي فقط',bk,'مفيش حد جاي لوحده')}
+ <button class="btn ghost" onclick="go('admin')">رجوع</button>`);
+}
+
+function admin(){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ try{ensureBoth(true)}catch(e){}
+ const cards=db.trips.map(t=>{const bk=bookingsOf(t.id);
+  return `<button class="card" onclick="adminTrip('${t.id}')" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer"><div class="row"><div><div class="t1">${esc(tripHead(t))}</div>
+  <div class="t2">${esc(t.time)} • ${esc(t.driver)} • ${ar(t.price)} ج</div></div><span class="chip">${ar(tripTaken(t))}/${ar(tripSeats(t))}</span></div>
+  <div class="divider"></div><div class="row"><span class="chip ${t.started?'':'grey'}">${t.started?'متحرك':'واقف'}</span>
+  <span class="t2">${ar(t.stops.length)} محطات</span></div></button>`}).join('');
+ const nreg=Object.keys(db.votes||{}).filter(k=>{const v=db.votes[k]||{};return v.n&&v.ph&&v.st&&!isDel(+k)&&v.c===cycleNow()}).length;
+ const nbook=(function(){const m=new Set();(db.bookings||[]).forEach(b=>{if(trip(b.tripId))m.add(stuKey(b))});return m.size})();
+ $(brand('الأدمن')+`<div class="card" onclick="adminApps()" style="margin-bottom:10px;cursor:pointer;border-color:rgba(255,194,75,.5)"><div class="row"><div><div class="t1">جديد على التطبيق</div><div class="t2">مين فتح التطبيق ومين وسطّبه — اضغط للتفاصيل</div></div><span class="price">${ar(unseenApps())}</span></div></div>
+ <div class="card" onclick="appPeople()" style="margin-bottom:10px;cursor:pointer"><div class="row"><div><div class="t1">التطبيق</div><div class="t2">مين نزّله ومين سجّل — اضغط للتفاصيل</div></div><span class="price">${ar(appCounts().openers)}</span></div>
+ <div class="divider"></div>
+ <div class="row"><span class="t2">فتحوا التطبيق (أجهزة)</span><span class="t1">${ar(appCounts().openers)}</span></div>
+ <div class="row" style="margin-top:8px"><span class="t2">سجّلوا بياناتهم (كل الدورات)</span><span class="t1">${ar(appCounts().all)}</span></div>
+ <div class="row" style="margin-top:8px"><span class="t2">الدورة الحالية</span><span class="t1">${ar(appCounts().cyc)}</span></div></div>
+ <button class="card" onclick="go('adminregs')" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer"><div class="row">
+  <div><div class="t1">المسجلين</div><div class="t2">مين سجل وكام واحد</div></div>
+  <span class="price">${ar(nreg)}</span></div></button>
+ <button class="card" onclick="go('drivers')" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer;margin-top:10px"><div class="row">
+  <div><div class="t1">السواقين</div><div class="t2">ضيف وعدّل واحذف سواقين</div></div>
+  <span class="price">${ar((db.drivers||[]).length)}</span></div></button>
+ <button class="card" onclick="go('adminvotes')" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer;margin-top:10px"><div class="row">
+  <div><div class="t1">التصويت</div><div class="t2">رايح و جاي / رايح فقط / جاي فقط</div></div>
+  <span class="price">${ar((function(){const c=voteCounts();return c.both+c.out+c.back})())}</span></div></button>
+ <button class="card" onclick="go('adminstats')" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer;margin-top:10px"><div class="row">
+  <div><div class="t1">الإحصائيات</div><div class="t2">كام واحد سجل وكام واحد حجز — رايح جاي / رايح / جاي</div></div>
+  <span class="price">${ar(nbook)}</span></div></button>
+ <button class="card" onclick="adminCodes()" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer;margin-top:10px"><div class="row"><div><div class="t1">أكواد الطلبة</div><div class="t2">الأكواد الحالية اللي بتتدي للطلبة</div></div><span class="price">🔑</span></div></button>
+ <button class="card" onclick="adminSecurity()" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer;margin-top:10px"><div class="row"><div><div class="t1">الباسوردات</div><div class="t2">غيّر باسورد الأدمن والسواق</div></div><span class="price">🔒</span></div></button>
+ <h1>الرحلات</h1>${cards}
+ <h2>إضافة رحلة</h2>
+ <div class="card">
+  <label>نوع الرحلة</label><select id="a_dir"><option value="out">رايح (للجامعة)</option><option value="back">جاي (لفاقوس)</option><option value="both">رايح و جاي (ذهاب وعودة)</option></select>
+  <label style="display:block;margin-top:10px">من</label><input id="a_from" value="فاقوس">
+  <label style="display:block;margin-top:10px">إلى</label><input id="a_to" value="جامعة الزقازيق الأهلية">
+  <label style="display:block;margin-top:10px">الميعاد</label><input id="a_time" placeholder="مثال: ٣:٠٠ عصراً">
+  <label style="display:block;margin-top:10px">السعر (جنيه)</label><input id="a_price" type="number" value="130">
+  <label style="display:block;margin-top:10px">السواق</label><select id="a_driver">${(db.drivers||[]).map(d=>`<option value="${esc(d.name)}">${esc(d.name)}</option>`).join('')||'<option value="">—</option>'}</select>
+ </div>
+ <button class="btn" onclick="addTrip()">احفظ الرحلة</button>
+ <button class="btn ghost" onclick="go('home')">رجوع</button>
+`);
+}
+function adminRegs(){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ view={name:'adminregs'};
+ const cy=cycleNow();
+ const regs=Object.keys(db.votes||{}).map(k=>Object.assign({i:+k},db.votes[k]))
+  .filter(v=>!isDel(v.i))
+  .sort((a,b)=>(b.t||0)-(a.t||0));
+ const cur=regs.filter(v=>v.c===cy).length;
+ const rows=regs.length?regs.map(v=>`<div class="li" onclick="adminPerson(${v.i})" style="cursor:pointer">${ava(v.i,(v.n||'•').trim()[0],40)}
+  <div style="flex:1"><div class="t1" style="font-size:14px">${esc(v.n)}</div>
+  <div class="t2">${v.st?esc(v.st):'مفيش محطة'}</div>
+  <div class="t2"><a href="tel:${esc(v.ph)}" style="color:#FFC24B;text-decoration:none">${esc(v.ph)}</a></div></div>
+  <span class="chip">${v.c===cy?'الدورة دي':'دورة '+ar((+v.c||0)+1)}</span></div>`).join(''):'<div class="t2">لسه محدش سجل</div>';
+ $(brand('الأدمن')+`<h1 style="font-size:22px">المسجلين</h1>
+ <div class="sub">${ar(regs.length)} سجلوا في الدورة دي — وبيتصفّر لما تبدأ دورة جديدة</div>
+ <div class="card" style="margin-top:14px">${rows}</div>
+ <div class="small">دوس على أي حد تشوف صورته ومحطته وحضوره.</div>
+ <button class="btn ghost" onclick="go('admin')">رجوع</button>`);
+}
+function freeCode(i){
+ if(!confirm('تحرير الكود ده؟ هيرجع يشتغل تاني وأي حد يقدر يستخدمه.'))return;
+ db.freed=(db.freed||[]).concat([i]);
+ db.usedPw=(db.usedPw||[]).filter(x=>x!==i);
+ save(); send({k:'f',i:i}); adminRegs();
+}
+function delReg(i){
+ if(!confirm('تحذف الطالب ده من المسجلين؟ الكود هيرجع يشتغل تاني.'))return;
+ db.regDel=(db.regDel||[]).concat([i]);
+ db.freed=(db.freed||[]).concat([i]);
+ db.usedPw=(db.usedPw||[]).filter(x=>x!==i);
+ if(db.regs){db.regs=Object.assign({},db.regs);delete db.regs[i]}
+ if(db.photos){db.photos=Object.assign({},db.photos);delete db.photos[i];try{localStorage.setItem('wph',JSON.stringify(db.photos))}catch(e){}}
+ save(); send({k:'x',i:i,t:Date.now()}); adminRegs();
+}
+function adminTrip(id){
+ if(db.auth!=='admin'){view={name:'pass'};return askPass('admin')}
+ view={name:'admintrip',id:id};
+ const t=trip(id);const bk=bookingsOf(id);
+ const lis=bk.length?bk.map(b=>`<div class="li">${ava(b.ri,(b.name||'•').trim()[0],34)}
+  <div style="flex:1"><div class="t1" style="font-size:14px">${esc(b.name)}</div><div class="t2">${esc(b.stop)} • باص ${ar(tripBuses(t).findIndex(x=>x.id===(b.bus||tripBuses(t)[0].id))+1)} • كرسي ${ar(b.seat)}</div></div>
+  <input type="number" min="1" max="14" value="${+(b.seats||1)}" onchange="setSeats('${b.id}',this.value)" style="width:58px;text-align:center;font-weight:900">
+  <button class="chip grey" style="border:0;font-family:inherit" onclick="removeBooking('${b.id}')">حذف</button></div>`).join(''):'<div class="t2">مفيش حجوزات</div>';
+ $(brand('الأدمن')+`<h1 style="font-size:22px">${esc(tripHead(t))}</h1>
+ <div class="sub">${esc(t.time)} • ${esc(t.driver)}</div>
+ <div class="row" style="margin-top:14px;gap:10px">
+  <div class="card" style="flex:1;text-align:center;padding:14px;margin-top:0"><div style="font-size:26px;font-weight:900;color:var(--gold)">${ar(tripTaken(t))}</div><div class="t2">حاجز</div></div>
+  <div class="card" style="flex:1;text-align:center;padding:14px;margin-top:0"><div style="font-size:26px;font-weight:900">${ar(tripFree(t))}</div><div class="t2">فاضي</div></div>
+  <div class="card" style="flex:1;text-align:center;padding:14px;margin-top:0">${(function(){const tot=bk.reduce((s,b)=>s+(b.paid==null?t.price:b.paid),0);
+  if(tot===0&&bk.length)return '<div style="font-size:15px;font-weight:900;color:#FFC24B">ضمن رايح جاي</div>';
+  return `<div style="font-size:26px;font-weight:900">${ar(tot)}</div><div class="t2">ج</div>`})()}</div>
+ </div>
+ <h2>الباصات (${ar(tripBuses(t).length)})</h2>
+ <div class="card">${tripBuses(t).map((b,i)=>`<div class="li"><div style="flex:1"><div class="t1" style="font-size:14px">باص ${ar(i+1)}${b.drv?' • '+esc(b.drv):''}</div>
+  <div class="t2">${ar(seatsIn(t.id,b.id))} حاجز • ${busFree(t,b.id)?ar(busFree(t,b.id))+' فاضي':'اكتمل'}</div></div>
+  ${tripBuses(t).length>1?`<button class="chip grey" style="border:0;font-family:inherit" onclick="delBus('${t.id}','${b.id}')">حذف</button>`:''}</div>`).join('')}
+  <button class="btn ghost" onclick="addBus('${t.id}')" style="margin-top:10px">+ باص جديد (١٤ كرسي)</button></div>
+ <h2>الحاجزين</h2><div class="card">${lis}</div>
+ <h2>تعديل الرحلة</h2>
+ <div class="card">
+  <label>الميعاد</label><input id="e_time" value="${esc(t.time||'')}">
+  <label style="display:block;margin-top:10px">السعر (جنيه)</label><input id="e_price" type="number" value="${+t.price||70}">
+  <label style="display:block;margin-top:10px">السواق</label><input id="e_driver" value="${esc(t.driver||'')}" placeholder="اسم السواق">
+  <label style="display:block;margin-top:10px">العربية</label><input id="e_plate" value="${esc(t.plate||'')}">
+ <label style="display:block;margin-top:10px">المحطات (كل محطة في سطر)</label>
+ <textarea id="e_stops" rows="6" style="width:100%;font-family:inherit;font-size:14px">${esc((t.stops&&t.stops.length?t.stops:STOPS).join('\n'))}</textarea>
+ <div class="small">${(t.dir==='back')?'الرحلة دي جاي — رتّب المحطات بترتيب النزول.':'الرحلة دي رايح — رتّب المحطات بترتيب الطلوع.'}</div>
+ </div>
+ <button class="btn" onclick="saveTrip('${t.id}')">احفظ التعديل</button>
+ <button class="btn ghost" onclick="delTrip('${t.id}')" style="color:#ff8f8f">احذف الرحلة</button>
+ <button class="btn ghost" onclick="go('admin')">رجوع</button>`);
+}
+function setSeats(bid,v){
+ if(db.auth!=='admin')return;
+ const n=Math.max(1,Math.min(14,+v||1));
+ db.bookings=db.bookings.map(b=>b.id===bid?Object.assign({},b,{seats:n}):b);
+ save();
+ const b=db.bookings.find(x=>x.id===bid);
+ if(b)publish({k:'b',id:b.id,tripId:b.tripId,bus:b.bus||'',seat:b.seat,seats:n,name:b.name,stop:b.stop,paid:b.paid,yr:b.yr,col:b.col,ri:b.ri});
+ sync(true); adminTrip(b?b.tripId:view.id);
+}
+function addBus(tid){
+ if(db.auth!=='admin')return;
+ const t=trip(tid); if(!t)return;
+ t.buses=tripBuses(t).concat([{id:t.id+'-b'+Date.now().toString(36),drv:''}]);
+ db.trips=db.trips.map(x=>x.id===tid?t:x); save(); pubTrips(t); adminTrip(tid);
+}
+function delBus(tid,bid){
+ if(db.auth!=='admin')return;
+ const t=trip(tid); if(!t)return;
+ if(tripBuses(t).length<=1)return alert('الرحلة لازم يبقى فيها باص واحد على الأقل');
+ if(bookingsOfBus(tid,bid).length&&!confirm('الباص فيه حاجزين — أأكد الحذف؟'))return;
+ t.buses=tripBuses(t).filter(b=>b.id!==bid);
+ db.bookings=(db.bookings||[]).filter(b=>!(b.tripId===tid&&b.bus===bid));
+ db.trips=db.trips.map(x=>x.id===tid?t:x); save(); pubTrips(t); sync(true); adminTrip(tid);
+}
+function removeBooking(bid){publish({k:'c',id:bid});sync(true);setTimeout(()=>{if(view.name==='admintrip')adminTrip(view.id)},400)}
+function addTrip(){
+ const g=id=>(document.getElementById(id).value||'').trim();
+ const t={id:'t'+Date.now(),dir:g('a_dir')||'out',from:g('a_from')||'فاقوس',to:g('a_to')||'جامعة الزقازيق',
+  time:g('a_time')||'—',price:+g('a_price')||130,driver:g('a_driver')||'السواق',
+  plate:'هايس أبيض',phone:'',stops:STOPS.slice(),started:false};
+ db.trips.push(t);save();pubTrips(t);admin();
+}
+function go(v){
+ if(v==='home'){view={name:'home'};home()}
+ else if(v==='direction'){view={name:'direction'};direction()}
+ else if(v==='student'){view={name:'student'};student()}
+ else if(v==='driver'){view={name:'driver'};driver()}
+ else if(v==='admin'){view={name:'admin'};admin()}
+ else if(v==='adminstats'){view={name:'adminstats'};adminStats()}
+ else if(v==='drivers'){view={name:'drivers'};drivers()}
+ else if(v==='vote'){view={name:'vote'};vote()}
+ else if(v==='adminvotes'){view={name:'adminvotes'};adminVotes()}
+ else if(v==='adminregs'){view={name:'adminregs'};adminRegs()}
+}
+window.go=go;window.pick=pick;window.confirmBook=confirmBook;window.seats=seats;
+window.myTrip=myTrip;window.cancel=cancel;window.cancelMine=cancelMine;
+window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
+window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
+window.checkPass=checkPass;window.setDir=setDir;window.draft=draft;window.render=render;
+const VER=170;
+function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
+function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
+function askNotify(){
+ try{
+  if(!('Notification' in window))return alert('المتصفح ده مش بيدعم الإشعارات');
+  Notification.requestPermission().then(p=>{
+   if(p==='granted'){ping('تم تفعيل الإشعارات — هنبلغك بأي تحديث جديد')}
+   if(view.name==='vote')vote();
+  });
+ }catch(e){}
+}
+function checkVer(){
+ try{const last=+(sessionStorage.getItem('wzReload')||0);if(Date.now()-last<20000)return}catch(e){}
+ fetch('./sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{
+  const m=t.match(/wasalni-v(\d+)/); if(!m)return;
+  if(+m[1]>VER){
+   const ae=document.activeElement;
+   if(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))return;
+   let last=0;try{last=+(sessionStorage.getItem('wzReload')||0)}catch(e){}
+   if(Date.now()-last<120000)return;
+   if(view.name==='login')return;
+   try{sessionStorage.setItem('wzReload',String(Date.now()))}catch(e){}
+   location.reload()}
+ }).catch(()=>{});
+}
+if('serviceWorker' in navigator){
+ const SWV='170';
+ try{
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+    const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
+    ping(); reg.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){reg.update().catch(()=>{});ping()}});
+    setInterval(()=>{reg.update().catch(()=>{});ping()},5*60*1000);
+  }).catch(()=>{});
+ }catch(e){}
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(window._booking)return; if(!window.__swR){window.__swR=1;
+   try{if(sessionStorage.getItem('wasalni_swv')===SWV)return;sessionStorage.setItem('wasalni_swv',SWV)}catch(e){}
+   location.reload()}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
+ setTimeout(checkVer,3000);
+}
+function bootSync(){sync(true).then(ok=>{try{logApp()}catch(e){}try{startRealtime()}catch(e){}if(!ok)setTimeout(bootSync,5000)}).catch(()=>setTimeout(bootSync,5000))}
+bootSync();
+setInterval(()=>{if(!document.hidden&&!RTok)sync(true)},12000);
+setInterval(()=>{if(pending())flushOutbox()},15000);
+window.addEventListener('online',()=>sync(true));
+setInterval(()=>{const v=view.name;if(v==='driver'||v==='admin'||v==='drivertrip'||v==='admintrip'||v==='driverstop'||v==='apppeople')redraw()},30000);
+setTimeout(reReg,1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(true)});
+const _q=new URLSearchParams(location.search);
+if(_q.get('v')==='seats'){draft={tripId:db.trips[0].id,seat:null,stop:null,name:''};view={name:'seats'};render();}
+else if(_q.get('v')==='direction'){view={name:'direction'};direction();}
+else if(_q.get('v')==='driver'){view={name:'driver'};driver();}
+else if(_q.get('v')==='admin'){view={name:'admin'};admin();}
+else if(_q.get('v')==='pass'){askPass('admin');}
+else {view={name:'home'};home();}
+
+</script>
+</body>
+</html>
