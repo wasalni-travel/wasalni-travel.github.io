@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="199">
-<!-- ver 199 -->
+<meta name="app-ver" content="200">
+<!-- ver 200 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -222,6 +222,7 @@ function logOpen(){
  }catch(e){}
 }
 try{
+try{if(db.stu!=null&&db.cycle)cycleRoll()}catch(e){}
  if(SBADMIN){sbRpc('admin_ok',{pw:SBADMIN}).then(ok=>{
   if(!ok){SBADMIN='';try{localStorage.removeItem('wsa')}catch(e){}
    if(db.auth==='admin'){db.auth='';try{localStorage.removeItem('wauth')}catch(e){}}
@@ -377,7 +378,7 @@ function linkTxt(){return LINK==='live'?'متصل':'مش قادر أوصل با�
 function linkOk(){LINK='live';LINKT=Date.now();redraw()}
 function sessionDead(){
  if(window._authDead)return;
- window._authDead=1; window._authMsg='جلستك خلصت. كلمنا على واتساب وهنبعتلك كود جديد.';
+ window._authDead=1; window._authMsg='جلستك خلصت. اكتب الكود بتاعك تاني وهنكمّل تسجيلك.';
  db.outbox=(db.outbox||[]).filter(e=>!(e&&(e.k==='b'||e.k==='c')));
  try{save()}catch(e){}
  try{sTokSet('')}catch(e){}
@@ -478,12 +479,25 @@ async function adminDo(kind,payload){
  if(!SBADMIN){ if(db.auth==='admin')needAdmin(null); return false }
  try{await sbRpc('admin_apply',{pw:SBADMIN,kind:kind,payload:payload});return true}catch(e){return false}
 }
+function cycleRoll(){
+ try{
+  if(db.stu==null)return;
+  const cy=cycleNow(), mv=(db.votes||{})[db.stu];
+  if(!mv)return;
+  if((+mv.c||0)>=cy)return;                 /* registered in this cycle: nothing to do */
+  delete db.votes[db.stu];
+  db.newCycle=cy; save();                   /* the phone must not stay on an old "registered" */
+  window._vStep='dir'; window._pendD=null; window._st='';
+  try{localStorage.removeItem('wpend')}catch(e){}
+  if(view.name==='vote'||view.name==='done'||view.name==='notsaved'){try{vote()}catch(e){}}
+ }catch(e){}
+}
 async function sync(force){
  if(window._authDead)return false;
  if(!force && Date.now()-LASTSYNC<1500) return SYNC;
  try{ if(pending()) await flushOutbox() }catch(e){}
  const ok=await syncSB(force);
- if(ok){ try{ensureBoth(true)}catch(e){} } else { linkBad() }
+ if(ok){ try{cycleRoll()}catch(e){}; try{ensureBoth(true)}catch(e){} } else { linkBad() }
  return ok;
 }
 async function adminRoute(obj){
@@ -1077,11 +1091,13 @@ function vSaveInfo(){
 }
 function vDir(){
  const sel=window._pendD||'';
+ const _nc=(db.newCycle!=null&&+db.newCycle===cycleNow())?`<div class="card" style="margin-top:12px;border-color:rgba(255,194,75,.5)"><div class="t1" style="font-size:14px">بدأت دورة جديدة</div><div class="t2" style="margin-top:4px">سجل رحلتك للدورة الجديدة من جديد.</div></div>`:'';
  const btns=VOPTS.map(([d,lbl])=>`<button class="card row" onclick="vSetPend('${d}');vote()" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer;border-color:${sel===d?'#FFC24B':'rgba(255,194,75,.28)'};background:${sel===d?'rgba(255,194,75,.18)':'rgba(255,255,255,.06)'}">
   <span class="t1" style="font-size:18px">${lbl}</span>
   <span class="price">${ar(d==='both'?roundPrice():ONE)} <span style="font-size:12px">ج</span></span></button>`).join('');
  $(brand('طالب')+`<h1 style="font-size:26px">رايح ولا جاي؟</h1>
  <div class="sub">اختار نوع رحلتك</div>
+ ${_nc}
  <div style="margin-top:18px;display:flex;flex-direction:column;gap:12px">${btns}</div>
  <button class="btn" onclick="vDirOk()" style="margin-top:18px">تم</button>
  <button class="btn ghost" onclick="go('home')">رجوع</button>`);
@@ -1325,6 +1341,11 @@ async function confirmVote(){
   view={name:'vote'}; vRegistered(mv);
   return;
  }
+ if(!okV&&window._lastReject&&window._vWhy==='auth'){
+  window._vWhy='';
+  try{db.votes[db.stu]=Object.assign({},db.votes[db.stu],{q:1});save()}catch(e){}
+  return;                                    /* the login screen is already up; his answer is kept */
+ }
  if(!okV&&window._lastReject&&window._vWhy!=='missing'){delete db.votes[db.stu];save();vote();return}
  if(!okV){
   const _why=window._vWhy||''; window._vWhy='';
@@ -1341,7 +1362,7 @@ async function confirmVote(){
   view={name:'notsaved'};
   return vNotSaved(_why);
  }
- try{if(db.votes&&db.votes[db.stu]&&db.votes[db.stu].q){delete db.votes[db.stu].q;save()}}catch(e){}
+ try{if(db.votes&&db.votes[db.stu]&&db.votes[db.stu].q){delete db.votes[db.stu].q;save()};if(db.newCycle!=null){delete db.newCycle;save()}}catch(e){}
  try{logApp(true)}catch(e){}
  window._justRegistered=Date.now();
  window._full=0;
@@ -1593,7 +1614,7 @@ function adminVotes(){
  view={name:'adminvotes'};
  const c=voteCounts();
  const cy=cycleNow();
- const allV=Object.keys(db.votes||{}).map(k=>Object.assign({i:+k},db.votes[k])).filter(v=>!isDel(v.i));
+ const allV=Object.keys(db.votes||{}).map(k=>Object.assign({i:+k},db.votes[k])).filter(v=>(db.auth==='admin'?true:!isDel(v.i)));
  const byDir=d=>allV.filter(v=>v.d===d&&v.c===cy).sort((a,b)=>(b.t||0)-(a.t||0));
  const otherV=allV.filter(v=>v.c!==cy).sort((a,b)=>(b.t||0)-(a.t||0));
  const sec=(d,lbl)=>`<h2>${lbl} (${ar(c[d])})</h2>`+(byDir(d).length?`<div class="card">`+byDir(d).map(v=>{
@@ -1860,7 +1881,7 @@ window.myTrip=vBooked;window.vBooked=vBooked;window.cancel=cancel;
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.draft=draft;
-const VER=199;
+const VER=200;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1887,7 +1908,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='199';
+ const SWV='200';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
