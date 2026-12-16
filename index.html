@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="وصلني">
-<meta name="app-ver" content="174">
-<!-- ver 174 -->
+<meta name="app-ver" content="175">
+<!-- ver 175 -->
 <meta property="og:title" content="وصلني — جامعة الزقازيق الأهلية">
 <meta property="og:site_name" content="وصلني">
 <meta property="og:description" content="حجز كراسي باص جامعة الزقازيق الأهلية — وصلني ترافيل">
@@ -107,7 +107,7 @@ function nameOk(x){return nameWords(x).length>=2}
 function nameErrShow(id,show){const e=document.getElementById(id);if(e)e.style.display=show?'block':'none'}
 const YEARS=['الأولى','التانية','التالتة','الرابعة','الخامسة'];
 const COLLEGES=['طب بشري','طب أسنان','صيدلة','تمريض','حاسبات ومعلومات'];
-function profOk(){return !!(db.profile&&db.profile.year&&db.profile.college)}
+function profOk(){return !!(db.profile&&db.profile.year&&db.profile.college&&String(db.profile.phone||'').trim())}
 function setYear(y){db.profile=Object.assign({},db.profile,{year:y});try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}profile()}
 function setCollege(c){db.profile=Object.assign({},db.profile,{college:c});try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}profile()}
 function pickPhoto(inp){
@@ -151,7 +151,9 @@ function profile(){
   </label>
  </div>
  <div class="card"><label style="display:block;text-align:right">اسمك</label>
-  <input id="pn" placeholder="اكتب اسمك" value="${esc((db.profile||{}).name||'')}" oninput="db.profile=Object.assign({},db.profile,{name:this.value})"></div>
+  <input id="pn" placeholder="اكتب اسمك" value="${esc((db.profile||{}).name||'')}" oninput="db.profile=Object.assign({},db.profile,{name:this.value})">
+  <label style="display:block;text-align:right;margin-top:12px">رقم تليفونك</label>
+  <input id="pp" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc((db.profile||{}).phone||'')}" oninput="db.profile=Object.assign({},db.profile,{phone:this.value})"></div>
  <div class="card"><label style="display:block;text-align:right;margin-bottom:10px">السنة</label>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${yb}</div></div>
  <div class="card"><label style="display:block;text-align:right;margin-bottom:10px">الكلية</label>
@@ -161,8 +163,11 @@ function profile(){
 }
 function saveProfile(){
  const nm=((document.getElementById('pn')||{}).value||((db.profile||{}).name)||'').trim();
+ const pp=((document.getElementById('pp')||{}).value||((db.profile||{}).phone)||'').trim();
  if(nm)db.profile=Object.assign({},db.profile,{name:nm});
+ if(pp)db.profile=Object.assign({},db.profile,{phone:pp});
  if(!nm)return alert('اكتب اسمك');
+ if(!pp)return alert('اكتب رقم تليفونك');
  if(!db.profile||!db.profile.year)return alert('اختار السنة');
  if(!db.profile.college)return alert('اختار الكلية');
  try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}
@@ -603,7 +608,7 @@ function home(){
 }
 function enterStudent(){
  if(!stuOk()){view={name:'login'};return login()}
- vote();
+ window._vStep='dir'; vote();
 }
 function direction(){
  if(!stuOk()){view={name:'login'};return login()}
@@ -1107,53 +1112,81 @@ function toggleReg(){
  send({k:'ro',on:on?1:0,t:t});
  sync(true); adminVotes();
 }
+function vPend(){let d=window._pendD;if(!d){try{d=localStorage.getItem('wpend')||''}catch(e){d=''}}return d}
+function vSetPend(d){window._pendD=d;try{localStorage.setItem('wpend',d)}catch(e){}}
+function vStep(x){window._vStep=x;vote()}
 function vote(){
  if(!stuOk()){view={name:'login'};return login()}
  view={name:'vote'};
  const cy=cycleNow(),mv=(db.votes||{})[db.stu];
  const mine=(mv&&mv.c===cy&&!isDel(db.stu))?mv:null;
- const allowed=!mine&&isRegOpen();
- if(!mine&&window._stCycle!==cy){window._st='';window._stExp=false;window._stCycle=cy}
- let _pd=window._pendD; if(!_pd){try{_pd=localStorage.getItem('wpend')||''}catch(e){_pd=''}}
- const selD=_pd||(mine?mine.d:'');
- const c=voteCounts();
- const prof=db.profile||{};
- const rec0=(mv&&mv.c===cy)?mv:(db.votes||{})[db.stu]||{};
- const stSel=window._st||rec0.st||'';
- const stExp=!!window._stExp;
- const btns=VOPTS.map(([d,lbl])=>`<button class="card row" ${allowed?`onclick="selVote('${d}')"`:'disabled'} style="width:100%;text-align:right;font-family:inherit;cursor:${allowed?'pointer':'default'};${allowed?'':'opacity:.45;'}border-color:${selD===d?'#FFC24B':'rgba(255,194,75,.28)'};background:${selD===d?'rgba(255,194,75,.18)':'rgba(255,255,255,.06)'}">
+ if(mine)return vDone(mine);
+ if(!isRegOpen())return vClosed();
+ const p=db.profile||{};
+ if(!nameOk(p.name||'')||!(p.phone||'').trim()){window._vStep='info';return vInfo()}
+ if(window._vStep!=='stop')window._vStep='dir';
+ if(window._vStep==='stop')return vStop();
+ return vDir();
+}
+function vInfo(){
+ const p=db.profile||{};
+ $(brand('طالب')+`<h1 style="font-size:24px">بياناتك</h1>
+ <div class="sub">بتتسجل مرة واحدة بس، وبعد كده التطبيق بيفتكرها.</div>
+ <div class="card" style="margin-top:16px">
+  <label>الاسم</label><input id="vi_name" value="${esc(p.name||'')}" placeholder="اكتب اسمك" oninput="nameErrShow('vi_name_err',false)">
+  <div id="vi_name_err" class="small" style="color:#ff9d9d;margin-top:6px;display:none">${NAME_ERR}</div>
+  <label style="display:block;margin-top:12px">التليفون</label>
+  <input id="vi_ph" type="tel" inputmode="tel" dir="ltr" value="${esc(p.phone||'')}" placeholder="01xxxxxxxxx">
+ </div>
+ <button class="btn" onclick="vSaveInfo()" style="margin-top:16px">تم</button>
+ <button class="btn ghost" onclick="go('home')">رجوع</button>`);
+}
+function vSaveInfo(){
+ const g=id=>((document.getElementById(id)||{}).value||'').trim();
+ const nm=g('vi_name'), ph=g('vi_ph');
+ if(!nm){nameErrShow('vi_name_err',false);return alert('اكتب اسمك')}
+ if(!nameOk(nm))return nameErrShow('vi_name_err',true);
+ if(!ph)return alert('اكتب رقم التليفون');
+ db.profile=Object.assign({},db.profile||{},{name:nm,phone:ph});
+ try{localStorage.setItem('wprof',JSON.stringify(db.profile))}catch(e){}
+ save(); vStep('dir');
+}
+function vDir(){
+ const sel=vPend();
+ const btns=VOPTS.map(([d,lbl])=>`<button class="card row" onclick="vSetPend('${d}');vote()" style="width:100%;text-align:right;font-family:inherit;color:#fff;cursor:pointer;border-color:${sel===d?'#FFC24B':'rgba(255,194,75,.28)'};background:${sel===d?'rgba(255,194,75,.18)':'rgba(255,255,255,.06)'}">
   <span class="t1" style="font-size:18px">${lbl}</span>
-  <span style="display:flex;align-items:center;gap:8px"><span class="price">${ar(d==='both'?roundPrice():ONE)} <span style="font-size:12px">ج</span></span>${(mine&&mine.d===d)?'<span class="chip">تصويتك ✓</span>':''}</span></button>`).join('');
+  <span class="price">${ar(d==='both'?roundPrice():ONE)} <span style="font-size:12px">ج</span></span></button>`).join('');
  $(brand('طالب')+`<h1 style="font-size:26px">رايح ولا جاي؟</h1>
- <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">${btns}</div>
- ${mine?`<div class="card" style="margin-top:12px;border-color:rgba(255,194,75,.4)"><div class="t2">تصويتك مسجل النهاردة. لو محتاج تغيّره كلمنا على واتساب.</div><a class="btn ghost" href="${waLink(WA1)}" style="display:block;text-align:center;text-decoration:none;margin-top:10px">واتساب ${WA1D}</a></div>`:(allowed?'':`<div class="card" style="margin-top:12px;border-color:rgba(255,194,75,.4)"><div class="t2">الحجز مش مفتوح دلوقتي. كلمنا على واتساب ونفتحه لك.</div><a class="btn ghost" href="${waLink(WA1)}" style="display:block;text-align:center;text-decoration:none;margin-top:10px">واتساب ${WA1D}</a></div>`)}
- <div class="card" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
-  ${(prof.name&&nameOk(prof.name))?`<div class="row"><span class="t2">الاسم</span><span class="t1">${esc(prof.name)}</span></div>`:`<div class="row"><span class="t2">الاسم</span><input id="vf_name" value="${esc(window._vfName!=null?window._vfName:(prof.name||''))}" placeholder="اكتب اسمك" oninput="window._vfName=this.value;nameErrShow('vf_name_err',false)"></div>
-  <div id="vf_name_err" class="small" style="color:#ff9d9d;margin-top:6px;display:none">${NAME_ERR}</div>`}
-  ${prof.phone?`<div class="row"><span class="t2">التليفون</span><span class="t1" dir="ltr">${esc(prof.phone)}</span></div>`:`<div class="row"><span class="t2">التليفون</span><input id="vf_ph" inputmode="tel" dir="ltr" value="${esc(window._vfPh!=null?window._vfPh:(prof.phone||''))}" placeholder="01xxxxxxxxx" oninput="window._vfPh=this.value"></div>`}
+ <div class="sub">اختار نوع رحلتك</div>
+ <div style="margin-top:18px;display:flex;flex-direction:column;gap:12px">${btns}</div>
+ <button class="btn" onclick="vDirOk()" style="margin-top:18px">تم</button>
+ <button class="btn ghost" onclick="go('home')">رجوع</button>`);
+}
+function vDirOk(){ if(!vPend())return alert('اختار رحلتك الأول'); vStep('stop') }
+function vStop(){
+ const sel=window._st||'';
+ const rows=STOPS.map(x=>`<div onclick="vSetStop(this)" data-st="${esc(x)}" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid ${sel===x?'#FFC24B':'rgba(255,194,75,.25)'};background:${sel===x?'rgba(255,194,75,.18)':'rgba(255,255,255,.05)'};border-radius:14px;padding:13px 15px;margin-bottom:10px">
+  <span class="t1" style="font-size:15px">${esc(x)}</span>${sel===x?'<span style="color:#FFC24B;font-size:17px">✓</span>':''}</div>`).join('');
+ $(brand('طالب')+`<h1 style="font-size:26px">هتركب من فين؟</h1>
+ <div class="sub">اختار المحطة</div>
+ <div style="margin-top:18px">${rows}</div>
+ <button class="btn" onclick="confirmVote()" style="margin-top:8px">تم</button>
+ <button class="btn ghost" onclick="vStep('dir')">رجوع</button>`);
+}
+function vSetStop(el){window._st=(el&&el.getAttribute('data-st'))||'';vote()}
+function vClosed(){
+ $(brand('طالب')+`<h1 style="font-size:24px">الحجز مش مفتوح دلوقتي</h1>
+ <div class="sub">كلمنا على واتساب ونفتحه لك على طول.</div>
+ <a class="btn" href="${waLink(WA1)}" style="display:block;text-align:center;text-decoration:none;margin-top:18px">واتساب ${WA1D}</a>
+ <button class="btn ghost" onclick="go('home')">رجوع</button>`);
+}
+function vDone(mv){
+ $(brand('طالب')+`<div style="text-align:center;margin-top:26px">
+ <div style="width:92px;height:92px;border-radius:50%;background:rgba(53,211,143,.14);border:2px solid #35D38F;display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto;color:#35D38F">✓</div>
+ <h1 style="margin-top:18px;font-size:27px">تم التسجيل بنجاح</h1>
+ <div class="sub" style="margin-top:8px">شكراً ليك — ربنا يوفقك في رحلتك.</div>
  </div>
- <div style="margin-top:12px">
-  <div onclick="toggleStop()" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(255,194,75,.28);background:rgba(255,255,255,.05);border-radius:14px;padding:12px 14px">
-   ${stSel?`<span class="t2" style="font-size:14px">المحطة</span><span style="display:flex;align-items:center;gap:8px;min-width:0"><span class="t1" style="font-size:16px;color:#FFC24B;text-align:left">${esc(stSel)}</span><span style="color:#FFC24B;font-size:17px">✓</span></span>`:`<span class="t1" style="font-size:16px">المحطة</span><span style="color:#FFC24B;font-size:17px">⌄</span>`}
-  </div>
-  ${stExp?`<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">${STOPS.map(x=>`<div class="stoptap" onclick="chooseStop(this)" data-st="${esc(x)}" style="cursor:pointer;border:1px solid rgba(255,194,75,.25);background:rgba(255,255,255,.05);border-radius:12px;padding:9px 12px"><span class="t1" style="font-size:14px">${esc(x)}</span></div>`).join('')}</div>`:''}
- </div>
- <button class="btn" ${allowed?'onclick="confirmVote()"':'disabled'} style="margin-top:16px${allowed?'':';opacity:.45'}">تم</button>
- <button class="btn ghost" onclick="go('direction')" style="margin-top:10px">احجز كرسيك</button>
- <button class="btn ghost" onclick="go('home')">رجوع</button>
- <div style="display:flex;justify-content:flex-start;margin-top:16px">
-  <div onclick="myInfo()" title="البيانات الشخصية" style="width:62px;height:62px;border-radius:50%;cursor:pointer;border:2px solid #FFC24B;background:#0d1b2a;box-shadow:0 6px 18px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;overflow:hidden">
-   ${ava(db.stu,(((db.votes||{})[db.stu]||{}).n||'•').trim()[0],58)}
-  </div>
- </div>
- <div class="small" style="text-align:right;margin-top:6px">البيانات الشخصية</div>
-`);
- if(window._vT)clearInterval(window._vT);
- const cy0=cy, open0=allowed;
- window._vT=setInterval(()=>{
-  if(view.name!=='vote'){clearInterval(window._vT);return}
-  if(cycleNow()!==cy0||isRegOpen()!==open0){clearInterval(window._vT);vote();return}
- },15000);
+ <button class="btn ghost" onclick="go('home')" style="margin-top:26px">الرئيسية</button>`);
 }
 function recVote(d){
  if(db.stu==null||db.stu<0)return;
@@ -1206,18 +1239,7 @@ function delVote(code){
 function doneScreen(){
  if(!stuOk()){view={name:'login'};return login()}
  view={name:'done'};
- const mv=(db.votes||{})[db.stu]||{};
- $(brand('طالب')+`<div style="text-align:center;margin-top:18px">
- <div style="width:88px;height:88px;border-radius:50%;background:rgba(53,211,143,.14);border:2px solid #35D38F;display:flex;align-items:center;justify-content:center;font-size:46px;margin:0 auto;color:#35D38F">✓</div>
- <h1 style="margin-top:16px;font-size:26px">${window._queued?'اتحفظ على تليفونك':'تم التسجيل بنجاح'}</h1>
- ${window._queued?'<div class="sub" style="color:#FFC24B">مفيش نت دلوقتي — هيتأكد على السيرفر أول ما الشبكة ترجع.</div>':''}
- <div class="sub">${vlabel(mv.d||'both')}</div></div>
- <div class="card" style="margin-top:18px">
-  <div class="row"><span class="t2">الاسم</span><span class="t1">${esc(mv.n||'')}</span></div>
-  <div class="row" style="margin-top:10px"><span class="t2">التليفون</span><span class="t1" dir="ltr">${esc(mv.ph||'')}</span></div>
-  <div class="row" style="margin-top:10px"><span class="t2">المحطة</span><span class="t1">${esc(mv.st||'')}</span></div>
- </div>
- <button class="btn ghost" onclick="go('home')">الرئيسية</button>`);
+ vDone((db.votes||{})[db.stu]||{});
 }
 function EDIT_MS(){return 14*24*60*60*1000}
 function canEditNow(){const v=(db.votes||{})[db.stu]||{};return (Date.now()-(v.e||0))>=EDIT_MS()}
@@ -1331,16 +1353,13 @@ async function confirmVote(){
  }
  let pd=window._pendD; if(!pd){try{pd=localStorage.getItem('wpend')||''}catch(e){pd=''}}
  if(!pd)pd=(cur.d||'');
- const g=id=>((document.getElementById(id)||{}).value||'').trim();
  const prof=Object.assign({},db.profile||{});
- const nm=g('vf_name')||prof.name||'';
- const ph=g('vf_ph')||prof.phone||'';
+ const nm=prof.name||'';
+ const ph=prof.phone||'';
  const st=window._st||'';
- if(!pd){alert('اختار رحلتك الأول');return}
- if(!nm){nameErrShow('vf_name_err',false);alert('اكتب اسمك');return}
- if(!nameOk(nm)){nameErrShow('vf_name_err',true);return}
- if(!ph){alert('اكتب رقم التليفون');return}
- if(!st){alert('اختار محطتك');return}
+ if(!pd){window._vStep='dir';vote();return}
+ if(!nameOk(nm)||!ph){window._vStep='info';vote();return}
+ if(!st){window._vStep='stop';vote();return}
  prof.name=nm; prof.phone=ph; db.profile=prof;
  try{localStorage.setItem('wprof',JSON.stringify(prof))}catch(e){}
  const rec={d:pd,t:Date.now(),n:nm,ph:ph,st:st,c:cy};
@@ -1354,7 +1373,7 @@ async function confirmVote(){
  try{logApp(true)}catch(e){}
  window._queued=!okV;
  if(db.regDel&&db.regDel.length&&db.regDel.indexOf(db.stu)>=0){db.regDel=db.regDel.filter(x=>x!==db.stu);db.regDelT=Object.assign({},db.regDelT||{});delete db.regDelT[db.stu];save()}
- try{localStorage.removeItem('wpend')}catch(e){} window._pendD=null; window._vfName=null; window._vfPh=null;
+ try{localStorage.removeItem('wpend')}catch(e){} window._pendD=null; window._vfName=null; window._vfPh=null; window._vStep=null;
  window._st=''; window._stExp=false;
  if(!window._queued){await sync(true)}
  doneScreen();
@@ -1865,7 +1884,7 @@ window.myTrip=myTrip;window.cancel=cancel;window.cancelMine=cancelMine;
 window.driverTrip=driverTrip;window.toggleStart=toggleStart;window.addTrip=addTrip;
 window.adminTrip=adminTrip;window.removeBooking=removeBooking;window.askPass=askPass;window.adminStats=adminStats;window.vote=vote;window.selVote=selVote;window.confirmVote=confirmVote;window.toggleStop=toggleStop;window.chooseStop=chooseStop;window.setAtt=setAtt;window.attShow=attShow;window.newCycle=newCycle;window.attDay=attDay;window.toggleReg=toggleReg;window.adminVotes=adminVotes;window.drivers=drivers;window.addDriver=addDriver;window.editDriver=editDriver;window.delDriver=delDriver;window.saveTrip=saveTrip;window.delTrip=delTrip;
 window.checkPass=checkPass;window.setDir=setDir;window.draft=draft;window.render=render;
-const VER=174;
+const VER=175;
 function notifyOn(){try{return ('Notification' in window)&&Notification.permission==='granted'}catch(e){return false}}
 function ping(txt){try{if(notifyOn())new Notification('وصلني',{body:txt,icon:'./icon-192.png',tag:'wasalni'})}catch(e){}}
 function askNotify(){
@@ -1892,7 +1911,7 @@ function checkVer(){
  }).catch(()=>{});
 }
 if('serviceWorker' in navigator){
- const SWV='174';
+ const SWV='175';
  try{
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
     const ping=()=>{try{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({ver:SWV})}catch(e){}};
